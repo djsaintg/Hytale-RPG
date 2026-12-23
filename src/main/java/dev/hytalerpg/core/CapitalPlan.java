@@ -407,17 +407,37 @@ public final class CapitalPlan {
 
     /**
      * A WoW-style hanging sign (our HytaleRPG_ShopSign_* blocks: the Tavern sign's bracket and board with a picture
-     * painted on), beside a door at (dx, dz) in a wall facing {@code side}: two blocks along the wall on the other
-     * side from the banner, one block out, above head height, its arm sticking out into the street so the board is
-     * read by people walking along it.
+     * painted on) for the door at (dx, dz) in a wall facing {@code side}: straight above the door (djsaintg
+     * 2026-12-23; it used to hang two blocks along the wall), one block out, just over the door's top, its arm
+     * sticking out into the street so the board is read by people walking along it.
      */
     static void sign(TownPlan t, int dx, int dz, char side, int y, String key) {
         int ox = side == 'e' ? 1 : side == 'w' ? -1 : 0, oz = side == 's' ? 1 : side == 'n' ? -1 : 0;
-        int sx = dx - (oz != 0 ? 2 : 0) + ox, sz = dz - (ox != 0 ? 2 : 0) + oz;
-        t.set(sx, y + 3, sz, key, oz != 0 ? EAST : SOUTH);
+        t.set(dx + ox, y + 3, dz + oz, key, oz != 0 ? EAST : SOUTH);
     }
 
     // ---- Cinder Row, the slums (djsaintg 2026-12-20; docs/slums-inspiration.md) ---------------------------------------
+
+    /** Alley cells you can walk to from the street (the district's north row), with cell (bx, bz) blocked too (-1 = none). */
+    static int walkable(boolean[][] blocked, int bx, int bz) {
+        int w = blocked.length, h = blocked[0].length, n = 0;
+        boolean[][] seen = new boolean[w][h];
+        java.util.ArrayDeque<int[]> q = new java.util.ArrayDeque<>();
+        for (int x = 0; x < w; x++) {
+            if (!blocked[x][0] && !(x == bx && bz == 0)) { seen[x][0] = true; q.add(new int[] {x, 0}); }
+        }
+        while (!q.isEmpty()) {
+            int[] c = q.poll();
+            n++;
+            for (int[] d : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+                int x = c[0] + d[0], z = c[1] + d[1];
+                if (x < 0 || z < 0 || x >= w || z >= h || seen[x][z] || blocked[x][z] || (x == bx && z == bz)) continue;
+                seen[x][z] = true;
+                q.add(new int[] {x, z});
+            }
+        }
+        return n;
+    }
 
     /** Shacks: x1, z1, x2, z2, wall height, door side ('n','s','e','w'). Our own design, never pasted prefabs. */
     static final int[][] SHACKS = {
@@ -445,28 +465,54 @@ public final class CapitalPlan {
         }
         boolean[][] taken = new boolean[X2 - X1 + 1][Z2 - Z1 + 1];
         java.util.Set<String> doorways = new java.util.HashSet<>();   // the cells outside each door stay clear
+        java.util.List<int[]> doors = new java.util.ArrayList<>();     // {outside x, z, door x, z, shack height}
         for (int[] s : SHACKS) {
             int[] out = shack(t, r, y, s[0], s[1], s[2], s[3], s[4], (char) s[5]);
             doorways.add(out[0] + "," + out[1]);
             doorways.add((2 * out[0] - out[2]) + "," + (2 * out[1] - out[3]));
+            doors.add(new int[] {out[0], out[1], out[2], out[3], s[4]});
             for (int x = s[0]; x <= s[2]; x++) for (int z = s[1]; z <= s[3]; z++) taken[x - X1][z - Z1] = true;
         }
-        // clutter in the alleys, only against a wall so the alleys stay walkable
+        // clutter in the alleys (djsaintg 2026-12-23: you had to climb over roofs to get two blocks on): only against
+        // a wall, never in a one-block-wide passage, and each piece only if every alley cell and every door can
+        // still be reached on foot from the street (checked with a walk over the whole district).
+        boolean[][] blocked = new boolean[X2 - X1 + 1][Z2 - Z1 + 1];
+        for (int x = X1; x <= X2; x++) for (int z = Z1; z <= Z2; z++) blocked[x - X1][z - Z1] = taken[x - X1][z - Z1];
+        int open = walkable(blocked, -1, -1);
         for (int x = X1; x <= X2; x++) {
             for (int z = Z1 + 1; z <= Z2; z++) {
                 if (taken[x - X1][z - Z1] || doorways.contains(x + "," + z)) continue;
                 boolean byWall = x == X1 || z == Z2 || (x > X1 && taken[x - 1 - X1][z - Z1]) || (x < X2 && taken[x + 1 - X1][z - Z1]);
                 if (!byWall) continue;
                 int n = r.nextInt(100);
+                if (n >= 17) continue;
+                boolean narrowX = (x == X1 || blocked[x - 1 - X1][z - Z1]) && (x == X2 || blocked[x + 1 - X1][z - Z1]);
+                boolean narrowZ = (z == Z1 || blocked[x - X1][z - 1 - Z1]) && (z == Z2 || blocked[x - X1][z + 1 - Z1]);
+                if (narrowX || narrowZ) continue;                              // a one-wide passage: keep it clear
+                if (walkable(blocked, x - X1, z - Z1) != open - 1) continue;  // it would cut part of the alleys off
+                blocked[x - X1][z - Z1] = true;
+                open--;
                 if (n < 6) t.set(x, y + 1, z, "slum_trash");
                 else if (n < 14) t.set(x, y + 1, z, n < 10 ? "slum_rubble" : "slum_rubble2");
-                else if (n < 17) t.set(x, y + 1, z, "crate");
+                else t.set(x, y + 1, z, "crate");
             }
         }
-        // a few dim lanterns on crooked posts, and a broken fence along the west wall
-        for (int[] l : new int[][] {{11, 45}, {9, 52}, {17, 59}, {23, 51}, {17, 67}}) {
-            t.set(l[0], y + 1, l[1], "slum_fence");
-            t.set(l[0], y + 2, l[1], "slum_lantern");
+        // a dim lantern beside every door, hanging from a deadwood beam sticking out of the shack wall above head
+        // height (djsaintg 2026-12-23: lanterns on the walls instead of on posts in the alleys; a fence arm looked odd)
+        for (int[] d : doors) {
+            int ox = d[0] - d[2], oz = d[1] - d[3];               // out of the door
+            int ax = oz != 0 ? 1 : 0, az = ox != 0 ? 1 : 0;        // along the wall
+            for (int side : new int[] {1, -1}) {
+                int wx = d[2] + ax * side, wz = d[3] + az * side;   // the wall block beside the door
+                int lx = wx + ox, lz = wz + oz;                     // in front of it, over the alley
+                boolean wall = wx >= X1 && wx <= X2 && wz >= Z1 && wz <= Z2 && taken[wx - X1][wz - Z1];
+                boolean overAlley = lx >= X1 && lx <= X2 && lz >= Z1 && lz <= Z2 && !taken[lx - X1][lz - Z1];
+                if (!wall || !overAlley) continue;
+                int top = y + Math.max(4, Math.min(d[4] + 1, 5));    // the arm at the eaves, never below head height + 1
+                t.set(lx, top, lz, "slum_lantern_arm", oz != 0 ? TownPlan.BEAM_ALONG_Z : TownPlan.BEAM_ALONG_X);   // points out of the wall
+                t.set(lx, top - 1, lz, "slum_lantern_hanging");
+                break;
+            }
         }
         // the residents, and the spot the guards send you to
         t.site("cap_slums", 11, y + 1, 40);

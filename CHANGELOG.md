@@ -20,6 +20,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (signs pixel-identical); the build now needs Hytale installed.
 - Checked on Hytale **0.8.3** (headless: content checks passed).
 
+### Changed (2026-12-23: Cinder Row you can walk through)
+- **The slum alleys are walkable again** (you had to climb over roofs to get two blocks on). Clutter (trash, rubble,
+  crates) now only goes against a wall, never in a one-block passage, and each piece only if every alley cell and
+  every door can still be reached on foot (a walk over the whole district while it's built). All 13 shack doors
+  reachable, the strip along the south wall clear.
+- **Lanterns hang from the walls** now: one beside every shack door, from a deadwood beam sticking out of the wall
+  at the eaves (the ruins lantern's hanging version), instead of on posts standing in the alleys (a fence arm was
+  tried first and looked odd). Content version 34; capital version 10 (rebuilds once, signs included).
+
+### Changed (2026-12-23: signs above the doors)
+- The capital's hanging signs (inn, guild, bank, barracks and every shop) now hang **straight above their door**
+  instead of two blocks along the wall (all 11 checked against the city plan). Capital version 8: an existing
+  Corvenhall rebuilds itself once on the next start ("Capital: city built" in the log). The signs themselves
+  passed in game (Waila names them, e.g. "Inn Sign").
+
 ### Added (2026-12-23: the world map is the travel map, and it remembers)
 - **Talking to a Travel Master opens the game's own world map** (click-and-drag, wheel zoom) with every caravan
   stop pinned: red wagon wheel = unlocked, grey = locked (hover for the name). **Right-click an unlocked pin ->

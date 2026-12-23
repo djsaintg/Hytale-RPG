@@ -1,6 +1,6 @@
 {
   "name": "Brightvale",
-  "contentVersion": 32,
+  "contentVersion": 34,
   "craftShops": {
     "guild_crafts": {
       "title": "Orrin's Workshop",
@@ -4986,6 +4986,8 @@
     "slum_rubble2": "Rubble_Slate",
     "slum_trash": "Deco_Trash_Pile_Large",
     "slum_lantern": "Furniture_Human_Ruins_Lantern",
+    "slum_lantern_hanging": "Furniture_Human_Ruins_Lantern_Ceiling",
+    "slum_lantern_arm": "Wood_Deadwood_Beam",
     "slum_pot": "Furniture_Human_Ruins_Pot",
     "grass": "Soil_Grass"
   },
