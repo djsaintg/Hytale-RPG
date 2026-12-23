@@ -20,6 +20,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (signs pixel-identical); the build now needs Hytale installed.
 - Checked on Hytale **0.8.3** (headless: content checks passed).
 
+### Added (2026-12-23: the world map remembers, and the travel window is a small world map)
+- **Explored-map memory.** Hytale 0.8's world map only keeps the area around you and forgets the rest. Hytale RPG now
+  keeps a copy of every map tile the game drew near you (only what you've actually seen), per character and world
+  (`explored/<world>/<uuid>.bin`, gzip), and puts those tiles back on your map once the game drops them. Re-showing
+  a tile never loads or generates a chunk; tiles refresh when you're near them again.
+- **Caravan Routes is a small copy of your world map:** your explored tiles behind everything, unexplored land
+  blank. **Every Travel Master's stop has a pin**; stops you haven't unlocked are grey and disabled ("not unlocked
+  yet") until you talk to that Travel Master (checked on the server too). Each name sits above its pin, so the road
+  stays visible, and the road has a dark rim with a light centre.
+
+### Changed (2026-12-23: side quests stay out of the tracker until accepted)
+- New quest flag `"side": true` (General Gorrak has it). **Main-story quests still show up as soon as they can be
+  picked up** ("Talk to the Lord Regent" for Out of the Breach); **side quests only join the tracker once
+  accepted**. Their givers still get the gold "!". Order is unchanged: tutorial, then lowest level, with main story
+  winning a tie over a side quest of the same level. Content version 30 (worlds update their copy on next start).
+
 ### Added (2026-12-20: shops across the capital, Cinder Row)
 - **The capital's armourers and weaponsmiths** each have their own shop in a house somewhere in the city: heavy,
   leather and cloth armour, shields, swords, daggers, bows. Ask a guard for directions.

@@ -1,0 +1,7 @@
+// A stop you haven't unlocked yet (talk to its Travel Master): a grey pin; its name button is disabled.
+Group {
+  Anchor: (Width: 14, Height: 14);
+  Background: #2a1a0a;
+  Padding: 3;
+  Group { Anchor: (Full: 0); Background: #8a8a8a; }
+}

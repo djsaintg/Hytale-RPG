@@ -1,0 +1,6 @@
+// One patch of the real world map behind the travel map (TravelPage sets its Anchor and colour; a row of the same
+// colour is one wide patch): the explored world map, 2026-12-23.
+Group {
+  Anchor: (Width: 12, Height: 12);
+  Background: #1b2027;
+}

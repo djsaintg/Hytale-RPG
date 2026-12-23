@@ -48,6 +48,7 @@ public final class RpgPlugin extends JavaPlugin {
     private Anchor anchor;
     private volatile GameEngine engine;
     private Spawner spawner;
+    private MapMemory mapMemory;
     private EffectRunner effects;
     private EndlessLeveling el;
     /** last seen EL skill points per player (to notice "spent a point" for the tutorial) */
@@ -72,6 +73,7 @@ public final class RpgPlugin extends JavaPlugin {
         players = new PlayerStore(getDataDirectory());
         anchor = Anchor.load(getDataDirectory());
         spawner = new Spawner(getDataDirectory(), getLogger());
+        mapMemory = new MapMemory(getDataDirectory(), getLogger());
         overheads = new Overheads(getLogger());
         spawner.setOverheads(overheads);
         effects = new EffectRunner(this);
@@ -232,6 +234,7 @@ public final class RpgPlugin extends JavaPlugin {
         if (autosave != null) autosave.cancel(false);
         if (players != null) players.saveAll();
         if (spawner != null) spawner.save();
+        if (mapMemory != null) mapMemory.saveAll();
     }
 
     // ---- content / engine -------------------------------------------------------------------------
@@ -290,6 +293,11 @@ public final class RpgPlugin extends JavaPlugin {
         } catch (IOException | RuntimeException e) {
             getLogger().atSevere().withCause(e).log("Could not load RPG content");
         }
+    }
+
+    /** Explored world-map memory (the world map keeps what you've seen; the travel window draws from it). */
+    MapMemory mapMemory() {
+        return mapMemory;
     }
 
     public GameEngine engine() {
@@ -414,6 +422,7 @@ public final class RpgPlugin extends JavaPlugin {
 
     private void handleJoin(PlayerRef playerRef, Ref<EntityStore> ref, World world) {
         if (online.putIfAbsent(playerRef.getUuid(), playerRef) != null) return;   // already joined
+        mapMemory.forgetShown(playerRef.getUuid());   // a fresh client map: put the explored tiles back
         try {
             world.getWorldMapManager().addMarkerProvider(QuestMarkerProvider.KEY, questMarkers);
         } catch (RuntimeException ex) {
@@ -1130,11 +1139,21 @@ public final class RpgPlugin extends JavaPlugin {
                 Ref<EntityStore> ref = playerRef.getReference();
                 if (ref == null || !ref.isValid()) continue;
                 World world = ref.getStore().getExternalData().getWorld();
-                world.execute(() -> tickPlayer(world, playerRef, e));
+                world.execute(() -> {
+                    tickPlayer(world, playerRef, e);
+                    try {
+                        Ref<EntityStore> r = playerRef.getReference();
+                        TransformComponent tc = r == null || !r.isValid() ? null : r.getStore().getComponent(r, TransformComponent.getComponentType());
+                        if (tc != null) mapMemory.update(world, playerRef, tc.getPosition().x(), tc.getPosition().z());
+                    } catch (RuntimeException ex) {
+                        getLogger().atWarning().withCause(ex).log("Explored map update failed");
+                    }
+                });
             } catch (RuntimeException ex) {
                 getLogger().atWarning().withCause(ex).log("RPG tick failed");
             }
         }
+        mapMemory.tickDone();
     }
 
     private int breachTicks;

@@ -1,6 +1,6 @@
 {
   "name": "Brightvale",
-  "contentVersion": 29,
+  "contentVersion": 30,
   "craftShops": {
     "guild_crafts": {
       "title": "Orrin's Workshop",
@@ -2340,6 +2340,7 @@
     {
       "id": "general",
       "title": "General Gorrak",
+      "side": true,
       "giver": "scout",
       "offer": "scout_general",
       "waiting": "scout_general_wait",

@@ -24,9 +24,10 @@ Group {
         Anchor: (Top: 12, Width: 608, Height: 368);
         Background: #6b4f2a;
         Padding: 4;
-        Group #Map { Anchor: (Full: 0); Background: #d9c49a; }
+        // unexplored = the world map's blank background; explored tiles are painted on from code (TravelPage)
+        Group #Map { Anchor: (Full: 0); Background: #1b2027; }
         // compass mark, top right (map is drawn north up)
-        Label #North { Anchor: (Top: 8, Right: 12, Width: 30, Height: 20); Text: "N ^"; Style: (HorizontalAlignment: End, FontSize: 14, TextColor: #6b4f2a, RenderBold: true); }
+        Label #North { Anchor: (Top: 8, Right: 12, Width: 30, Height: 20); Text: "N ^"; Style: (HorizontalAlignment: End, FontSize: 14, TextColor: #e8d8a8, RenderBold: true); }
       }
     }
 

@@ -1,0 +1,7 @@
+// The pin that marks a stop exactly on the road (its name button sits above it, so it no longer hides the road).
+Group {
+  Anchor: (Width: 14, Height: 14);
+  Background: #2a1a0a;
+  Padding: 3;
+  Group { Anchor: (Full: 0); Background: #c8402a; }
+}

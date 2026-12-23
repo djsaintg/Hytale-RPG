@@ -1,5 +1,8 @@
-// One dot of the road drawn on the travel map (TravelPage places them along the real road).
+// One dot of the road drawn on the travel map (TravelPage places them along the real road). Dark rim + light
+// centre so it reads on grass, sand and water alike (2026-12-23: hard to see).
 Group {
-  Anchor: (Width: 6, Height: 6);
-  Background: #7a5a30;
+  Anchor: (Width: 9, Height: 9);
+  Background: #2a1a0a;
+  Padding: 2;
+  Group { Anchor: (Full: 0); Background: #f2dca6; }
 }

@@ -1,11 +1,16 @@
-// One stop on the travel map (TravelPage sets its Anchor, text and click). The button is wide enough for a full
-// town name; the stop you're at gets a small "you are here" tag under it instead of "(here)" in the button
-// (that got cut off: "THE CAPITAL (HE...", 2026-12-20).
+// One stop on the travel map (TravelPage sets its Anchor, text and click). It sits ABOVE the stop's pin, so the
+// road and the town's ring road stay visible (2026-12-23); "you are here" goes over the button, on a dark band so
+// it reads on any map colour (hidden on the other stops).
 $C = "../Common.ui";
 
 Group {
   LayoutMode: Top;
-  Anchor: (Width: 200, Height: 52);
-  $C.@SmallSecondaryTextButton #Stop { @Text = ""; @Anchor = Anchor(Width: 200); }
-  Label #HereTag { Anchor: (Top: 2, Height: 16); Style: (HorizontalAlignment: Center, FontSize: 13, TextColor: #6b2f12, RenderBold: true); }
+  Anchor: (Width: 160, Height: 52);
+  Group #HereBox {
+    Anchor: (Height: 16);
+    Background: #000000(0.5);
+    Visible: false;
+    Label #HereTag { Anchor: (Full: 0); Style: (HorizontalAlignment: Center, FontSize: 13, TextColor: #ffe9a8, RenderBold: true); }
+  }
+  $C.@SmallSecondaryTextButton #Stop { @Text = ""; @Anchor = Anchor(Top: 2, Width: 160); }
 }

@@ -253,6 +253,11 @@ public final class Content {
         public Gift gift;
         /** Suggested level (0 = follow the quest chain order); the lowest-level active quest gets the focus. */
         public int level;
+        /**
+         * Optional side quest (2026-12-23, djsaintg: General Gorrak): it only joins the tracker once accepted (main
+         * quests show as soon as they can be picked up). Same level order as main quests; main wins a tie.
+         */
+        public boolean side;
     }
 
     public static final class Objective {

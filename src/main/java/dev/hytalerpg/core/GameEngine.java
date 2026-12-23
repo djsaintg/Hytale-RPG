@@ -804,8 +804,9 @@ public final class GameEngine {
     /** What the quest tracker HUD shows: the current quest, its objectives with counts, and a hint. */
     /**
      * Everything the tracker shows: every active quest and every quest waiting to be picked up, focused one
-     * first. Focus = tutorial first, then the lowest suggested level, then the quest chain's own order (so the
-     * next step of the story wins over side quests).
+     * first. Focus = tutorial first, then the lowest suggested level, then main story before side quests at the
+     * same level, then the quest chain's own order. Main-story quests show up as soon as they can be picked up
+     * ("Talk to ..."); side quests ("side": true) only join the tracker once accepted (djsaintg 2026-12-23).
      */
     public Tracker tracker(PlayerState p) {
         List<Tracker.Entry> active = new ArrayList<>(), waiting = new ArrayList<>();
@@ -813,7 +814,7 @@ public final class GameEngine {
         for (int idx = 0; idx < content.quests.size(); idx++) {
             Content.Quest q = content.quests.get(idx);
             QuestStatus st = p.status(q.id);
-            int key = (q.tutorial ? -1_000_000 : 0) + q.level * 1000 + idx;
+            int key = (q.tutorial ? -1_000_000 : 0) + q.level * 1000 + (q.side ? 500 : 0) + idx;   // < 500 quests
             if (st == QuestStatus.ACTIVE || st == QuestStatus.READY) {
                 List<Tracker.Line> lines = new ArrayList<>();
                 double[] target = null;
@@ -830,7 +831,7 @@ public final class GameEngine {
                     }
                 }
                 insert(active, activeKeys, key, new Tracker.Entry(q.id, q.title, summaryOf(q), lines, hintOf(q), target, false, ""));
-            } else if (isAvailable(p, q) && q.giver != null && !q.giver.isEmpty()) {
+            } else if (!q.side && isAvailable(p, q) && q.giver != null && !q.giver.isEmpty()) {
                 insert(waiting, waitingKeys, key, new Tracker.Entry(q.id, q.title, summaryOf(q),
                     List.of(new Tracker.Line("Talk to " + npcName(q.giver), false)), hintOf(q), npcPlace(q.giver), true, ""));
             }
