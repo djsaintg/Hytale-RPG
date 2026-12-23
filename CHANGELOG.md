@@ -20,6 +20,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (signs pixel-identical); the build now needs Hytale installed.
 - Checked on Hytale **0.8.3** (headless: content checks passed).
 
+### Fixed (2026-12-23: tall furniture vanishing on a section line)
+- **Beds, wardrobes, tall chairs and doors could vanish** when they straddled one of the world's 32-block section
+  lines: the town builder writes sections in no fixed order, so the section above could clear the piece's top half
+  after it was placed, and the game dropped the broken piece (the Regent's apartment floor sat at y 127 in the play-test
+  world: its bed, wardrobe and chairs were missing). Multi-block pieces are now written in a second pass, after
+  every section's ordinary blocks. Full self-test build of Fairford and Corvenhall passed; the Regent's bed,
+  wardrobe and chairs PASSED in game. Capital version 16 (also lifts the windows and banners behind the dais).
+
+### Added (2026-12-23: the Regent's Hall and apartment)
+- **The keep is furnished.** Ground floor: the **Regent's Hall**, Corvenhall's civic offices: a blue runner with a
+  gold border set into the floor up the middle (the royal carpet's diagonal pattern looked crooked in a row), Lord
+  Regent Thorne in front of his throne on the dais with nothing hiding him (banners either side of the throne and
+  windows set for the dais level, symmetrical around him; a statue on each corner), his
+  desk on a raised side platform to the north, **four clerks**
+  at desks along the sides (Edda Marlow, Clerk of Records; Perrin Vale, Tax Clerk; Wenna Fairbrook, Scribe; Osric
+  Lowe, Archivist) with bookshelves behind them, benches and plants by the door.
+- **Upstairs, the Regent's apartment** (grander than the inn's gold penthouse), in **rooms with marble partition
+  walls** off a gallery through the middle: the study where the stair arrives (desk, a wall of books), a dining room
+  for eight, a sitting room (royal couches and table), and the bedroom (royal four-poster with clear space round it,
+  wardrobe, chest), with statues, paintings and lanterns, and **Hollis Grey, Steward of the Keep**. Royal and Temple
+  Light furniture.
+- **The Regent's own guard:** two knights in full mithril (Ser Aldric Vance and Dame Corra Hale, Knights of the
+  Regent's Guard) stand either side of him on the dais, a step above the door guards. New NPC role
+  `Rpg_Townsfolk_Regent_Guard` (the game's Temple_Mithril_Guard appearance, referenced by id).
+- Checked against the city plan: no furniture overlaps, every NPC has room and can be walked up to, the stair
+  reaches every room, a clear view from the door to the Regent. Content version 37; capital version 14 (rebuilds once).
+
 ### Changed (2026-12-23: Cinder Row you can walk through)
 - **The slum alleys are walkable again** (you had to climb over roofs to get two blocks on). Clutter (trash, rubble,
   crates) now only goes against a wall, never in a one-block passage, and each piece only if every alley cell and

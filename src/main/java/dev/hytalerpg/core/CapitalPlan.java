@@ -841,6 +841,149 @@ public final class CapitalPlan {
         t.lights(x1 + 1, z1 + 1, x2 - 1, z2 - 1, top);
     }
 
+    /**
+     * Inside the keep (djsaintg 2026-12-23: a ruler doesn't work from an empty hall). The keep is x 112..134, z -18..18,
+     * door west at z 0, walls up to y+12. Ground floor (y+1..y+5): the Regent's Hall, Corvenhall's civic offices: a
+     * royal carpet up the middle to the dais, the Regent's desk on it (chair, banners, a statue on each corner), four
+     * clerks at desks along the sides with bookshelves behind them, benches and plants by the door. A stair in the
+     * north-east corner climbs to floor 2 (floor at y+6): the Regent's apartment, grander than the inn's gold
+     * penthouse, in rooms off a gallery: study, dining room for eight, sitting room, bedroom (royal four-poster,
+     * wardrobe, chest), and a steward. Royal + Temple Light furniture (vanilla blocks by id).
+     */
+    static void regentHall(TownPlan t, int y) {
+        int g = y + 1, up = y + 6, f = up + 1;
+        // ---- ground floor ----
+        // a blue runner with a gold border set into the floor from the door to the dais (djsaintg 2026-12-23: the
+        // royal carpet's own pattern runs diagonally, a row of them looked crooked); flush, so nothing to trip on
+        t.fill(113, y, -1, 129, y, 0, "runner");
+        t.fill(113, y, -2, 129, y, -2, "runner_edge");
+        t.fill(113, y, 1, 129, y, 1, "runner_edge");
+        // the throne in the middle of the dais, the Regent in front of it between his two guards; nothing in front
+        // of him (djsaintg 2026-12-23: a desk on the raised dais hid him). His desk is on a side platform (north).
+        t.site("cap_regent", 132, y + 2, 0);
+        // his own guard, in mithril, one each side of him (djsaintg 2026-12-23: more than the door guards)
+        t.site("cap_regent_guard_n", 132, y + 2, -2);
+        t.site("cap_regent_guard_s", 132, y + 2, 2);
+        t.put(133, y + 2, 0, "royal_chair", TownPlan.WEST);                                       // the throne
+        // the work station: the dais runs on north into a raised side platform, his desk against the east wall
+        t.fill(130, y + 1, -8, 133, y + 1, -4, "cap_trim");
+        t.put(132, y + 2, -7, "temple_table", TownPlan.SOUTH);                                    // x 132..133, z -7..-6
+        t.put(131, y + 2, -6, "royal_chair", TownPlan.EAST);                                      // facing the desk
+        t.set(132, y + 3, -7, "inkwell");
+        t.set(133, y + 3, -7, "books");
+        t.set(132, y + 3, -6, "scroll");
+        t.set(130, y + 2, -8, "cap_lamp");
+        // the wall behind the dais, laid out for the dais level (djsaintg 2026-12-23: its windows and banners sat a
+        // block too low behind him): the building's window grid there is walled up, then banners either side of the
+        // throne, a window each side of them and one over the work station, all a block higher than the hall's
+        for (int z = -8; z <= 3; z++) t.set(134, y + 2, z, "cap_wall");
+        t.set(133, y + 4, -1, "cap_banner", TownPlan.WEST);
+        t.set(133, y + 4, 1, "cap_banner", TownPlan.WEST);
+        t.set(134, y + 3, -3, "cap_window", TownPlan.ALONG_Z);
+        t.set(134, y + 3, 3, "cap_window", TownPlan.ALONG_Z);
+        t.set(134, y + 3, -6, "cap_window", TownPlan.ALONG_Z);
+        t.put(130, y + 2, -3, "cap_statue", TownPlan.WEST);
+        t.put(130, y + 2, 3, "cap_statue", TownPlan.WEST);
+        // the clerks: desks facing the aisle, a chair for visitors in front, papers on top
+        int[][] clerks = {{116, -12, -14, -10}, {121, -12, -14, -10}, {116, 11, 14, 10}, {121, 11, 14, 10}};
+        for (int i = 0; i < clerks.length; i++) {
+            int[] c = clerks[i];
+            boolean north = c[1] < 0;
+            t.put(c[0], g, c[1], "desk", TownPlan.SOUTH);                                         // x..x+1, z..z+1
+            t.set(c[0], g + 1, c[1] + (north ? 0 : 1), "books");
+            t.set(c[0] + 1, g + 1, c[1] + (north ? 0 : 1), i % 2 == 0 ? "inkwell" : "scroll");
+            t.put(c[0], g, c[3], "chair", north ? TownPlan.NORTH : TownPlan.SOUTH);               // the visitor's chair
+            t.site("cap_clerk_" + (i + 1), c[0] + 1, g, c[2]);
+        }
+        // bookshelves two high along the long walls (the north one stops short of the stair)
+        for (int x = 114; x <= 122; x++) for (int by = g; by <= g + 1; by++) t.put(x, by, -17, "bookshelf", TownPlan.SOUTH);
+        for (int x = 114; x <= 128; x++) for (int by = g; by <= g + 1; by++) t.put(x, by, 17, "bookshelf", TownPlan.NORTH);
+        // benches for petitioners and plants by the door
+        t.put(115, g, -5, "cap_bench", TownPlan.SOUTH);
+        t.put(115, g, 5, "cap_bench", TownPlan.NORTH);
+        t.set(113, g, -3, "royal_pot");
+        t.set(113, g, 3, "royal_pot");
+        // ---- the stair: x 124 (y+1) .. 128 (y+5) along the north wall, climbing east, arriving at x 129 on floor 2 ----
+        t.fill(113, up, -17, 133, up, 17, "cap_floor");
+        for (int k = 0; k < 5; k++) {
+            int x = 124 + k, sy = y + 1 + k;
+            t.fill(x, sy, -16, x, sy, -15, "cap_stair", TownPlan.stairRot(1, 0));
+            if (sy > y + 1) t.fill(x, y + 1, -16, x, sy - 1, -15, "cap_wall");
+            if (k >= 2) t.fill(x, up, -16, x, up, -15, AIR);                                      // headroom
+        }
+        t.fenceLine(125, -14, 128, -14, up + 1, "cap_rail");
+        t.fenceLine(125, -16, 125, -15, up + 1, "cap_rail");
+        t.lights(113, -13, 133, 17, up - 1);                                                     // under floor 2
+        t.lights(113, -17, 122, -14, up - 1);
+        // ---- floor 2: the Regent's apartment ----
+        for (int x = 114; x <= 132; x += 3) {
+            t.set(x, y + 8, -18, "cap_window", TownPlan.ALONG_X);
+            t.set(x, y + 8, 18, "cap_window", TownPlan.ALONG_X);
+        }
+        for (int z = -16; z <= 16; z += 3) {
+            if (Math.abs(z) > 1) t.set(112, y + 8, z, "cap_window", TownPlan.ALONG_Z);
+            t.set(134, y + 8, z, "cap_window", TownPlan.ALONG_Z);
+        }
+        // rooms (djsaintg 2026-12-23: partition walls instead of one open floor): marble walls to the ceiling along
+        // z -3 and z 3 leave a gallery (z -2..2) through the middle; a wall at x 123 splits each side into two rooms;
+        // wide arches (2 wide, 3 high) open each room onto the gallery.
+        int wallTop = y + 11;
+        t.fill(113, f, -3, 133, wallTop, -3, "cap_wall");
+        t.fill(113, f, 3, 133, wallTop, 3, "cap_wall");
+        t.fill(123, f, -17, 123, wallTop, -4, "cap_wall");
+        t.fill(123, f, 4, 123, wallTop, 17, "cap_wall");
+        for (int ax : new int[] {117, 128}) {
+            t.fill(ax, f, -3, ax + 1, f + 2, -3, AIR);
+            t.fill(ax, f, 3, ax + 1, f + 2, 3, AIR);
+        }
+        // the study (north-east, where the stair arrives): desk, chair, a wall of books
+        t.put(130, f, -10, "desk", TownPlan.SOUTH);                                               // x 130..131, z -10..-9
+        t.put(130, f, -8, "royal_chair", TownPlan.NORTH);
+        t.set(130, f + 1, -10, "scroll");
+        t.set(131, f + 1, -10, "inkwell");
+        for (int z = -13; z <= -5; z++) for (int by = f; by <= f + 1; by++) t.put(133, by, z, "bookshelf", TownPlan.WEST);
+        t.set(124, f, -5, "cap_lamp");
+        // the dining room (north-west): a long table for eight
+        t.put(116, f, -11, "temple_table", TownPlan.SOUTH);                                       // x 116..117, z -11..-10
+        t.put(118, f, -11, "temple_table", TownPlan.SOUTH);                                       // x 118..119
+        for (int x = 116; x <= 119; x++) {
+            t.put(x, f, -12, "royal_chair", TownPlan.SOUTH);
+            t.put(x, f, -9, "royal_chair", TownPlan.NORTH);
+            t.set(x, f + 1, x % 2 == 0 ? -11 : -10, "plate");
+        }
+        t.set(117, f + 1, -10, "mug");
+        t.set(118, f + 1, -11, "mug");
+        t.put(113, f + 1, -10, "painting", TownPlan.EAST);
+        for (int[] c : new int[][] {{114, -16}, {122, -16}, {114, -4}}) t.set(c[0], f, c[1], "cap_lamp");
+        // the sitting room (south-west): two couches facing a royal table
+        t.put(118, f, 9, "royal_couch", TownPlan.SOUTH);                                          // x 117..118, z 9
+        t.put(117, f, 10, "royal_table", TownPlan.SOUTH);                                         // x 117..118, z 10..11
+        t.put(117, f, 12, "royal_couch", TownPlan.NORTH);                                         // x 117..118, z 12
+        t.set(117, f + 1, 10, "mug");
+        t.set(114, f, 16, "royal_pot");
+        t.set(122, f, 16, "royal_pot");
+        t.put(113, f, 13, "cap_statue", TownPlan.EAST);
+        t.put(113, f + 1, 9, "painting", TownPlan.EAST);
+        t.set(114, f, 4, "cap_lamp");
+        // the bedroom (south-east): the royal four-poster with a clear block all round it, wardrobe, chest, lanterns
+        t.put(127, f, 10, "bed_gold", TownPlan.SOUTH);                                            // x 127..129, z 10..13
+        t.put(133, f, 6, "royal_wardrobe", TownPlan.WEST);                                        // z 5..6
+        t.put(133, f, 16, "royal_chest", TownPlan.WEST);                                          // z 15..16
+        t.set(132, f, 10, "cap_lamp");
+        t.set(124, f, 16, "cap_lamp");
+        t.set(124, f, 4, "cap_lamp");
+        // the gallery through the middle: statues at the west end, paintings on the room walls, lanterns
+        t.put(113, f, -2, "cap_statue", TownPlan.EAST);
+        t.put(113, f, 2, "cap_statue", TownPlan.EAST);
+        for (int x : new int[] {121, 125}) {
+            t.put(x, f + 1, -2, "painting", TownPlan.SOUTH);
+            t.put(x, f + 1, 2, "painting", TownPlan.NORTH);
+        }
+        t.set(133, f, -2, "cap_lamp");
+        t.set(133, f, 2, "cap_lamp");
+        t.site("cap_steward", 126, f, 0);
+    }
+
     /** The keep at the east end: a great hall, a tall central tower, a paved court in front with guards. */
     static void keep(TownPlan t, int y) {
         t.fill(105, y, -12, 111, y, 12, "cap_plaza");
@@ -858,7 +1001,7 @@ public final class CapitalPlan {
         t.gable(119, -4, 127, 4, top + 1, false, "cap_roof", "cap_wall");
         // the throne dais at the back of the hall
         t.fill(130, y + 1, -3, 133, y + 1, 3, "cap_trim");
-        t.site("cap_regent", 131, y + 2, 0);
+        regentHall(t, y);
         t.site("cap_keep_guard_n", 109, y + 1, -4);
         t.site("cap_keep_guard_s", 109, y + 1, 4);
         for (int z : new int[] {-10, 10}) lampPost(t, 106, z, y);

@@ -38,7 +38,8 @@ to with dialogue choices, a forced tutorial, and a quest chain that ends with an
   you've explored on it (per character), and never reveals what you haven't seen.
 - 🍺 **The capital's services**: **The Gilded Hearth** inn (rent a room, large room or penthouse until morning; you
   respawn at its bed and only guests can open its door), a two-storey **Artisans' Guild** with free benches,
-  **guards who give directions** (a pin on your map and compass), specialist shops scattered through the city,
+  **guards who give directions** (a pin on your map and compass), the **Regent's Hall** in the keep (clerks at
+  their desks, the Lord Regent's apartment upstairs), specialist shops scattered through the city,
   the **Cinder Row** slums, and **Chapter 1**: the Lord Regent sends you into the Goblin Breaches, with the
   tracker pointing at the nearest one.
 - 💰 **WoW-style money** (a purse, not items), a refugee market, guild craftsmen and armory merchants who make

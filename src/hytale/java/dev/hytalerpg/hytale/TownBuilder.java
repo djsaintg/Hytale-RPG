@@ -851,10 +851,42 @@ public final class TownBuilder {
             types.put(key, assets.getAsset(index));
             ids.put(key, index);
         }
-        // group by 32^3 section; later blocks overwrite earlier ones, so keep order within a section
+        ChunkStore chunks = world.getChunkStore();
+        int[] written = {0, 0};
+        int[] connected = {0};
+        // final block per cell, so the connected pass only touches fences/doors that survived later writes
+        Map<String, TownPlan.Block> last = new HashMap<>();
+        for (TownPlan.Block b : planBlocks) last.put(b.x() + "," + b.y() + "," + b.z(), b);
+        java.util.Set<Long> fluidChunks = new java.util.HashSet<>();
+        // Multi-block furniture (beds, wardrobes, tall chairs) goes in a second pass, after every section's ordinary
+        // blocks (2026-12-23): sections are written in no fixed order, so a piece straddling a section line could have
+        // its upper part cleared by the next section's air written afterwards, and the game drops a broken piece (the
+        // Regent's bed, wardrobe and chairs at y 127..129 vanished; the floor sat on a 32-block line). Only pieces
+        // that are the last word on their cell are held back, so the plan's own overwrites still win.
+        List<TownPlan.Block> early = new ArrayList<>(), late = new ArrayList<>();
+        for (TownPlan.Block b : planBlocks) {
+            boolean multi = TownPlan.footprint(b).size() > 1;
+            (multi && last.get(b.x() + "," + b.y() + "," + b.z()) == b ? late : early).add(b);
+        }
+        writeSections(chunks, early, ids, types, fluids, ax, az, written, connected, fluidChunks, last)
+            .thenCompose(v -> writeSections(chunks, late, ids, types, fluids, ax, az, written, connected, fluidChunks, last))
+            .whenComplete((v, err) -> world.execute(() -> {
+            if (err != null) plugin.getLogger().atWarning().withCause(err).log("Town build had errors");
+            for (long c : fluidChunks) world.getNotificationHandler().updateChunk(c);
+            plugin.getLogger().atInfo().log("Town build: %d blocks written, %d fluid cells, %d fences/doors connected",
+                written[0], written[1], connected[0]);
+            done.run();
+        }));
+    }
+
+    /** Writes blocks section by section (32^3, order kept within a section); completes when all are written. */
+    private CompletableFuture<Void> writeSections(ChunkStore chunks, List<TownPlan.Block> list, Map<String, Integer> ids,
+                                                  Map<String, BlockType> types, Map<String, Fluid> fluids, int ax, int az,
+                                                  int[] written, int[] connected, java.util.Set<Long> fluidChunks,
+                                                  Map<String, TownPlan.Block> last) {
         Map<Long, List<TownPlan.Block>> bySection = new HashMap<>();
         List<long[]> order = new ArrayList<>();
-        for (TownPlan.Block b : planBlocks) {
+        for (TownPlan.Block b : list) {
             int wx = ax + b.x(), wz = az + b.z();
             long key = (((long) (wx >> ChunkUtil.BITS)) << 42) ^ (((long) (b.y() >> ChunkUtil.BITS)) << 21) ^ (wz >> ChunkUtil.BITS);
             bySection.computeIfAbsent(key, k -> {
@@ -862,14 +894,7 @@ public final class TownBuilder {
                 return new ArrayList<>();
             }).add(b);
         }
-        ChunkStore chunks = world.getChunkStore();
         List<CompletableFuture<Void>> writes = new ArrayList<>();
-        int[] written = {0, 0};
-        int[] connected = {0};
-        // final block per cell, so the connected pass only touches fences/doors that survived later writes
-        Map<String, TownPlan.Block> last = new HashMap<>();
-        for (TownPlan.Block b : planBlocks) last.put(b.x() + "," + b.y() + "," + b.z(), b);
-        java.util.Set<Long> fluidChunks = new java.util.HashSet<>();
         for (long[] s : order) {
             List<TownPlan.Block> blocks = bySection.get(s[0]);
             CompletableFuture<Void> f = chunks.getChunkSectionReferenceAtBlockAsync((int) s[1], (int) s[2], (int) s[3], GetChunkFlags.NONE)
@@ -901,13 +926,7 @@ public final class TownBuilder {
                 }, world);
             writes.add(f);
         }
-        CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new)).whenComplete((v, err) -> world.execute(() -> {
-            if (err != null) plugin.getLogger().atWarning().withCause(err).log("Town build had errors");
-            for (long c : fluidChunks) world.getNotificationHandler().updateChunk(c);
-            plugin.getLogger().atInfo().log("Town build: %d blocks written, %d fluid cells, %d fences/doors connected",
-                written[0], written[1], connected[0]);
-            done.run();
-        }));
+        return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
     }
 
     /** Runs the game's connected-block rules on every fence/door, like a player placement does. */

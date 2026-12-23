@@ -27,6 +27,7 @@ items.Rpg_Quiver_Mithril.description = Holds 8 stacks of arrows; bows draw from 
 npcRoles.Rpg_Caravan_Horse.name = Caravan Horse
 npcRoles.Rpg_Caravan_Camel.name = Caravan Camel
 npcRoles.Rpg_Townsfolk_Kweebec_Seedling.name = Kweebec Seedling
+npcRoles.Rpg_Townsfolk_Regent_Guard.name = Regent's Guard
 items.Upgrade_Backpack_1.name = Leather Pack
 items.Upgrade_Backpack_1.description = A bag: right-click to wear it in a free bag slot (+9 backpack slots). See your bags with B.
 items.Upgrade_Backpack_2.name = Sturdy Pack

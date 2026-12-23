@@ -578,7 +578,7 @@ public final class RpgPlugin extends JavaPlugin {
      * 2 = the whole city (step 1 built only the gate); 3 = keep hall without the tower walls inside it, canal bridge
      * rails on the deck (2026-12-20). Older capitals are rebuilt in place on the next join.
      */
-    static final int CAPITAL_VERSION = 10;   // 10 (2026-12-23): lantern arms are deadwood beams.   // 9 (2026-12-23): Cinder Row alleys walkable, lanterns on the walls.   // 8 (2026-12-23): hanging signs straight above their doors.   // 7 (2026-12-20): hanging shop signs.   // 6 (2026-12-20): inn tables moved, flight B two wide, corner rails (inn + guild).   // 5 (2026-12-20): specialist shops in houses across the city, Cinder Row (the slums).   // 4 (2026-12-20): the 3-storey inn with rooms to rent, the 2-storey artisans' guild
+    static final int CAPITAL_VERSION = 16;   // 16 (2026-12-23): windows + banners behind the dais at the dais level.     // 15 (2026-12-23): rebuild with the two-pass writer (tall furniture on a section line).   // 14: Regent's Hall + apartment in rooms, mithril guards, runner, throne + side desk.   // 10 (2026-12-23): lantern arms are deadwood beams.   // 9 (2026-12-23): Cinder Row alleys walkable, lanterns on the walls.   // 8 (2026-12-23): hanging signs straight above their doors.   // 7 (2026-12-20): hanging shop signs.   // 6 (2026-12-20): inn tables moved, flight B two wide, corner rails (inn + guild).   // 5 (2026-12-20): specialist shops in houses across the city, Cinder Row (the slums).   // 4 (2026-12-20): the 3-storey inn with rooms to rent, the 2-storey artisans' guild
     private volatile boolean buildingRoads;
     final Taxi taxi = new Taxi(this);
     /** Floating quest markers + the title line under townsfolk names. */

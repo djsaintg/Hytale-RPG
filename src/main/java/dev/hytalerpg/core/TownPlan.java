@@ -61,7 +61,18 @@ public final class TownPlan {
         Map.entry("bed_gold", new int[] {0, 2, 0, 2, 0, 3}),       // Bed_Royal (a four-poster)
         Map.entry("alchemy", new int[] {-1, 0, 0, 1, 0, 0}),       // Bench_Alchemy hitbox
         Map.entry("arcane", new int[] {-1, 0, 0, 1, 0, 0}),        // uses the Bench_Alchemy hitbox
-        Map.entry("farming", new int[] {-1, 0, 0, 1, 0, 0}));
+        Map.entry("farming", new int[] {-1, 0, 0, 1, 0, 0}),
+        // the Regent's keep (2026-12-23), from the game's hitboxes: Bench, Table, Wardrobe, Carpet_Large, Chest_Large,
+        // Chair_Tall, Statue
+        Map.entry("royal_couch", new int[] {-1, 0, 0, 0, 0, 0}),
+        Map.entry("royal_table", new int[] {0, 1, 0, 0, 0, 1}),
+        Map.entry("temple_table", new int[] {0, 1, 0, 0, 0, 1}),
+        Map.entry("royal_wardrobe", new int[] {-1, 0, 0, 1, 0, 0}),
+        Map.entry("royal_carpet", new int[] {0, 1, 0, 0, 0, 1}),
+        Map.entry("royal_chest", new int[] {-1, 0, 0, 0, 0, 0}),
+        Map.entry("royal_chair", new int[] {0, 0, 0, 1, 0, 0}),
+        Map.entry("cap_bench", new int[] {-1, 0, 0, 0, 0, 0}),
+        Map.entry("cap_statue", new int[] {0, 0, 0, 2, 0, 0}));
 
     /** Every cell a block covers (just its own for 1x1 pieces), turned like the game turns hitboxes. */
     public static List<int[]> footprint(Block b) {

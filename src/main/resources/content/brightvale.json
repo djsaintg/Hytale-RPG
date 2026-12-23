@@ -1,6 +1,6 @@
 {
   "name": "Brightvale",
-  "contentVersion": 34,
+  "contentVersion": 37,
   "craftShops": {
     "guild_crafts": {
       "title": "Orrin's Workshop",
@@ -959,6 +959,55 @@
       "yaw": 270,
       "town": "capital"
     },
+    "cap_clerk_1": {
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "yaw": 0,
+      "town": "capital"
+    },
+    "cap_clerk_2": {
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "yaw": 0,
+      "town": "capital"
+    },
+    "cap_clerk_3": {
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "yaw": 180,
+      "town": "capital"
+    },
+    "cap_clerk_4": {
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "yaw": 180,
+      "town": "capital"
+    },
+    "cap_steward": {
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "yaw": 0,
+      "town": "capital"
+    },
+    "cap_regent_guard_n": {
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "yaw": 270,
+      "town": "capital"
+    },
+    "cap_regent_guard_s": {
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "yaw": 270,
+      "town": "capital"
+    },
     "cap_keep_guard_n": {
       "x": 109,
       "y": 1,
@@ -1468,6 +1517,62 @@
       "model": "Rpg_Townsfolk_Klops_Gentleman",
       "place": "cap_regent",
       "idle": "Fairford's road is open again, I hear. The realm owes you more than thanks. We will speak again.",
+      "arrivesOn": "capital_built"
+    },
+    "cap_clerk_1": {
+      "name": "Edda Marlow",
+      "title": "Clerk of Records",
+      "model": "Rpg_Townsfolk_Klops_Gentleman",
+      "place": "cap_clerk_1",
+      "idle": "Births, deeds, debts. If it happened in Corvenhall, it's written down somewhere on this desk.",
+      "arrivesOn": "capital_built"
+    },
+    "cap_clerk_2": {
+      "name": "Perrin Vale",
+      "title": "Tax Clerk",
+      "model": "Rpg_Townsfolk_Klops",
+      "place": "cap_clerk_2",
+      "idle": "Trade's picking up since the East Road opened. So is the paperwork.",
+      "arrivesOn": "capital_built"
+    },
+    "cap_clerk_3": {
+      "name": "Wenna Fairbrook",
+      "title": "Scribe",
+      "model": "Rpg_Townsfolk_Kweebec_Sapling",
+      "place": "cap_clerk_3",
+      "idle": "The Regent dictates faster than I can write. My quill hand hasn't stopped aching since the raids.",
+      "arrivesOn": "capital_built"
+    },
+    "cap_clerk_4": {
+      "name": "Osric Lowe",
+      "title": "Archivist",
+      "model": "Rpg_Townsfolk_Feran_Civilian",
+      "place": "cap_clerk_4",
+      "idle": "Half the old city's records burned. We're rebuilding them one page at a time.",
+      "arrivesOn": "capital_built"
+    },
+    "cap_steward": {
+      "name": "Hollis Grey",
+      "title": "Steward of the Keep",
+      "model": "Rpg_Townsfolk_Klops_Gentleman",
+      "place": "cap_steward",
+      "idle": "His Lordship's rooms are kept just so. Please don't touch the good chairs.",
+      "arrivesOn": "capital_built"
+    },
+    "cap_regent_guard_n": {
+      "name": "Ser Aldric Vance",
+      "title": "Knight of the Regent's Guard",
+      "model": "Rpg_Townsfolk_Regent_Guard",
+      "place": "cap_regent_guard_n",
+      "idle": "Keep your hands where I can see them in His Lordship's presence. Nothing personal.",
+      "arrivesOn": "capital_built"
+    },
+    "cap_regent_guard_s": {
+      "name": "Dame Corra Hale",
+      "title": "Knight of the Regent's Guard",
+      "model": "Rpg_Townsfolk_Regent_Guard",
+      "place": "cap_regent_guard_s",
+      "idle": "Twelve years in the Regent's Guard. The raids were the only time anyone got past the gate.",
       "arrivesOn": "capital_built"
     },
     "cap_keep_guard_n": {
@@ -4988,6 +5093,16 @@
     "slum_lantern": "Furniture_Human_Ruins_Lantern",
     "slum_lantern_hanging": "Furniture_Human_Ruins_Lantern_Ceiling",
     "slum_lantern_arm": "Wood_Deadwood_Beam",
+    "royal_carpet": "Furniture_Royal_Magic_Carpet",
+    "royal_couch": "Furniture_Royal_Magic_Couch",
+    "royal_table": "Furniture_Royal_Magic_Table",
+    "royal_chair": "Furniture_Royal_Magic_Chair",
+    "royal_wardrobe": "Furniture_Royal_Magic_Wardrobe",
+    "royal_chest": "Furniture_Royal_Magic_Chest_Large",
+    "royal_pot": "Furniture_Royal_Magic_Pot",
+    "temple_table": "Furniture_Temple_Light_Table",
+    "runner": "Cloth_Block_Wool_Blue",
+    "runner_edge": "Cloth_Block_Wool_Yellow",
     "slum_pot": "Furniture_Human_Ruins_Pot",
     "grass": "Soil_Grass"
   },
