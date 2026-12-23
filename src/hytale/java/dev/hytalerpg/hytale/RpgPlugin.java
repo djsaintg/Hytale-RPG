@@ -90,6 +90,7 @@ public final class RpgPlugin extends JavaPlugin {
         getCommandRegistry().registerCommand(new TuneCommand());
         emptyElKits();
         getCommandRegistry().registerCommand(new RedoCommand());
+        getCommandRegistry().registerCommand(new RideCommand());
         getEventRegistry().registerGlobal(PlayerReadyEvent.class, this::onPlayerReady);
         getEventRegistry().registerGlobal(PlayerDisconnectEvent.class, this::onPlayerDisconnect);
         getEventRegistry().registerGlobal(com.hypixel.hytale.server.core.event.events.player.PlayerMouseButtonEvent.class, toolbelt::onMouse);
@@ -239,6 +240,22 @@ public final class RpgPlugin extends JavaPlugin {
 
     // ---- content / engine -------------------------------------------------------------------------
 
+    /** Whether this content's "ground" places have had their height set from the world. */
+    private volatile boolean groundSnapped;
+
+    /** Puts "ground": true places (out in the wilds) on the world generator's ground there; once per content load. */
+    private synchronized void snapGroundPlaces(Content content, World world) {
+        if (groundSnapped || content == null || world == null) return;
+        for (var pe : content.places.entrySet()) {
+            if (!pe.getValue().ground) continue;
+            int gy = SpawnTemple.groundAt(world, (int) Math.floor(pe.getValue().x), (int) Math.floor(pe.getValue().z));
+            if (gy == Integer.MIN_VALUE) continue;
+            pe.getValue().y = gy + 1;
+            getLogger().atInfo().log("Place %s stands on the ground at %.0f %.0f %.0f", pe.getKey(), pe.getValue().x, pe.getValue().y, pe.getValue().z);
+        }
+        groundSnapped = true;
+    }
+
     /** (Re)loads the content file and anchors it at the town position. */
     public synchronized void loadEngine() {
         try {
@@ -250,6 +267,8 @@ public final class RpgPlugin extends JavaPlugin {
                 getLogger().atInfo().log("Place follows the town plan: %s", m);
             }
             ContentLoader.anchor(content, anchor.x, anchor.y, anchor.z);
+            groundSnapped = false;
+            snapGroundPlaces(content, defaultWorld());   // no world yet at server start: done again on the first join
             if (!anchor.gatewaySet) {
                 World gw = defaultWorld();
                 int[] g = gw == null ? null : SpawnTemple.findGateway(gw);
@@ -418,6 +437,48 @@ public final class RpgPlugin extends JavaPlugin {
 
     /** A player is really in the world (on its thread): start or continue their story, building the town first if needed. */
     private final QuestMarkerProvider questMarkers = new QuestMarkerProvider(this);
+    private final TravelMarkerProvider travelMarkers = new TravelMarkerProvider(this);
+
+    /**
+     * A player at a Travel Master looking at the real world map (2026-12-23): the stops are pinned on their map until
+     * they walk more than {@link #ROUTE_RANGE} blocks away or {@link #ROUTE_MINUTES} minutes pass.
+     */
+    record RouteSession(String here, double x, double z, long started) { }
+    static final double ROUTE_RANGE = 24;
+    static final long ROUTE_MINUTES = 10;
+    private final Map<UUID, RouteSession> routeSessions = new ConcurrentHashMap<>();
+
+    RouteSession routeSession(UUID player) {
+        return routeSessions.get(player);
+    }
+
+    void endRouteSession(UUID player) {
+        routeSessions.remove(player);
+    }
+
+    /**
+     * A Travel Master's routes (and Caravan Routes' "Open world map"): pin the stops on this player's map and open it
+     * (world thread). False if it couldn't (then the caller shows Caravan Routes instead).
+     */
+    boolean openRouteMap(Ref<EntityStore> ref, Store<EntityStore> store, PlayerRef pr, String here) {
+        TransformComponent tc = store.getComponent(ref, TransformComponent.getComponentType());
+        Player player = store.getComponent(ref, Player.getComponentType());
+        if (tc == null || player == null) return false;
+        routeSessions.put(pr.getUuid(), new RouteSession(here, tc.getPosition().x(), tc.getPosition().z(), System.currentTimeMillis()));
+        player.getPageManager().setPage(ref, store, com.hypixel.hytale.protocol.packets.interface_.Page.Map);
+        pr.sendMessage(com.hypixel.hytale.server.core.Message.raw(
+            "[RPG] Caravan stops are on your map. Right-click a red wagon wheel to ride there.").color("#e0b85a"));
+        return true;
+    }
+
+    /** Ends a route session once the player has walked away or it's old (called from the per-player tick). */
+    private void checkRouteSession(UUID player, double x, double z) {
+        RouteSession s = routeSessions.get(player);
+        if (s == null) return;
+        double dx = x - s.x(), dz = z - s.z();
+        if (dx * dx + dz * dz > ROUTE_RANGE * ROUTE_RANGE
+                || System.currentTimeMillis() - s.started() > ROUTE_MINUTES * 60_000) routeSessions.remove(player);
+    }
     private final Toolbelt toolbelt = new Toolbelt(this);
 
     private void handleJoin(PlayerRef playerRef, Ref<EntityStore> ref, World world) {
@@ -425,6 +486,7 @@ public final class RpgPlugin extends JavaPlugin {
         mapMemory.forgetShown(playerRef.getUuid());   // a fresh client map: put the explored tiles back
         try {
             world.getWorldMapManager().addMarkerProvider(QuestMarkerProvider.KEY, questMarkers);
+            world.getWorldMapManager().addMarkerProvider(TravelMarkerProvider.KEY, travelMarkers);
         } catch (RuntimeException ex) {
             getLogger().atWarning().withCause(ex).log("Could not add quest markers to the map");
         }
@@ -447,6 +509,7 @@ public final class RpgPlugin extends JavaPlugin {
             return;
         }
         if (engine == null) loadEngine();
+        if (engine != null) snapGroundPlaces(engine.content(), world);
         if (!anchor.suppressor) {
             // towns built before the safe-zone update: add the spawn suppressor now
             try {
@@ -1115,6 +1178,8 @@ public final class RpgPlugin extends JavaPlugin {
                             TransformComponent tc = r.getStore().getComponent(r, TransformComponent.getComponentType());
                             if (tc != null) near.add(tc.getPosition());
                         }
+                        int gone = spawner.removeDeleted(w, e.content());
+                        if (gone > 0) getLogger().atInfo().log("Removed %d townsperson(s) no longer in the content", gone);
                         spawner.ensureNearby(w, e.content(), near);
                         refillCamps(w, e, near);
                     } catch (RuntimeException ex) {
@@ -1144,7 +1209,10 @@ public final class RpgPlugin extends JavaPlugin {
                     try {
                         Ref<EntityStore> r = playerRef.getReference();
                         TransformComponent tc = r == null || !r.isValid() ? null : r.getStore().getComponent(r, TransformComponent.getComponentType());
-                        if (tc != null) mapMemory.update(world, playerRef, tc.getPosition().x(), tc.getPosition().z());
+                        if (tc != null) {
+                            mapMemory.update(world, playerRef, tc.getPosition().x(), tc.getPosition().z());
+                            checkRouteSession(playerRef.getUuid(), tc.getPosition().x(), tc.getPosition().z());
+                        }
                     } catch (RuntimeException ex) {
                         getLogger().atWarning().withCause(ex).log("Explored map update failed");
                     }

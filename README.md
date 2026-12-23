@@ -31,8 +31,11 @@ to with dialogue choices, a forced tutorial, and a quest chain that ends with an
 - 🏰 **The world moves on**: tell Wexley the road is clear and ride out with his caravan. Fairford goes quiet and
   you arrive at **the capital**, a walled marble city with blue-roofed towers, canals, a plaza fountain, a keep and a
   chapel, built in the background while you play. 🛤️ **The East Road** joins them, with ring roads round both
-  towns, lamp posts all the way and no monsters on it. 🐴 **Caravan travel**: Travel Masters at each yard open a
-  travel map, and a horse-drawn wagon takes you along the road while you sit back.
+  towns, lamp posts all the way and no monsters on it. 🐴 **Caravan travel**: talk to a Travel Master and your
+  **world map** opens with every caravan stop pinned (grey until you've met that stop's Travel Master); right-click
+  a pin, **Ride to ...**, and a horse-drawn wagon takes you along the road while you sit back.
+- 🗺️ **A world map that remembers**: Hytale's map only shows the area around you; Hytale RPG keeps every part
+  you've explored on it (per character), and never reveals what you haven't seen.
 - 🍺 **The capital's services**: **The Gilded Hearth** inn (rent a room, large room or penthouse until morning; you
   respawn at its bed and only guests can open its door), a two-storey **Artisans' Guild** with free benches,
   **guards who give directions** (a pin on your map and compass), specialist shops scattered through the city,
@@ -43,7 +46,8 @@ to with dialogue choices, a forced tutorial, and a quest chain that ends with an
 - 🎒 **WoW bags** (4 bag slots, B), a tiered quiver, toolbelt and baldric; cloth armour at the loom and leather
   armour at the tannery.
 - 🪟 **WoW-style windows** (C character, N talents, P class, U augments, I dungeons, L quests, B bags) and a
-  micro-menu bar; **one quest window** for our quests, Endless Leveling's and MMO Skill Tree's.
+  micro-menu bar; **one quest window** for our quests, Endless Leveling's and MMO Skill Tree's. The tracker follows
+  the main story; side quests (like General Gorrak) only join it once you accept them.
 - Works with **Endless Leveling** (levels, races, classes) and **MMO Skill Tree** (skills; its Adventurer's Guide
   stands by the town's campfire); falls back to its own levels and talents without them.
 
@@ -87,7 +91,8 @@ texture). They are Hypixel's, so they aren't in this repo: the build copies them
 | `/rpg rebuild` | creative | Rebuild Fairford in place |
 | `/rpg capital` / `/rpg rebuildcapital` | creative | Where the capital is (build it now) / rebuild it in place |
 | `/rpg roads` | creative | Travel roads status (lay them if missing) |
-| `/rpg travel` / `/rpg depart` | creative | Open the travel window / finish the road quest and ride out (testing) |
+| `/rpg travel` / `/rpg depart` | creative | Open the travel map / finish the road quest and ride out (testing) |
+| `rpgride <stop>` | everyone | What the map's "Ride to ..." runs (only at a Travel Master, to stops you've unlocked) |
 | `/rpg check` | creative | Check items, blocks, NPC roles and UI files against the game |
 | `/rpg skip` / `/rpg reset` | creative | Skip the tutorial / start your character over |
 | `/rpg fixfences` | creative | Turn fences within 48 blocks to run along their neighbours (old bridges) |

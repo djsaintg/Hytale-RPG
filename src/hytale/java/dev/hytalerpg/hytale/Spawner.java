@@ -263,6 +263,31 @@ public final class Spawner {
     }
 
     /**
+     * Removes townsfolk whose NPC was deleted from the content (2026-12-23: the test Travel Master). One in a chunk
+     * that isn't loaded stays on the list and goes the next time it's loaded (a player walks near), so it can't be
+     * left behind as a stray. World thread; cheap (a map lookup per tracked NPC). Returns how many went.
+     */
+    public int removeDeleted(World world, Content content) {
+        Store<EntityStore> store = world.getEntityStore().getStore();
+        int n = 0;
+        boolean changed = false;
+        for (var it = npcs.entrySet().iterator(); it.hasNext(); ) {
+            var e = it.next();
+            if (content.npcs.containsKey(e.getValue())) continue;
+            Ref<EntityStore> ref = store.getExternalData().getRefFromUUID(e.getKey());
+            if (ref == null || !ref.isValid()) continue;         // not loaded: try again later
+            store.removeEntity(ref, com.hypixel.hytale.component.RemoveReason.REMOVE);
+            shownPlates.remove(e.getValue());
+            if (overheads != null) overheads.forget(e.getValue());
+            it.remove();
+            changed = true;
+            n++;
+        }
+        if (changed) save();
+        return n;
+    }
+
+    /**
      * Removes the townsfolk who are no longer in the world (e.g. the caravan merchants after "caravans_depart"),
      * plus any stranded, unregistered copy standing at their places. World thread. Returns how many went.
      */

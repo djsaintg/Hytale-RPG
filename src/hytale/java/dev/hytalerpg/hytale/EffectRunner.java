@@ -143,7 +143,10 @@ public final class EffectRunner {
             case Effect.TutorialComplete t -> { }
             case Effect.WorldEvent w -> plugin.onWorldEvent(playerRef, w.eventId());
             case Effect.OpenTravel o -> {
-                if (player != null) player.getPageManager().openCustomPage(ref, store, new TravelPage(playerRef, o.fromStop()));
+                // the real world map with the stops pinned (djsaintg 2026-12-23: the default); Caravan Routes as backup
+                if (player != null && !plugin.openRouteMap(ref, store, playerRef, o.fromStop())) {
+                    player.getPageManager().openCustomPage(ref, store, new TravelPage(playerRef, o.fromStop()));
+                }
             }
             case Effect.OpenScreen o -> openScreen(playerRef, ref, store, player, o.screen());
             case Effect.RentRoom r -> plugin.inn().rent(playerRef, world, r.tier());

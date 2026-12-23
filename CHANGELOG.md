@@ -20,23 +20,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (signs pixel-identical); the build now needs Hytale installed.
 - Checked on Hytale **0.8.3** (headless: content checks passed).
 
-### Changed (2026-12-23, later: map you can move around, smaller explored area)
-- **Caravan Routes can be moved:** zoom `-` / `+` and pan `<` `^` `v` `>` buttons (a mod window gets no drag or
-  mouse-wheel events), finer map detail (8 px samples), a blue square for where you are, and every stop's pin stays
-  on the map wherever it is (pan to it). Names drop below their pin near the top edge and stay inside the map.
-- **The world map shows 8 chunks (256 blocks) around you** (a map view-radius override; the game's default follows
-  your view distance and showed far more than you'd explored). Everything you pass is remembered. Explored files
-  moved to format 2 (the first, oversized ones are ignored: start exploring fresh).
-
-### Added (2026-12-23: the world map remembers, and the travel window is a small world map)
-- **Explored-map memory.** Hytale 0.8's world map only keeps the area around you and forgets the rest. Hytale RPG now
+### Added (2026-12-23: the world map is the travel map, and it remembers)
+- **Talking to a Travel Master opens the game's own world map** (click-and-drag, wheel zoom) with every caravan
+  stop pinned: red wagon wheel = unlocked, grey = locked (hover for the name). **Right-click an unlocked pin ->
+  Ride to ...** starts the caravan (`rpgride <stop>`, checked on the server: you must be at a Travel Master and have
+  unlocked the stop). The pins only show while you're there (until you walk 24 blocks away or 10 minutes pass), so
+  your normal world map stays clean. Tested in game: locked stops can't be picked, talking to their Travel Master
+  unlocks them.
+- **Explored-map memory.** Hytale 0.8's world map only keeps the area around you and forgets the rest. Hytale RPG
   keeps a copy of every map tile the game drew near you (only what you've actually seen), per character and world
   (`explored/<world>/<uuid>.bin`, gzip), and puts those tiles back on your map once the game drops them. Re-showing
-  a tile never loads or generates a chunk; tiles refresh when you're near them again.
-- **Caravan Routes is a small copy of your world map:** your explored tiles behind everything, unexplored land
-  blank. **Every Travel Master's stop has a pin**; stops you haven't unlocked are grey and disabled ("not unlocked
-  yet") until you talk to that Travel Master (checked on the server too). Each name sits above its pin, so the road
-  stays visible, and the road has a dark rim with a light centre.
+  a tile never loads or generates a chunk; tiles refresh when you're near them again. The map shows **8 chunks
+  (256 blocks)** around you (a view-radius override; the default follows your view distance and showed far more
+  than you'd explored).
+- **Caravan Routes** (now the backup, if the world map can't be opened): a small copy of your explored map with zoom
+  `-` / `+` and pan `<` `^` `v` `>` buttons (mod windows get no drag or wheel events), every stop pinned (locked ones
+  grey and disabled), a blue square for you, names above their pins and an outlined road. Its "Open world map"
+  button opens the real map with the pins.
+- Places can say `"ground": true` (out in the wilds): their height comes from the world generator's ground there,
+  set on the first join.
+- Townsfolk deleted from the content are now removed from the world (once their chunk is loaded), instead of being
+  left behind as strays.
+- Our own art: wagon-wheel map pins (`Rpg_Travel_Stop.png`, `Rpg_Travel_Locked.png`).
+- Note for modders: a map marker's ContextMenuItem command must have **no leading slash**; "/cmd" does nothing.
+- Content version 32.
 
 ### Changed (2026-12-23: side quests stay out of the tracker until accepted)
 - New quest flag `"side": true` (General Gorrak has it). **Main-story quests still show up as soon as they can be

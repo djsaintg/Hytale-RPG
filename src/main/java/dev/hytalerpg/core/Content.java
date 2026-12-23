@@ -377,6 +377,8 @@ public final class Content {
         public double radius = 6;
         /** Which town's anchor this place is relative to: "" = Fairford, "capital" = the capital (built later). */
         public String town = "";
+        /** Out in the wilds (2026-12-23): y is set to the ground there (the world generator's height + 1). */
+        public boolean ground;
     }
 
     public static final class Tutorial {

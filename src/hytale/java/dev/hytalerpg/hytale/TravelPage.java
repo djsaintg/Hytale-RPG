@@ -125,6 +125,7 @@ public final class TravelPage extends InteractiveCustomUIPage<TravelPage.Data> {
                                           {"#PanS", "pan:s"}, {"#PanE", "pan:e"}}) {
             events.addEventBinding(CustomUIEventBindingType.Activating, b[0], EventData.of(Data.ACTION, b[1]), false);
         }
+        events.addEventBinding(CustomUIEventBindingType.Activating, "#OpenMap", EventData.of(Data.ACTION, "worldmap"), false);
         events.addEventBinding(CustomUIEventBindingType.Activating, "#Close", EventData.of(Data.ACTION, "close"), false);
     }
 
@@ -215,6 +216,10 @@ public final class TravelPage extends InteractiveCustomUIPage<TravelPage.Data> {
                 default -> { }
             }
             rebuild();
+            return;
+        }
+        if (data.action.equals("worldmap")) {               // the real map with the stops pinned (TravelMarkerProvider)
+            RpgPlugin.get().openRouteMap(ref, store, playerRef, here);
             return;
         }
         player.getPageManager().setPage(ref, store, Page.None);

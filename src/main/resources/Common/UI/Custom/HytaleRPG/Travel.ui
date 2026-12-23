@@ -50,7 +50,9 @@ Group {
     Group {
       LayoutMode: Center;
       Anchor: (Height: 70);
-      $C.@SecondaryTextButton #Close { @Text = "Close"; @Anchor = Anchor(MinWidth: 220); }
+      // the real world map (click-and-drag, wheel zoom) with the caravan stops pinned on it (2026-12-23)
+      $C.@SecondaryTextButton #OpenMap { @Text = "Open world map"; @Anchor = Anchor(MinWidth: 220); }
+      $C.@SecondaryTextButton #Close { @Text = "Close"; @Anchor = Anchor(Left: 12, MinWidth: 220); }
     }
   }
 }
