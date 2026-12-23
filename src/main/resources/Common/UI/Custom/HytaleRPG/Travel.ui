@@ -26,6 +26,17 @@ Group {
         Padding: 4;
         // unexplored = the world map's blank background; explored tiles are painted on from code (TravelPage)
         Group #Map { Anchor: (Full: 0); Background: #1b2027; }
+        // map controls, top left (2026-12-23: a mod window gets no drag or wheel events, so: buttons)
+        Group #Nav {
+          Anchor: (Top: 8, Left: 8, Width: 252, Height: 30);
+          LayoutMode: Left;
+          $C.@SmallSecondaryTextButton #ZoomOut { @Text = "-"; @Anchor = Anchor(Width: 34, Height: 30); }
+          $C.@SmallSecondaryTextButton #ZoomIn { @Text = "+"; @Anchor = Anchor(Left: 4, Width: 34, Height: 30); }
+          $C.@SmallSecondaryTextButton #PanW { @Text = "<"; @Anchor = Anchor(Left: 12, Width: 34, Height: 30); }
+          $C.@SmallSecondaryTextButton #PanN { @Text = "^"; @Anchor = Anchor(Left: 4, Width: 34, Height: 30); }
+          $C.@SmallSecondaryTextButton #PanS { @Text = "v"; @Anchor = Anchor(Left: 4, Width: 34, Height: 30); }
+          $C.@SmallSecondaryTextButton #PanE { @Text = ">"; @Anchor = Anchor(Left: 4, Width: 34, Height: 30); }
+        }
         // compass mark, top right (map is drawn north up)
         Label #North { Anchor: (Top: 8, Right: 12, Width: 30, Height: 20); Text: "N ^"; Style: (HorizontalAlignment: End, FontSize: 14, TextColor: #e8d8a8, RenderBold: true); }
       }

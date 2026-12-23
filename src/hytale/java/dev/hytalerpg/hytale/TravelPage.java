@@ -15,6 +15,7 @@ import com.hypixel.hytale.server.core.ui.Value;
 import com.hypixel.hytale.server.core.ui.builder.EventData;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.ui.builder.UIEventBuilder;
+import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
@@ -31,21 +32,28 @@ import javax.annotation.Nonnull;
  *
  * 2026-12-23 (djsaintg): it's a small copy of the WORLD MAP. The background is the map tiles this player has
  * actually explored (MapMemory, the same tiles the world map shows); unexplored land stays blank. Every Travel
- * Master's stop gets a pin, but stops you haven't unlocked (talked to their Travel Master) are greyed out and can't be
- * picked. The roads between unlocked stops are drawn on top (dark rim, light centre) and each stop's name sits above
- * its pin, so the road stays visible.
+ * Master's stop gets a pin, but stops you haven't unlocked are greyed out and can't be picked. The roads between
+ * unlocked stops are drawn on top, each stop's name sits above its pin, and a blue square marks you.
+ * A mod window gets no drag or mouse-wheel events, so the view is moved with buttons (zoom - / +, pan < ^ v >);
+ * each click redraws the window at the new view without closing it.
  */
 public final class TravelPage extends InteractiveCustomUIPage<TravelPage.Data> {
     static final String LAYOUT = "HytaleRPG/Travel.ui", STOP = "HytaleRPG/TravelStop.ui", DOT_UI = "HytaleRPG/TravelRoadDot.ui",
-        PIN_UI = "HytaleRPG/TravelPin.ui", PIN_LOCKED_UI = "HytaleRPG/TravelPinLocked.ui", CELL_UI = "HytaleRPG/TravelMapCell.ui";
+        PIN_UI = "HytaleRPG/TravelPin.ui", PIN_LOCKED_UI = "HytaleRPG/TravelPinLocked.ui", CELL_UI = "HytaleRPG/TravelMapCell.ui",
+        YOU_UI = "HytaleRPG/TravelYou.ui";
     /** The map area inside its border (Travel.ui: 608x368 minus padding 4), one stop (TravelStop.ui), a road dot, a pin. */
-    static final int MAP_W = 600, MAP_H = 360, BTN_W = 160, STOP_H = 52, DOT = 9, PIN = 14, MARGIN = 12;
+    static final int MAP_W = 600, MAP_H = 360, BTN_W = 160, STOP_H = 52, DOT = 9, PIN = 14, YOU = 12, MARGIN = 12;
     /** One sample of world-map colour, in window pixels (a row of the same colour is one wide patch). */
-    static final int CELL = 12;
-    /** At most this many dots for a road (one every few blocks of the real road). */
-    static final int MAX_DOTS = 70;
+    static final int CELL = 8;
+    /** Most road dots drawn for one road, and the zoom range (powers of two around "everything fits"). */
+    static final int MAX_DOTS = 90, ZOOM_MIN = -2, ZOOM_MAX = 4;
+    /** Pan step: this share of the window. */
+    static final double PAN = 0.4;
 
     private final String here;
+    /** The view, kept while the window is open: world point at the centre and zoom step (0 = all stops fit). */
+    private double centreX = Double.NaN, centreZ = Double.NaN, fitScale = 1;
+    private int zoom;
 
     public TravelPage(@Nonnull PlayerRef playerRef, String here) {
         super(playerRef, CustomPageLifetime.CanDismiss, Data.CODEC);
@@ -70,7 +78,58 @@ public final class TravelPage extends InteractiveCustomUIPage<TravelPage.Data> {
                 if (r.size() >= 2) roads.add(r);
             }
         }
-        // bounds over every stop + those roads (so the map doesn't jump as stops unlock), one scale for both axes
+        if (Double.isNaN(centreX)) fitView(e, all, roads);
+        double scale = fitScale * Math.pow(2, zoom);
+        double offX = MAP_W / 2.0 - centreX * scale, offZ = MAP_H / 2.0 - centreZ * scale;
+
+        ui.clear("#Map");
+        int i = 0;
+        World world = store.getExternalData().getWorld();
+        MapMemory memory = RpgPlugin.get().mapMemory();
+        if (world != null && memory != null) i = paintExplored(ui, memory, world, scale, offX, offZ, i);
+        for (List<int[]> r : roads) {
+            int step = Math.max(1, (int) Math.round(r.size() / (MAX_DOTS * Math.max(1.0, Math.pow(2, zoom)))));
+            for (int k = 0; k < r.size(); k += step) {
+                int x = (int) Math.round(offX + r.get(k)[0] * scale) - DOT / 2, y = (int) Math.round(offZ + r.get(k)[2] * scale) - DOT / 2;
+                if (inside(x, y, DOT, DOT)) place(ui, "#Map[" + i++ + "]", DOT_UI, x, y, DOT, DOT);
+            }
+        }
+        TransformComponent me = store.getComponent(ref, TransformComponent.getComponentType());
+        if (me != null) {
+            int x = (int) Math.round(offX + me.getPosition().x() * scale) - YOU / 2, y = (int) Math.round(offZ + me.getPosition().z() * scale) - YOU / 2;
+            if (inside(x, y, YOU, YOU)) place(ui, "#Map[" + i++ + "]", YOU_UI, x, y, YOU, YOU);
+        }
+        for (String id : all) {
+            Content.Place p = place(e, id);
+            if (p == null) continue;
+            int cx = (int) Math.round(offX + p.x * scale), cy = (int) Math.round(offZ + p.z * scale);
+            if (!inside(cx - PIN / 2, cy - PIN / 2, PIN, PIN)) continue;        // off this view: pan to it
+            boolean open = unlocked.contains(id), isHere = id.equals(here);
+            place(ui, "#Map[" + i++ + "]", open ? PIN_UI : PIN_LOCKED_UI, cx - PIN / 2, cy - PIN / 2, PIN, PIN);
+            // the name block sits above the pin (below it near the top edge), kept inside the map
+            int bx = Math.max(0, Math.min(MAP_W - BTN_W, cx - BTN_W / 2));
+            int by = cy - PIN / 2 - 2 - STOP_H;
+            if (by < 0) by = cy + PIN / 2 + 2;
+            String sel = "#Map[" + i + "]";
+            place(ui, sel, STOP, bx, Math.min(by, MAP_H - STOP_H), BTN_W, STOP_H);
+            ui.set(sel + " #Stop.Text", e.content().travel.get(id).name);
+            ui.set(sel + " #HereBox.Visible", isHere || !open);
+            ui.set(sel + " #HereTag.Text", isHere ? "you are here" : open ? "" : "not unlocked yet");
+            if (!open) ui.set(sel + " #Stop.Disabled", true);
+            if (open && !isHere) events.addEventBinding(CustomUIEventBindingType.Activating, sel + " #Stop", EventData.of(Data.ACTION, id), false);
+            i++;
+        }
+        ui.set("#ZoomIn.Disabled", zoom >= ZOOM_MAX);
+        ui.set("#ZoomOut.Disabled", zoom <= ZOOM_MIN);
+        for (String[] b : new String[][] {{"#ZoomIn", "zoom:in"}, {"#ZoomOut", "zoom:out"}, {"#PanW", "pan:w"}, {"#PanN", "pan:n"},
+                                          {"#PanS", "pan:s"}, {"#PanE", "pan:e"}}) {
+            events.addEventBinding(CustomUIEventBindingType.Activating, b[0], EventData.of(Data.ACTION, b[1]), false);
+        }
+        events.addEventBinding(CustomUIEventBindingType.Activating, "#Close", EventData.of(Data.ACTION, "close"), false);
+    }
+
+    /** First open: centre on everything (all stops + known roads) at the scale where it all fits. */
+    private void fitView(GameEngine e, List<String> all, List<List<int[]>> roads) {
         double minX = Double.MAX_VALUE, maxX = -Double.MAX_VALUE, minZ = Double.MAX_VALUE, maxZ = -Double.MAX_VALUE;
         for (String id : all) {
             Content.Place p = place(e, id);
@@ -80,41 +139,17 @@ public final class TravelPage extends InteractiveCustomUIPage<TravelPage.Data> {
         for (List<int[]> r : roads) for (int[] q : r) {
             minX = Math.min(minX, q[0]); maxX = Math.max(maxX, q[0]); minZ = Math.min(minZ, q[2]); maxZ = Math.max(maxZ, q[2]);
         }
-        // usable area for the pins: the name block (above the pin) and half a button either side must fit
-        int x0 = MARGIN + BTN_W / 2, x1 = MAP_W - MARGIN - BTN_W / 2, y0 = MARGIN + STOP_H + PIN / 2 + 2, y1 = MAP_H - MARGIN - PIN / 2;
-        double scale = Math.min((x1 - x0) / Math.max(1, maxX - minX), (y1 - y0) / Math.max(1, maxZ - minZ));
-        double offX = (x0 + x1) / 2.0 - (minX + maxX) / 2.0 * scale, offZ = (y0 + y1) / 2.0 - (minZ + maxZ) / 2.0 * scale;
-        boolean onePlace = all.size() <= 1;
-        ui.clear("#Map");
-        int i = 0;
-        World world = store.getExternalData().getWorld();
-        MapMemory memory = RpgPlugin.get().mapMemory();
-        if (world != null && memory != null && !onePlace) i = paintExplored(ui, memory, world, scale, offX, offZ, i);
-        for (List<int[]> r : roads) {
-            int step = Math.max(1, r.size() / MAX_DOTS);
-            for (int k = 0; k < r.size(); k += step) {
-                place(ui, "#Map[" + i++ + "]", DOT_UI, (int) Math.round(offX + r.get(k)[0] * scale) - DOT / 2,
-                    (int) Math.round(offZ + r.get(k)[2] * scale) - DOT / 2, DOT, DOT);
-            }
-        }
-        for (String id : all) {
-            Content.Place p = place(e, id);
-            if (p == null) continue;
-            boolean open = unlocked.contains(id), isHere = id.equals(here);
-            // a pin on the stop itself, the name block just above it (appended after the dots, so they draw on top)
-            int cx = onePlace ? MAP_W / 2 : (int) Math.round(offX + p.x * scale);
-            int cy = onePlace ? MAP_H / 2 : (int) Math.round(offZ + p.z * scale);
-            place(ui, "#Map[" + i++ + "]", open ? PIN_UI : PIN_LOCKED_UI, cx - PIN / 2, cy - PIN / 2, PIN, PIN);
-            String sel = "#Map[" + i + "]";
-            place(ui, sel, STOP, cx - BTN_W / 2, cy - PIN / 2 - 2 - STOP_H, BTN_W, STOP_H);
-            ui.set(sel + " #Stop.Text", e.content().travel.get(id).name);
-            ui.set(sel + " #HereBox.Visible", isHere || !open);
-            ui.set(sel + " #HereTag.Text", isHere ? "you are here" : open ? "" : "not unlocked yet");
-            if (!open) ui.set(sel + " #Stop.Disabled", true);
-            if (open && !isHere) events.addEventBinding(CustomUIEventBindingType.Activating, sel + " #Stop", EventData.of(Data.ACTION, id), false);
-            i++;
-        }
-        events.addEventBinding(CustomUIEventBindingType.Activating, "#Close", EventData.of(Data.ACTION, "close"), false);
+        if (minX > maxX) { minX = maxX = 0; minZ = maxZ = 0; }
+        // room for half a button either side and a name block above the top pin
+        double w = MAP_W - 2.0 * MARGIN - BTN_W, h = MAP_H - 2.0 * MARGIN - STOP_H - PIN;
+        fitScale = Math.min(w / Math.max(64, maxX - minX), h / Math.max(64, maxZ - minZ));
+        centreX = (minX + maxX) / 2.0;
+        centreZ = (minZ + maxZ) / 2.0 - (STOP_H / 2.0) / fitScale;          // nudge down: names sit above pins
+        zoom = 0;
+    }
+
+    private static boolean inside(int x, int y, int w, int h) {
+        return x >= 0 && y >= 0 && x + w <= MAP_W && y + h <= MAP_H;
     }
 
     /**
@@ -166,9 +201,24 @@ public final class TravelPage extends InteractiveCustomUIPage<TravelPage.Data> {
     @Override
     public void handleDataEvent(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store, @Nonnull Data data) {
         Player player = store.getComponent(ref, Player.getComponentType());
-        if (player == null) return;
+        if (player == null || data.action == null) return;
+        // map controls: change the view and redraw, the window stays open
+        if (data.action.startsWith("zoom:") || data.action.startsWith("pan:")) {
+            double scale = fitScale * Math.pow(2, zoom);
+            switch (data.action) {
+                case "zoom:in" -> zoom = Math.min(ZOOM_MAX, zoom + 1);
+                case "zoom:out" -> zoom = Math.max(ZOOM_MIN, zoom - 1);
+                case "pan:w" -> centreX -= PAN * MAP_W / scale;
+                case "pan:e" -> centreX += PAN * MAP_W / scale;
+                case "pan:n" -> centreZ -= PAN * MAP_H / scale;
+                case "pan:s" -> centreZ += PAN * MAP_H / scale;
+                default -> { }
+            }
+            rebuild();
+            return;
+        }
         player.getPageManager().setPage(ref, store, Page.None);
-        if (data.action == null || data.action.equals("close")) return;
+        if (data.action.equals("close")) return;
         // only stops this player has unlocked (locked pins have no click, but never trust the client)
         GameEngine e = RpgPlugin.get().engine();
         if (e == null || !e.unlockedStops(RpgPlugin.get().players().get(playerRef.getUuid())).contains(data.action)) return;

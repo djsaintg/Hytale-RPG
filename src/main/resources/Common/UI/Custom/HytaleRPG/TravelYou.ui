@@ -1,0 +1,7 @@
+// Where you are, on the travel map (a small blue square with a light rim).
+Group {
+  Anchor: (Width: 12, Height: 12);
+  Background: #e8f2ff;
+  Padding: 2;
+  Group { Anchor: (Full: 0); Background: #2f7de1; }
+}

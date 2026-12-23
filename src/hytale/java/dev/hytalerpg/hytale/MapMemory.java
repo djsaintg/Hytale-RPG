@@ -36,8 +36,14 @@ import java.util.zip.GZIPOutputStream;
  * tile never loads or generates a chunk. Tiles refresh whenever the player is near them again (a town being built).
  */
 final class MapMemory {
-    /** Tiles copied around the player each tick: the map's own radius, capped so memory stays small. */
-    static final int EXPLORE_RADIUS = 16;
+    /**
+     * The world map's radius around the player, in chunks (8 = 256 blocks), set as the player's map view-radius
+     * override: the game's default follows the view distance and showed far more than you'd explored
+     * (djsaintg 2026-12-23). Also how far around the player tiles count as explored.
+     */
+    static final int MAP_RADIUS = 8, EXPLORE_RADIUS = MAP_RADIUS;
+    /** Saved file format. 2 = 2026-12-23 evening (8-chunk radius); older files are ignored. */
+    static final int FORMAT = 2;
     /** Tiles re-sent per player per tick, and per packet. */
     static final int BUDGET = 128, PER_PACKET = 32;
     /** Save changed memories every this many ticks (1 s each). */
@@ -73,6 +79,11 @@ final class MapMemory {
     void update(World world, PlayerRef pr, double x, double z) {
         WorldMapTracker tracker = pr.getWorldMapTracker();
         if (tracker == null) return;
+        Integer override = tracker.getViewRadiusOverride();
+        if (override == null || override != MAP_RADIUS) {
+            tracker.setViewRadiusOverride(MAP_RADIUS);   // this wipes the client's map (WorldMapTracker.clear)...
+            forgetShown(pr.getUuid());                    // ...so every explored tile goes back
+        }
         String before = lastWorld.put(pr.getUuid(), world.getName());
         if (before != null && !before.equals(world.getName())) forgetShown(pr.getUuid());
         Memory m = memories.computeIfAbsent(new Key(pr.getUuid(), world.getName()), this::load);
@@ -208,7 +219,7 @@ final class MapMemory {
         Path f = file(k);
         if (!Files.exists(f)) return m;
         try (DataInputStream in = new DataInputStream(new GZIPInputStream(Files.newInputStream(f)))) {
-            if (in.readInt() != 1) return m;                                    // format version
+            if (in.readInt() != FORMAT) return m;   // format version (v1 used a 16-chunk radius: start fresh)
             int n = in.readInt();
             for (int i = 0; i < n; i++) {
                 long c = in.readLong();
@@ -230,7 +241,7 @@ final class MapMemory {
         Path f = file(k), tmp = f.resolveSibling(f.getFileName() + ".tmp");
         Files.createDirectories(f.getParent());
         try (DataOutputStream out = new DataOutputStream(new GZIPOutputStream(Files.newOutputStream(tmp)))) {
-            out.writeInt(1);
+            out.writeInt(FORMAT);
             out.writeInt(keys.length);
             for (int i = 0; i < keys.length; i++) {
                 MapImage img = imgs[i];

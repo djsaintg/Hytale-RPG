@@ -20,6 +20,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (signs pixel-identical); the build now needs Hytale installed.
 - Checked on Hytale **0.8.3** (headless: content checks passed).
 
+### Changed (2026-12-23, later: map you can move around, smaller explored area)
+- **Caravan Routes can be moved:** zoom `-` / `+` and pan `<` `^` `v` `>` buttons (a mod window gets no drag or
+  mouse-wheel events), finer map detail (8 px samples), a blue square for where you are, and every stop's pin stays
+  on the map wherever it is (pan to it). Names drop below their pin near the top edge and stay inside the map.
+- **The world map shows 8 chunks (256 blocks) around you** (a map view-radius override; the game's default follows
+  your view distance and showed far more than you'd explored). Everything you pass is remembered. Explored files
+  moved to format 2 (the first, oversized ones are ignored: start exploring fresh).
+
 ### Added (2026-12-23: the world map remembers, and the travel window is a small world map)
 - **Explored-map memory.** Hytale 0.8's world map only keeps the area around you and forgets the rest. Hytale RPG now
   keeps a copy of every map tile the game drew near you (only what you've actually seen), per character and world
