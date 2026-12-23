@@ -1,0 +1,9 @@
+{
+  "SuppressionRadius": 70,
+  "SuppressedGroups": [
+    "Aggressive",
+    "Neutral",
+    "Passive"
+  ],
+  "SuppressSpawnMarkers": true
+}

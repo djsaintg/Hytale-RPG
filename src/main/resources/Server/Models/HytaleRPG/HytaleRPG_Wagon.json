@@ -1,0 +1,9 @@
+{
+  "Model": "Items/HytaleRPG/Wagon/Rpg_Wagon.blockymodel",
+  "Texture": "Items/HytaleRPG/Wagon/Rpg_Wagon_Texture.png",
+  "EyeHeight": 1.0,
+  "HitBox": {
+    "Max": { "X": 1.0, "Y": 1.2, "Z": 1.0 },
+    "Min": { "X": -1.0, "Y": 0, "Z": -1.0 }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Upgrade_Backpack_4.name",
+    "Description": "server.items.Upgrade_Backpack_4.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Recipe_Page.png",
+  "Quality": "Rare",
+  "MaxStack": 1,
+  "ItemLevel": 60,
+  "Categories": [
+    "Upgrade"
+  ],
+  "PlayerAnimationsId": "Item",
+  "Model": "Items/Consumables/Recipes/Recipe.blockymodel",
+  "Texture": "Items/Consumables/Recipes/Recipe_Texture.png",
+  "IconProperties": {
+    "Scale": 0.76,
+    "Translation": [
+      -0.895,
+      -1.11
+    ],
+    "Rotation": [
+      33.92,
+      68.795,
+      40.67
+    ]
+  },
+  "Consumable": false,
+  "Interactions": {
+    "Primary": {
+      "Interactions": [
+        {
+          "Type": "RpgEquipBag"
+        }
+      ]
+    },
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "RpgEquipBag"
+        }
+      ]
+    }
+  },
+  "Tags": {
+    "Family": [
+      "Backpack"
+    ],
+    "Type": [
+      "Upgrade"
+    ]
+  }
+}

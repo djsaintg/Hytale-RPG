@@ -1,0 +1,27 @@
+{
+  "Type": "Generic",
+  "Appearance": "Goblin",
+  "MaxHealth": 30,
+  "NameTranslationKey": "server.npcRoles.Rpg_Training_Dummy.name",
+  "DefaultPlayerAttitude": "IGNORE",
+  "KnockbackScale": 0.2,
+  "MotionControllerList": [
+    {
+      "Type": "Walk",
+      "MaxWalkSpeed": 0.1,
+      "Gravity": 10,
+      "MaxFallSpeed": 8,
+      "Acceleration": 10
+    }
+  ],
+  "Instructions": [
+    {
+      "Sensor": {
+        "Type": "Any"
+      },
+      "BodyMotion": {
+        "Type": "Nothing"
+      }
+    }
+  ]
+}

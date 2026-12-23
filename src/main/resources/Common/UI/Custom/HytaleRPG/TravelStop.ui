@@ -1,0 +1,11 @@
+// One stop on the travel map (TravelPage sets its Anchor, text and click). The button is wide enough for a full
+// town name; the stop you're at gets a small "you are here" tag under it instead of "(here)" in the button
+// (that got cut off: "THE CAPITAL (HE...", 2026-12-20).
+$C = "../Common.ui";
+
+Group {
+  LayoutMode: Top;
+  Anchor: (Width: 200, Height: 52);
+  $C.@SmallSecondaryTextButton #Stop { @Text = ""; @Anchor = Anchor(Width: 200); }
+  Label #HereTag { Anchor: (Top: 2, Height: 16); Style: (HorizontalAlignment: Center, FontSize: 13, TextColor: #6b2f12, RenderBold: true); }
+}

@@ -1,0 +1,35 @@
+{
+  "TranslationProperties": {
+    "Name": "hytalerpg.items.Rpg_Coin_Silver.name",
+    "Description": "hytalerpg.items.Rpg_Coin_Silver.description"
+  },
+  "Categories": [
+    "Items"
+  ],
+  "MaxStack": 999,
+  "Quality": "Uncommon",
+  "Model": "Resources/Materials/Ingot.blockymodel",
+  "Texture": "Resources/Materials/Ingot_Textures/Silver.png",
+  "Icon": "Icons/ItemsGenerated/Rpg_Coin_Silver.png",
+  "PlayerAnimationsId": "Item",
+  "Scale": 0.6,
+  "IconProperties": {
+    "Scale": 1,
+    "Translation": [
+      0,
+      0
+    ],
+    "Rotation": [
+      0,
+      0,
+      0
+    ]
+  },
+  "Tags": {
+    "Type": [
+      "Currency"
+    ]
+  },
+  "ItemSoundSetId": "ISS_Items_Ingots",
+  "DropOnDeath": false
+}

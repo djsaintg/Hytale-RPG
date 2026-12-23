@@ -1,0 +1,5 @@
+// One dot of the road drawn on the travel map (TravelPage places them along the real road).
+Group {
+  Anchor: (Width: 6, Height: 6);
+  Background: #7a5a30;
+}

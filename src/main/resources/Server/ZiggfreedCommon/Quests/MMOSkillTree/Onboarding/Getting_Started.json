@@ -1,0 +1,54 @@
+{
+  "$Comment": [
+    "Hytale RPG override (djsaintg, 2026-12-17): 'Getting Started' is no longer auto-accepted and pinned;",
+    "the Adventurer's Guide (by Fairford's campfire) offers it, and it shows in Hytale RPG's quest window."
+  ],
+  "Name": "Getting_Started",
+  "Text": {
+    "TitleKey": "quest.getting_started.title",
+    "FlavorKey": "quest.getting_started.flavor"
+  },
+  "Listing": {
+    "Icon": "Deco_Scroll",
+    "Category": "main",
+    "MainLine": true,
+    "SortOrder": 0,
+    "Tags": [
+      "Tutorial"
+    ]
+  },
+  "Flow": {
+    "AutoAccept": false,
+    "AutoTrack": false
+  },
+  "Objectives": {
+    "meet_guide": {
+      "Kind": "TALK_TO_NPC",
+      "Target": "Mmo_Hub",
+      "Amount": 1,
+      "TextKey": "objective.text.quest.meet_guide"
+    }
+  },
+  "Rewards": {
+    "Claim": [
+      {
+        "Kind": "Item",
+        "Params": {
+          "Item": "Mmo_Menu_Scroll",
+          "Count": "1"
+        }
+      },
+      {
+        "Kind": "Item",
+        "Params": {
+          "Item": "Ziggfreed_Objective_Book",
+          "Count": "1"
+        }
+      }
+    ]
+  },
+  "Npc": {
+    "ViewId": "Mmo_Hub",
+    "TurnInId": "giver"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$Comment": "Hytale RPG quest marker (djsaintg 2026-12-20): a big WoW-style gold picture floating above the townsperson's nameplate, drawn on ZiggfreedCommon's flat card. Scale 1.0 = one block; 1.5 since djsaintg's test 2026-12-20. Offset lifts it above the head; it has to clear the nameplate.",
+  "Icon": {
+    "TexturePath": "Items/HytaleRPG/Markers/Rpg_Quest_Available.png"
+  },
+  "Scale": 1.5,
+  "Offset": {
+    "Y": 1.3
+  },
+  "Spin": true
+}

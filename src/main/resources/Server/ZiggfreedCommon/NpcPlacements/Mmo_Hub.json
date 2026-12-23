@@ -1,0 +1,17 @@
+{
+  "$Comment": [
+    "Hytale RPG override of MMO Skill Tree's Adventurer's Guide placement (same id, our pack loads after it):",
+    "the guide stands on Fairford's square by the campfire instead of at the world spawn. The position comes",
+    "from Hytale RPG's 'hytalerpg_plaza' anchor provider (the content file's 'guide' place), so it follows the",
+    "town wherever it was founded. Everything else is as MMO Skill Tree ships it."
+  ],
+  "Name": "Mmo_Hub",
+  "Enabled": true,
+  "Identity": { "Role": "Mmo_Hub" },
+  "Where": { "Match": ["default"] },
+  "Anchor": {
+    "Custom": { "Provider": "hytalerpg_plaza" }
+  },
+  "Lifecycle": { "KeepAlive": true, "Respawn": true, "Fortify": true },
+  "Interact": { "Dialogue": "Mmo_Hub_Intro" }
+}

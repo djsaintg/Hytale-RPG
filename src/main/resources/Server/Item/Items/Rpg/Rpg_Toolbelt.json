@@ -1,0 +1,45 @@
+{
+  "TranslationProperties": {
+    "Name": "hytalerpg.items.Rpg_Toolbelt.name",
+    "Description": "hytalerpg.items.Rpg_Toolbelt.description"
+  },
+  "Categories": [
+    "Items.Armors"
+  ],
+  "MaxStack": 1,
+  "Quality": "Uncommon",
+  "ItemLevel": 10,
+  "Model": "Items/Tools/Feedbag/Feedbag.blockymodel",
+  "Texture": "Items/Tools/Feedbag/Feedbag_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Rpg_Toolbelt.png",
+  "PlayerAnimationsId": "Block",
+  "Scale": 1.2,
+  "IconProperties": {
+    "Scale": 1,
+    "Translation": [0, 0],
+    "Rotation": [0, 0, 0]
+  },
+  "Tags": {
+    "Type": [
+      "Utility"
+    ]
+  },
+  "Container": {
+    "Capacity": 6,
+    "ItemTag": "Type=Tool"
+  },
+  "Recipe": {
+    "TimeSeconds": 2,
+    "Input": [
+      { "ItemId": "Ingredient_Leather_Light", "Quantity": 6 },
+      { "ItemId": "Ingredient_Bar_Copper", "Quantity": 2 }
+    ],
+    "BenchRequirement": [
+      { "Id": "Workbench", "Type": "Crafting", "Categories": ["Workbench_Tinkering"], "RequiredTierLevel": 1 }
+    ]
+  },
+  "Interactions": {
+    "Primary": { "Interactions": [ { "Type": "EquipItem" } ] },
+    "Secondary": { "Interactions": [ { "Type": "OpenItemStackContainer" } ] }
+  }
+}

@@ -1,0 +1,44 @@
+// Travel map for Hytale RPG (frame as Talents.ui). The stops are placed on #Map from code (TravelPage), like the
+// vanilla Memories page places its chest markers: #Map has no LayoutMode, so each child sits at its own Anchor.
+$C = "../Common.ui";
+
+Group {
+  LayoutMode: Middle;
+  Background: #131417(0.6);
+
+  Group #ModalFrame {
+    LayoutMode: Top;
+    Anchor: (Width: 660);
+    Background: (TexturePath: "../Common/ModalBackground.png", VerticalBorder: 4);
+    Padding: (Vertical: 2);
+
+    Group {
+      Background: #1f2734;
+      LayoutMode: Top;
+      Padding: (Horizontal: 26, Vertical: 18);
+
+      Label #Heading { Style: (HorizontalAlignment: Center, TextColor: #ffd36a, FontSize: 24, RenderBold: true); }
+      Label #Hint { Anchor: (Top: 4); Style: (HorizontalAlignment: Center, FontSize: 14, TextColor: #9aa3b2); }
+
+      Group #MapBorder {
+        Anchor: (Top: 12, Width: 608, Height: 368);
+        Background: #6b4f2a;
+        Padding: 4;
+        Group #Map { Anchor: (Full: 0); Background: #d9c49a; }
+        // compass mark, top right (map is drawn north up)
+        Label #North { Anchor: (Top: 8, Right: 12, Width: 30, Height: 20); Text: "N ^"; Style: (HorizontalAlignment: End, FontSize: 14, TextColor: #6b4f2a, RenderBold: true); }
+      }
+    }
+
+    Group {
+      Background: #353432;
+      Anchor: (Height: 1);
+    }
+
+    Group {
+      LayoutMode: Center;
+      Anchor: (Height: 70);
+      $C.@SecondaryTextButton #Close { @Text = "Close"; @Anchor = Anchor(MinWidth: 220); }
+    }
+  }
+}

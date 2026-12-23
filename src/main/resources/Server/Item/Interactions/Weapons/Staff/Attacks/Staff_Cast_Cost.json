@@ -1,0 +1,7 @@
+{
+  "$Comment": "Hytale RPG: staff spells cost 15 mana (vanilla 25) so a new mage can fight.",
+  "Type": "ChangeStat",
+  "StatModifiers": {
+    "Mana": -15
+  }
+}

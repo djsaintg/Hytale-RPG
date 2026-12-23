@@ -1,0 +1,78 @@
+// Hytale RPG menu bar (djsaintg, 2026-12-18): looks like a small copy of the game's own hotbar, one slot per
+// window, its key in the corner like the hotbar's numbers. HUDs can't be clicked: the keys open the windows.
+// MenuSlot.png is the game's own empty-slot texture (ItemQualities/Slots/SlotDefault).
+// 7 slots x 40 + 6 gaps x 4 = 304 wide. Keep in step with MenuBarHud.BUTTONS.
+Group #RpgMenuBar {
+  Anchor: (Bottom: 128, Right: 22, Width: 304, Height: 40);
+  LayoutMode: Left;
+  Group #RpgMenu0 {
+    Anchor: (Width: 40, Height: 40, Right: 4);
+    Background: (TexturePath: "MenuSlot.png", Border: 6);
+    Padding: 4;
+    ItemSlot #RpgMenu0Icon { Anchor: (Full: 0); ShowQualityBackground: false; }
+    Label #RpgMenu0Key {
+      Anchor: (Left: 3, Top: 1);
+      Style: (FontSize: 11, TextColor: #e8e8e8, RenderBold: true);
+    }
+  }
+  Group #RpgMenu1 {
+    Anchor: (Width: 40, Height: 40, Right: 4);
+    Background: (TexturePath: "MenuSlot.png", Border: 6);
+    Padding: 4;
+    ItemSlot #RpgMenu1Icon { Anchor: (Full: 0); ShowQualityBackground: false; }
+    Label #RpgMenu1Key {
+      Anchor: (Left: 3, Top: 1);
+      Style: (FontSize: 11, TextColor: #e8e8e8, RenderBold: true);
+    }
+  }
+  Group #RpgMenu2 {
+    Anchor: (Width: 40, Height: 40, Right: 4);
+    Background: (TexturePath: "MenuSlot.png", Border: 6);
+    Padding: 4;
+    ItemSlot #RpgMenu2Icon { Anchor: (Full: 0); ShowQualityBackground: false; }
+    Label #RpgMenu2Key {
+      Anchor: (Left: 3, Top: 1);
+      Style: (FontSize: 11, TextColor: #e8e8e8, RenderBold: true);
+    }
+  }
+  Group #RpgMenu3 {
+    Anchor: (Width: 40, Height: 40, Right: 4);
+    Background: (TexturePath: "MenuSlot.png", Border: 6);
+    Padding: 4;
+    ItemSlot #RpgMenu3Icon { Anchor: (Full: 0); ShowQualityBackground: false; }
+    Label #RpgMenu3Key {
+      Anchor: (Left: 3, Top: 1);
+      Style: (FontSize: 11, TextColor: #e8e8e8, RenderBold: true);
+    }
+  }
+  Group #RpgMenu4 {
+    Anchor: (Width: 40, Height: 40, Right: 4);
+    Background: (TexturePath: "MenuSlot.png", Border: 6);
+    Padding: 4;
+    ItemSlot #RpgMenu4Icon { Anchor: (Full: 0); ShowQualityBackground: false; }
+    Label #RpgMenu4Key {
+      Anchor: (Left: 3, Top: 1);
+      Style: (FontSize: 11, TextColor: #e8e8e8, RenderBold: true);
+    }
+  }
+  Group #RpgMenu5 {
+    Anchor: (Width: 40, Height: 40, Right: 4);
+    Background: (TexturePath: "MenuSlot.png", Border: 6);
+    Padding: 4;
+    ItemSlot #RpgMenu5Icon { Anchor: (Full: 0); ShowQualityBackground: false; }
+    Label #RpgMenu5Key {
+      Anchor: (Left: 3, Top: 1);
+      Style: (FontSize: 11, TextColor: #e8e8e8, RenderBold: true);
+    }
+  }
+  Group #RpgMenu6 {
+    Anchor: (Width: 40, Height: 40);
+    Background: (TexturePath: "MenuSlot.png", Border: 6);
+    Padding: 4;
+    ItemSlot #RpgMenu6Icon { Anchor: (Full: 0); ShowQualityBackground: false; }
+    Label #RpgMenu6Key {
+      Anchor: (Left: 3, Top: 1);
+      Style: (FontSize: 11, TextColor: #e8e8e8, RenderBold: true);
+    }
+  }
+}

@@ -1,0 +1,175 @@
+// One card in a guild craftsman's shop (Hytale RPG). Modelled on the game's Pages/BarterTradeRow.ui, but the
+// cost shows up to 4 ingredients (vanilla shows only the first) and a coin price.
+// Click = pay with the ingredients (any matching log/stone/... counts); right-click = pay the coin price.
+$C = "../Common.ui";
+
+Group {
+  Anchor: (Width: 230, Height: 185);
+  Padding: (Horizontal: 5, Vertical: 5);
+
+  ItemSlotButton #TradeButton {
+    Anchor: (Full: 0);
+    LayoutMode: Full;
+    Padding: 2;
+    Style: (
+      Default: (
+        Background: #252f3a,
+      ),
+      Hovered: (
+        Background: #c9a050,
+      ),
+      Pressed: (
+        Background: #a08040,
+      ),
+      Disabled: (
+        Background: #1a1e24,
+      ),
+      Sounds: $C.@ButtonSounds,
+    );
+
+    Group #CardContent {
+      Anchor: (Full: 0);
+      LayoutMode: Top;
+      Background: #1c2835;
+
+      // What you get
+      Group #OutputSection {
+        Anchor: (Height: 76);
+        Padding: (Top: 4);
+        LayoutMode: CenterMiddle;
+
+        Group #OutputSlotContainer {
+          Anchor: (Width: 64, Height: 64);
+
+          Group #OutputSlotBorder {
+            Anchor: (Full: 0);
+            Background: #1a2530;
+            Padding: 2;
+
+            ItemSlot #OutputSlot {
+              Anchor: (Full: 0);
+              ShowQualityBackground: true;
+            }
+          }
+
+          Label #OutputQuantity {
+            Anchor: (Right: 8, Bottom: 5);
+            Style: (
+              FontSize: 15,
+              TextColor: #ffffff,
+              HorizontalAlignment: End,
+              VerticalAlignment: End,
+              RenderBold: true,
+            );
+          }
+        }
+      }
+
+      Group #DividerSection {
+        Anchor: (Height: 6);
+        LayoutMode: CenterMiddle;
+
+        Group #DividerLine {
+          Anchor: (Width: 140, Height: 1);
+          Background: #252F3A;
+        }
+      }
+
+      // Ingredients (server hides unused slots; border green = you have enough, red = you don't)
+      Group #Inputs {
+        Anchor: (Height: 48);
+        LayoutMode: Center;
+
+        Group #In0 {
+          Anchor: (Width: 44, Height: 44, Left: 3, Right: 3);
+          Group #In0Border {
+            Anchor: (Full: 0);
+            Background: #2a5a3a;
+            Padding: 2;
+            ItemSlot #In0Slot {
+              Anchor: (Full: 0);
+              ShowQualityBackground: true;
+            }
+          }
+          Label #In0Qty {
+            Anchor: (Right: 4, Bottom: 3);
+            Style: (FontSize: 12, TextColor: #ffffff, HorizontalAlignment: End, VerticalAlignment: End, RenderBold: true);
+          }
+        }
+
+        Group #In1 {
+          Anchor: (Width: 44, Height: 44, Left: 3, Right: 3);
+          Group #In1Border {
+            Anchor: (Full: 0);
+            Background: #2a5a3a;
+            Padding: 2;
+            ItemSlot #In1Slot {
+              Anchor: (Full: 0);
+              ShowQualityBackground: true;
+            }
+          }
+          Label #In1Qty {
+            Anchor: (Right: 4, Bottom: 3);
+            Style: (FontSize: 12, TextColor: #ffffff, HorizontalAlignment: End, VerticalAlignment: End, RenderBold: true);
+          }
+        }
+
+        Group #In2 {
+          Anchor: (Width: 44, Height: 44, Left: 3, Right: 3);
+          Group #In2Border {
+            Anchor: (Full: 0);
+            Background: #2a5a3a;
+            Padding: 2;
+            ItemSlot #In2Slot {
+              Anchor: (Full: 0);
+              ShowQualityBackground: true;
+            }
+          }
+          Label #In2Qty {
+            Anchor: (Right: 4, Bottom: 3);
+            Style: (FontSize: 12, TextColor: #ffffff, HorizontalAlignment: End, VerticalAlignment: End, RenderBold: true);
+          }
+        }
+
+        Group #In3 {
+          Anchor: (Width: 44, Height: 44, Left: 3, Right: 3);
+          Group #In3Border {
+            Anchor: (Full: 0);
+            Background: #2a5a3a;
+            Padding: 2;
+            ItemSlot #In3Slot {
+              Anchor: (Full: 0);
+              ShowQualityBackground: true;
+            }
+          }
+          Label #In3Qty {
+            Anchor: (Right: 4, Bottom: 3);
+            Style: (FontSize: 12, TextColor: #ffffff, HorizontalAlignment: End, VerticalAlignment: End, RenderBold: true);
+          }
+        }
+      }
+
+      // "Any log" / "+2 more" note under the ingredients
+      Label #InputNote {
+        Anchor: (Height: 16);
+        Style: (
+          FontSize: 11,
+          TextColor: #8a9aaa,
+          HorizontalAlignment: Center,
+          VerticalAlignment: Center,
+        );
+      }
+
+      // Coin price (right-click)
+      Label #CoinPrice {
+        Anchor: (Height: 20);
+        Style: (
+          FontSize: 13,
+          TextColor: #e0b85a,
+          HorizontalAlignment: Center,
+          VerticalAlignment: Center,
+        );
+      }
+    }
+  }
+}

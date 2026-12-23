@@ -1,0 +1,53 @@
+// Talent window for Hytale RPG (same frame as the game's confirmation pages).
+$C = "../Common.ui";
+
+Group {
+  LayoutMode: Middle;
+  Background: #131417(0.6);
+
+  Group #ModalFrame {
+    LayoutMode: Top;
+    Anchor: (Width: 620);
+    Background: (TexturePath: "../Common/ModalBackground.png", VerticalBorder: 4);
+    Padding: (Vertical: 2);
+
+    Group {
+      Background: #1f2734;
+      LayoutMode: Top;
+      Padding: (Horizontal: 28, Vertical: 22);
+
+      Label #Heading { Style: (HorizontalAlignment: Center, TextColor: #ffd36a, FontSize: 24, RenderBold: true); }
+      Label #Points { Anchor: (Top: 4); Style: (HorizontalAlignment: Center, FontSize: 15, TextColor: #7fd7ff); }
+
+      Group #Row0 { LayoutMode: Left; Anchor: (Top: 12, Height: 50);
+        Label #Name0 { FlexWeight: 1; Style: (FontSize: 15, Wrap: true, TextColor: #e6e9ee, VerticalAlignment: Center); }
+        $C.@SmallSecondaryTextButton #Learn0 { @Text = "Learn"; @Anchor = Anchor(Width: 120); } }
+      Group #Row1 { LayoutMode: Left; Anchor: (Top: 6, Height: 50);
+        Label #Name1 { FlexWeight: 1; Style: (FontSize: 15, Wrap: true, TextColor: #e6e9ee, VerticalAlignment: Center); }
+        $C.@SmallSecondaryTextButton #Learn1 { @Text = "Learn"; @Anchor = Anchor(Width: 120); } }
+      Group #Row2 { LayoutMode: Left; Anchor: (Top: 6, Height: 50);
+        Label #Name2 { FlexWeight: 1; Style: (FontSize: 15, Wrap: true, TextColor: #e6e9ee, VerticalAlignment: Center); }
+        $C.@SmallSecondaryTextButton #Learn2 { @Text = "Learn"; @Anchor = Anchor(Width: 120); } }
+      Group #Row3 { LayoutMode: Left; Anchor: (Top: 6, Height: 50);
+        Label #Name3 { FlexWeight: 1; Style: (FontSize: 15, Wrap: true, TextColor: #e6e9ee, VerticalAlignment: Center); }
+        $C.@SmallSecondaryTextButton #Learn3 { @Text = "Learn"; @Anchor = Anchor(Width: 120); } }
+      Group #Row4 { LayoutMode: Left; Anchor: (Top: 6, Height: 50);
+        Label #Name4 { FlexWeight: 1; Style: (FontSize: 15, Wrap: true, TextColor: #e6e9ee, VerticalAlignment: Center); }
+        $C.@SmallSecondaryTextButton #Learn4 { @Text = "Learn"; @Anchor = Anchor(Width: 120); } }
+      Group #Row5 { LayoutMode: Left; Anchor: (Top: 6, Height: 50);
+        Label #Name5 { FlexWeight: 1; Style: (FontSize: 15, Wrap: true, TextColor: #e6e9ee, VerticalAlignment: Center); }
+        $C.@SmallSecondaryTextButton #Learn5 { @Text = "Learn"; @Anchor = Anchor(Width: 120); } }
+    }
+
+    Group {
+      Background: #353432;
+      Anchor: (Height: 1);
+    }
+
+    Group {
+      LayoutMode: Center;
+      Anchor: (Height: 70);
+      $C.@SecondaryTextButton #Close { @Text = "Close"; @Anchor = Anchor(MinWidth: 220); }
+    }
+  }
+}

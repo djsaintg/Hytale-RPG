@@ -1,0 +1,52 @@
+{
+  "Type": "Generic",
+  "Appearance": "Camel",
+  "MaxHealth": 100,
+  "NameTranslationKey": "server.npcRoles.Rpg_Caravan_Camel.name",
+  "Invulnerable": true,
+  "DefaultPlayerAttitude": "FRIENDLY",
+  "KnockbackScale": 0.0,
+  "MotionControllerList": [
+    {
+      "Type": "Walk",
+      "MaxWalkSpeed": 2,
+      "Gravity": 10,
+      "MaxFallSpeed": 8,
+      "Acceleration": 10
+    }
+  ],
+  "Instructions": [
+    {
+      "Sensor": {
+        "Type": "Any"
+      },
+      "BodyMotion": {
+        "Type": "Sequence",
+        "Looped": true,
+        "Motions": [
+          {
+            "Type": "Timer",
+            "Time": [
+              6,
+              10
+            ],
+            "Motion": {
+              "Type": "WanderInCircle",
+              "Radius": 4
+            }
+          },
+          {
+            "Type": "Timer",
+            "Time": [
+              4,
+              9
+            ],
+            "Motion": {
+              "Type": "Nothing"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

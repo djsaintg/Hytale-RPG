@@ -1,0 +1,77 @@
+{
+  "TranslationProperties": {
+    "Name": "hytalerpg.items.Rpg_Baldric.name",
+    "Description": "hytalerpg.items.Rpg_Baldric.description"
+  },
+  "Categories": [
+    "Items.Armors"
+  ],
+  "MaxStack": 1,
+  "Quality": "Uncommon",
+  "ItemLevel": 10,
+  "Model": "Items/Back/Quiver.blockymodel",
+  "Texture": "Items/Back/Quiver_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Rpg_Baldric.png",
+  "PlayerAnimationsId": "Block",
+  "Scale": 1.2,
+  "IconProperties": {
+    "Scale": 1,
+    "Translation": [
+      0,
+      0
+    ],
+    "Rotation": [
+      0,
+      0,
+      0
+    ]
+  },
+  "Tags": {
+    "Type": [
+      "Utility"
+    ]
+  },
+  "Container": {
+    "Capacity": 3,
+    "ItemTag": "Type=Weapon"
+  },
+  "Recipe": {
+    "TimeSeconds": 2,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Leather_Light",
+        "Quantity": 4
+      },
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 2
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Workbench",
+        "Type": "Crafting",
+        "Categories": [
+          "Workbench_Tinkering"
+        ],
+        "RequiredTierLevel": 1
+      }
+    ]
+  },
+  "Interactions": {
+    "Primary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    },
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "OpenItemStackContainer"
+        }
+      ]
+    }
+  }
+}

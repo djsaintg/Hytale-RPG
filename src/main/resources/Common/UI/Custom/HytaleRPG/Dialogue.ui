@@ -1,0 +1,45 @@
+// NPC dialogue window for Hytale RPG (modelled on the game's Pages/ConfirmationPage.ui).
+// The server fills the speaker, up to 4 paragraphs and up to 4 choices, and hides unused rows.
+$C = "../Common.ui";
+
+Group {
+  LayoutMode: Middle;
+  Background: #131417(0.6);
+
+  Group #ModalFrame {
+    LayoutMode: Top;
+    Anchor: (Width: 640);
+    Background: (TexturePath: "../Common/ModalBackground.png", VerticalBorder: 4);
+    Padding: (Vertical: 2);
+
+    Group {
+      Background: #1f2734;
+      LayoutMode: Top;
+      Padding: (Horizontal: 28, Vertical: 26);
+
+      Label #Speaker {
+        Style: (HorizontalAlignment: Center, TextColor: #ffd36a, FontSize: 24, RenderBold: true, Wrap: true);
+      }
+      Label #Text0 { Anchor: (Top: 12); Style: (FontSize: 17, Wrap: true, TextColor: #e6e9ee); }
+      Label #Text1 { Anchor: (Top: 8); Style: (FontSize: 17, Wrap: true, TextColor: #e6e9ee); }
+      Label #Text2 { Anchor: (Top: 8); Style: (FontSize: 17, Wrap: true, TextColor: #e6e9ee); }
+      Label #Text3 { Anchor: (Top: 8); Style: (FontSize: 17, Wrap: true, TextColor: #e6e9ee); }
+      Label #Tooltip { Anchor: (Top: 10); Style: (FontSize: 13, Wrap: true, TextColor: #9aa3b2, RenderItalics: true); }
+    }
+
+    Group {
+      Background: #353432;
+      Anchor: (Height: 1);
+    }
+
+    Group {
+      LayoutMode: Top;
+      Padding: (Horizontal: 40, Vertical: 14);
+
+      $C.@TextButton #Choice0 { @Text = ""; @Anchor = Anchor(Top: 4); }
+      $C.@TextButton #Choice1 { @Text = ""; @Anchor = Anchor(Top: 8); }
+      $C.@TextButton #Choice2 { @Text = ""; @Anchor = Anchor(Top: 8); }
+      $C.@TextButton #Choice3 { @Text = ""; @Anchor = Anchor(Top: 8); }
+    }
+  }
+}

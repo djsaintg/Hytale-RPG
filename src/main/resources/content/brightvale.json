@@ -1,0 +1,5039 @@
+{
+  "name": "Brightvale",
+  "contentVersion": 29,
+  "craftShops": {
+    "guild_crafts": {
+      "title": "Orrin's Workshop",
+      "benches": [
+        "Workbench:1",
+        "Fieldcraft:1",
+        "Furnace:1"
+      ],
+      "markup": 1.5
+    },
+    "guild_smithing": {
+      "title": "Brenna's Forge",
+      "benches": [
+        "Weapon_Bench:1",
+        "Armor_Bench:1"
+      ],
+      "markup": 1.5
+    },
+    "guild_kitchen": {
+      "title": "Pip's Kitchen",
+      "benches": [
+        "Cookingbench:1"
+      ],
+      "markup": 1.5
+    },
+    "armory_armor": {
+      "title": "Watch Armory: Armour",
+      "benches": [
+        "Armor_Bench:1"
+      ],
+      "markup": 1.5,
+      "include": [
+        "Armor_"
+      ]
+    },
+    "armory_shields": {
+      "title": "Watch Armory: Shields",
+      "benches": [
+        "Armor_Bench:1"
+      ],
+      "markup": 1.5,
+      "include": [
+        "Weapon_Shield"
+      ]
+    },
+    "armory_swords": {
+      "title": "Watch Armory: Swords",
+      "benches": [
+        "Weapon_Bench:1",
+        "Fieldcraft:1"
+      ],
+      "markup": 1.5,
+      "include": [
+        "Weapon_Sword",
+        "Weapon_Longsword"
+      ]
+    },
+    "armory_daggers": {
+      "title": "Watch Armory: Daggers",
+      "benches": [
+        "Weapon_Bench:1",
+        "Workbench:1"
+      ],
+      "markup": 1.5,
+      "include": [
+        "Weapon_Daggers"
+      ]
+    },
+    "armory_bows": {
+      "title": "Watch Armory: Bows & Arrows",
+      "benches": [
+        "Weapon_Bench:1",
+        "Workbench:1",
+        "Armor_Bench:1",
+        "Fieldcraft:1"
+      ],
+      "markup": 1.5,
+      "include": [
+        "Weapon_Shortbow",
+        "Weapon_Crossbow",
+        "Weapon_Arrow",
+        "Rpg_Quiver",
+        "Utility_Leather_Quiver"
+      ]
+    },
+    "guild_tailoring": {
+      "title": "Marla's Loom",
+      "benches": [
+        "Loombench:1"
+      ],
+      "markup": 1.5,
+      "include": []
+    },
+    "guild_tanning": {
+      "title": "Garrick's Tannery",
+      "benches": [
+        "Tannery:2"
+      ],
+      "markup": 1.5,
+      "include": []
+    },
+    "armory_cloth": {
+      "title": "Watch Armory: Cloth Armour",
+      "benches": [
+        "Loombench:1"
+      ],
+      "markup": 1.5,
+      "include": [
+        "Armor_Cloth"
+      ]
+    },
+    "armory_leather": {
+      "title": "Watch Armory: Leather Armour",
+      "benches": [
+        "Tannery:2"
+      ],
+      "markup": 1.5,
+      "include": [
+        "Armor_Leather"
+      ]
+    }
+  },
+  "shops": {
+    "Rpg_Alchemist": {
+      "title": "Lys Corrin's Remedies",
+      "buy": [
+        {
+          "item": "Potion_Health_Lesser",
+          "qty": 1,
+          "price": 60
+        },
+        {
+          "item": "Potion_Antidote",
+          "qty": 1,
+          "price": 60
+        },
+        {
+          "item": "Ingredient_Tree_Sap",
+          "qty": 2,
+          "price": 6
+        }
+      ],
+      "sell": []
+    },
+    "Rpg_Caravan_Trader": {
+      "title": "Sefa's Flowers & Fiber",
+      "buy": [
+        {
+          "item": "Plant_Flower_Tall_Purple",
+          "qty": 3,
+          "price": 15
+        },
+        {
+          "item": "Plant_Flower_Orchid_Red",
+          "qty": 1,
+          "price": 25
+        },
+        {
+          "item": "Ingredient_Fibre",
+          "qty": 4,
+          "price": 4
+        }
+      ],
+      "sell": []
+    },
+    "Rpg_General_Store": {
+      "title": "Mira's Torches & Kindling",
+      "buy": [
+        {
+          "item": "Furniture_Crude_Torch",
+          "qty": 4,
+          "price": 20
+        },
+        {
+          "item": "Ingredient_Stick",
+          "qty": 4,
+          "price": 4
+        }
+      ],
+      "sell": [
+        {
+          "item": "Wood_Oak_Trunk",
+          "qty": 8,
+          "price": 30
+        }
+      ]
+    },
+    "Rpg_Grocer": {
+      "title": "Hollin's Harvest",
+      "buy": [
+        {
+          "item": "Plant_Crop_Wheat_Item",
+          "qty": 4,
+          "price": 20
+        },
+        {
+          "item": "Plant_Seeds_Wheat",
+          "qty": 1,
+          "price": 15
+        },
+        {
+          "item": "Plant_Crop_Carrot_Item",
+          "qty": 3,
+          "price": 20
+        },
+        {
+          "item": "Plant_Seeds_Carrot",
+          "qty": 1,
+          "price": 15
+        }
+      ],
+      "sell": [
+        {
+          "item": "Food_Wildmeat_Raw",
+          "qty": 4,
+          "price": 30
+        }
+      ]
+    },
+    "Rpg_Smith": {
+      "title": "Doran's Arrows & Stone",
+      "buy": [
+        {
+          "item": "Weapon_Arrow_Crude",
+          "qty": 10,
+          "price": 25
+        },
+        {
+          "item": "Rubble_Stone",
+          "qty": 3,
+          "price": 3
+        },
+        {
+          "item": "Rock_Stone",
+          "qty": 3,
+          "price": 6
+        }
+      ],
+      "sell": [
+        {
+          "item": "Ingredient_Bar_Iron",
+          "qty": 1,
+          "price": 80
+        }
+      ]
+    }
+  },
+  "bags": {
+    "Upgrade_Backpack_1": 9,
+    "Upgrade_Backpack_2": 9,
+    "Upgrade_Backpack_3": 9,
+    "Upgrade_Backpack_4": 9,
+    "Rpg_Bag_Pouch": 4,
+    "Rpg_Bag_Satchel": 6
+  },
+  "$materialValuesNote": "Copper value per unit (100c = 1s). '*Name' = any item of that resource type (any log, any stone...). Coin price = sum x the shop's markup.",
+  "materialValues": {
+    "Ingredient_Fibre": 1,
+    "Ingredient_Stick": 1,
+    "*Rubble": 1,
+    "*Rock": 1,
+    "*Wood_Trunk": 2,
+    "*Wood_Planks": 1,
+    "*Fuel": 1,
+    "Ingredient_Tree_Sap": 2,
+    "Ingredient_Hide_Light": 8,
+    "Ingredient_Leather_Light": 12,
+    "Ingredient_Leather_Medium": 25,
+    "Ingredient_Leather_Heavy": 40,
+    "Ingredient_Fabric_Scrap_Linen": 6,
+    "Ingredient_Bar_Copper": 15,
+    "Ingredient_Bar_Iron": 30,
+    "Ingredient_Bar_Thorium": 60,
+    "Ingredient_Bar_Cobalt": 80,
+    "Ingredient_Bar_Adamantite": 120,
+    "Ingredient_Bar_Mithril": 200,
+    "Ingredient_Dough": 6,
+    "Ingredient_Flour": 4,
+    "Ingredient_Salt": 2,
+    "Ingredient_Spices": 4,
+    "Food_Egg": 2,
+    "Food_Cheese": 8,
+    "*Meats": 4,
+    "*Fish": 4,
+    "*Fish_Uncommon": 8,
+    "*Fish_Rare": 20,
+    "*Fish_Epic": 50,
+    "*Fish_Legendary": 120,
+    "*Fruits": 2,
+    "*Vegetables": 2,
+    "*Mushrooms": 2,
+    "*Flowers": 1,
+    "*Milk_Bucket": 5,
+    "Plant_Crop_Wheat_Item": 1,
+    "Plant_Crop_Corn_Item": 2,
+    "Plant_Crop_Lettuce_Item": 2,
+    "Plant_Crop_Pumpkin_Item": 4,
+    "Plant_Fruit_Apple": 2,
+    "Plant_Fruit_Berries_Red": 1,
+    "Rock_Salt": 2,
+    "Ore_Copper": 8,
+    "Ore_Iron": 15,
+    "Ore_Thorium": 30,
+    "Ore_Cobalt": 40,
+    "Ore_Adamantite": 60,
+    "Ore_Mithril": 100,
+    "Ore_Silver": 20,
+    "Ore_Gold": 30,
+    "Ingredient_Bolt_Wool": 8,
+    "Ingredient_Bolt_Linen": 10,
+    "Ingredient_Bolt_Cotton": 12,
+    "Ingredient_Bolt_Silk": 25,
+    "Ingredient_Bolt_Cindercloth": 40,
+    "Plant_Crop_Cotton_Item": 3,
+    "Ingredient_Leather_Soft": 10,
+    "Ingredient_Leather_Dark": 40,
+    "Ingredient_Hide_Soft": 6,
+    "Ingredient_Hide_Medium": 15,
+    "Ingredient_Hide_Heavy": 25,
+    "Ingredient_Hide_Dark": 25,
+    "Ingredient_Feathers_Dark": 10
+  },
+  "defaultMaterialValue": 5,
+  "modpack": {
+    "$comment": "The arrival banner. Placeholder name until djsaintg picks the modpack name; add the GitHub link when the repo is public.",
+    "name": "Brightvale",
+    "tagline": "Your journey begins in Fairford",
+    "link": ""
+  },
+  "leveling": {
+    "base": 60,
+    "perLevel": 30,
+    "square": 2.5,
+    "maxLevel": 60,
+    "powerCap": 50,
+    "healthPerLevel": 2.0,
+    "damagePerLevel": 0.015,
+    "staminaPerLevel": 0.5,
+    "manaPerLevel": 1.0
+  },
+  "races": {
+    "human": {
+      "name": "Human",
+      "scale": 1.0,
+      "blurb": "Folk of the vale: adaptable, stubborn and born lucky. A little extra luck and stamina.",
+      "stats": {
+        "luck": 1,
+        "stamina": 5
+      }
+    },
+    "elf": {
+      "name": "Wood Elf",
+      "scale": 1.12,
+      "blurb": "Tall, light-footed children of the cherry terraces. Taller, faster on their feet, more mana.",
+      "stats": {
+        "speed": 0.06,
+        "mana": 10
+      }
+    },
+    "dwarf": {
+      "name": "Dwarf",
+      "scale": 0.82,
+      "blurb": "Broad, bearded and stubborn as granite. Shorter, tougher, and they dig through stone like it owes them money.",
+      "stats": {
+        "health": 8,
+        "armor": 2,
+        "mining": 0.25
+      }
+    }
+  },
+  "classes": {
+    "warrior": {
+      "name": "Warrior",
+      "blurb": "Sword, shield and heavy armour. Charges in and doesn't stop.",
+      "stats": {
+        "health": 10,
+        "armor": 2,
+        "damage": 0.05
+      },
+      "kit": [
+        "Weapon_Sword_Copper",
+        "Weapon_Shield_Copper",
+        "Armor_Copper_Head",
+        "Armor_Copper_Chest",
+        "Armor_Copper_Legs",
+        "Armor_Copper_Hands"
+      ],
+      "talents": [
+        {
+          "id": "warrior_toughness",
+          "name": "Toughness",
+          "description": "+10 max health.",
+          "stats": {
+            "health": 10
+          }
+        },
+        {
+          "id": "warrior_brawn",
+          "name": "Brawn",
+          "description": "+6% melee damage.",
+          "stats": {
+            "damage": 0.06
+          }
+        },
+        {
+          "id": "warrior_bulwark",
+          "name": "Bulwark",
+          "description": "+3 armour.",
+          "level": 3,
+          "requires": [
+            "warrior_toughness"
+          ],
+          "stats": {
+            "armor": 3
+          }
+        },
+        {
+          "id": "warrior_fury",
+          "name": "Fury",
+          "description": "+10% melee damage.",
+          "cost": 2,
+          "level": 5,
+          "requires": [
+            "warrior_brawn"
+          ],
+          "stats": {
+            "damage": 0.1
+          }
+        }
+      ]
+    },
+    "ranger": {
+      "name": "Ranger",
+      "blurb": "Bow and a sharp eye. Hits hardest from far away; keep moving.",
+      "stats": {
+        "stamina": 10,
+        "damage": 0.05,
+        "speed": 0.03
+      },
+      "kit": [
+        "Weapon_Shortbow_Copper",
+        "Weapon_Arrow_Crude x64",
+        "Weapon_Daggers_Copper",
+        "Armor_Leather_Light_Head",
+        "Armor_Leather_Light_Chest",
+        "Armor_Leather_Light_Legs"
+      ],
+      "talents": [
+        {
+          "id": "ranger_eagle_eye",
+          "name": "Eagle Eye",
+          "description": "+6% damage.",
+          "stats": {
+            "damage": 0.06
+          }
+        },
+        {
+          "id": "ranger_fleet",
+          "name": "Fleet of Foot",
+          "description": "+5% movement speed.",
+          "stats": {
+            "speed": 0.05
+          }
+        },
+        {
+          "id": "ranger_endurance",
+          "name": "Endurance",
+          "description": "+15 stamina.",
+          "level": 3,
+          "requires": [
+            "ranger_fleet"
+          ],
+          "stats": {
+            "stamina": 15
+          }
+        },
+        {
+          "id": "ranger_deadeye",
+          "name": "Deadeye",
+          "description": "+10% damage.",
+          "cost": 2,
+          "level": 5,
+          "requires": [
+            "ranger_eagle_eye"
+          ],
+          "stats": {
+            "damage": 0.1
+          }
+        }
+      ]
+    },
+    "mage": {
+      "name": "Mage",
+      "blurb": "Staff, robes and raw arcane power. Fragile up close, devastating from range.",
+      "stats": {
+        "mana": 25,
+        "spellPower": 0.1
+      },
+      "kit": [
+        "Weapon_Staff_Wood",
+        "Armor_Cloth_Linen_Head",
+        "Armor_Cloth_Linen_Chest",
+        "Armor_Cloth_Linen_Legs",
+        "Armor_Cloth_Linen_Hands",
+        "Food_Cheese x4"
+      ],
+      "talents": [
+        {
+          "id": "mage_focus",
+          "name": "Focus",
+          "description": "+20 mana.",
+          "stats": {
+            "mana": 20
+          }
+        },
+        {
+          "id": "mage_arcana",
+          "name": "Arcana",
+          "description": "+8% spell power.",
+          "stats": {
+            "spellPower": 0.08
+          }
+        },
+        {
+          "id": "mage_ward",
+          "name": "Mana Ward",
+          "description": "+8 max health.",
+          "level": 3,
+          "requires": [
+            "mage_focus"
+          ],
+          "stats": {
+            "health": 8
+          }
+        },
+        {
+          "id": "mage_overcharge",
+          "name": "Overcharge",
+          "description": "+12% spell power.",
+          "cost": 2,
+          "level": 5,
+          "requires": [
+            "mage_arcana"
+          ],
+          "stats": {
+            "spellPower": 0.12
+          }
+        }
+      ]
+    },
+    "rogue": {
+      "name": "Rogue",
+      "blurb": "Twin daggers and quick feet. Strikes fast, strikes first, and is gone before the blow lands back.",
+      "stats": {
+        "speed": 0.05,
+        "damage": 0.07
+      },
+      "kit": [
+        "Weapon_Daggers_Copper",
+        "Armor_Leather_Light_Head",
+        "Armor_Leather_Light_Chest",
+        "Armor_Leather_Light_Legs",
+        "Armor_Leather_Light_Hands"
+      ],
+      "talents": [
+        {
+          "id": "rogue_quick",
+          "name": "Quick Hands",
+          "description": "+6% damage.",
+          "stats": {
+            "damage": 0.06
+          }
+        },
+        {
+          "id": "rogue_shadowstep",
+          "name": "Shadowstep",
+          "description": "+5% movement speed.",
+          "stats": {
+            "speed": 0.05
+          }
+        },
+        {
+          "id": "rogue_evasion",
+          "name": "Evasion",
+          "description": "+2 armour, +10 stamina.",
+          "level": 3,
+          "requires": [
+            "rogue_shadowstep"
+          ],
+          "stats": {
+            "armor": 2,
+            "stamina": 10
+          }
+        },
+        {
+          "id": "rogue_assassin",
+          "name": "Assassin",
+          "description": "+12% damage.",
+          "cost": 2,
+          "level": 5,
+          "requires": [
+            "rogue_quick"
+          ],
+          "stats": {
+            "damage": 0.12
+          }
+        }
+      ]
+    }
+  },
+  "places": {
+    "arrival": {
+      "x": -38,
+      "y": 1,
+      "z": 0,
+      "yaw": 90,
+      "radius": 4
+    },
+    "plaza": {
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "radius": 10
+    },
+    "dock": {
+      "x": -34,
+      "y": 1,
+      "z": 0,
+      "yaw": 90
+    },
+    "guild": {
+      "x": 33,
+      "y": 1,
+      "z": 0,
+      "yaw": 270
+    },
+    "yard": {
+      "x": 15,
+      "y": 1,
+      "z": 23,
+      "radius": 6
+    },
+    "post": {
+      "x": 1,
+      "y": 1,
+      "z": 28,
+      "yaw": 0
+    },
+    "inn": {
+      "x": -5,
+      "y": 1,
+      "z": -34,
+      "yaw": 180
+    },
+    "inn_bed": {
+      "x": -4,
+      "y": 7,
+      "z": -34,
+      "yaw": 270
+    },
+    "farm": {
+      "x": -8,
+      "y": 1,
+      "z": 26,
+      "yaw": 0
+    },
+    "field": {
+      "x": -18,
+      "y": 1,
+      "z": 31,
+      "radius": 9
+    },
+    "tower": {
+      "x": 78,
+      "y": 1,
+      "z": -143,
+      "radius": 14
+    },
+    "tower_npc": {
+      "x": 78,
+      "y": 1,
+      "z": -137,
+      "yaw": 180
+    },
+    "camp": {
+      "x": 62,
+      "y": 1,
+      "z": 125,
+      "radius": 16
+    },
+    "stall_general": {
+      "x": -9.5,
+      "y": 1,
+      "z": -9,
+      "yaw": 180,
+      "nudgeX": 0.5
+    },
+    "stall_grocer": {
+      "x": 9.5,
+      "y": 1,
+      "z": -9,
+      "yaw": 180,
+      "nudgeX": 0.5
+    },
+    "stall_smith": {
+      "x": 9.5,
+      "y": 1,
+      "z": 9,
+      "yaw": 0,
+      "nudgeX": 0.5
+    },
+    "trader": {
+      "x": 9,
+      "y": 1,
+      "z": -4.5,
+      "yaw": 270,
+      "nudgeZ": 0.5
+    },
+    "guild_crafter": {
+      "x": 22,
+      "y": 1,
+      "z": -3,
+      "yaw": 180
+    },
+    "guild_smith": {
+      "x": 31,
+      "y": 1,
+      "z": -3,
+      "yaw": 180
+    },
+    "guild_cook": {
+      "x": 31,
+      "y": 1,
+      "z": 7,
+      "yaw": 0
+    },
+    "archery": {
+      "x": 19,
+      "y": 1,
+      "z": 38,
+      "radius": 6
+    },
+    "armory_armor": {
+      "x": 6,
+      "y": 1,
+      "z": 25,
+      "yaw": 270
+    },
+    "armory_shields": {
+      "x": 6,
+      "y": 1,
+      "z": 19,
+      "yaw": 270
+    },
+    "armory_swords": {
+      "x": -4,
+      "y": 1,
+      "z": 25,
+      "yaw": 90
+    },
+    "armory_daggers": {
+      "x": -4,
+      "y": 1,
+      "z": 22,
+      "yaw": 90
+    },
+    "armory_bows": {
+      "x": -4,
+      "y": 1,
+      "z": 19,
+      "yaw": 90
+    },
+    "guide": {
+      "x": -5,
+      "y": 1,
+      "z": 9,
+      "yaw": 0
+    },
+    "horse_general": {
+      "x": -29,
+      "y": 1,
+      "z": -22,
+      "yaw": 90
+    },
+    "horse_grocer": {
+      "x": -26,
+      "y": 1,
+      "z": -19,
+      "yaw": 270
+    },
+    "camel_trader": {
+      "x": -23,
+      "y": 1,
+      "z": -23,
+      "yaw": 0
+    },
+    "horse_smith": {
+      "x": -21,
+      "y": 1,
+      "z": -20,
+      "yaw": 270
+    },
+    "horse_alchemist": {
+      "x": -29,
+      "y": 1,
+      "z": -25,
+      "yaw": 180
+    },
+    "stall_alchemist": {
+      "x": -9,
+      "y": 1,
+      "z": 4.5,
+      "yaw": 90,
+      "nudgeZ": 0.5
+    },
+    "guild_tailor": {
+      "x": 22,
+      "y": 1,
+      "z": 8,
+      "yaw": 0
+    },
+    "guild_tanner": {
+      "x": 25,
+      "y": 1,
+      "z": 8,
+      "yaw": 0
+    },
+    "armory_leather": {
+      "x": 6,
+      "y": 1,
+      "z": 23,
+      "yaw": 270
+    },
+    "armory_cloth": {
+      "x": 6,
+      "y": 1,
+      "z": 21,
+      "yaw": 270
+    },
+    "kid": {
+      "x": 5,
+      "y": 1,
+      "z": -11,
+      "yaw": 180
+    },
+    "capital_gate": {
+      "x": -26,
+      "y": 1,
+      "z": 0,
+      "yaw": 90,
+      "town": "capital",
+      "radius": 4
+    },
+    "capital_guard": {
+      "x": -4,
+      "y": 1,
+      "z": 4,
+      "yaw": 270,
+      "town": "capital"
+    },
+    "capital_guard2": {
+      "x": -4,
+      "y": 1,
+      "z": -4,
+      "yaw": 270,
+      "town": "capital"
+    },
+    "capital_yard": {
+      "x": -27,
+      "y": 1,
+      "z": -20,
+      "yaw": 180,
+      "town": "capital"
+    },
+    "capital_yard_stop": {
+      "x": -27,
+      "y": 1,
+      "z": -13,
+      "yaw": 270,
+      "town": "capital"
+    },
+    "capital_plaza": {
+      "x": 63,
+      "y": 1,
+      "z": 0,
+      "yaw": 90,
+      "town": "capital"
+    },
+    "cap_stall_smith": {
+      "x": 60,
+      "y": 1,
+      "z": -9,
+      "yaw": 180,
+      "town": "capital"
+    },
+    "cap_stall_trader": {
+      "x": 66,
+      "y": 1,
+      "z": -9,
+      "yaw": 180,
+      "town": "capital"
+    },
+    "cap_stall_alchemist": {
+      "x": 84,
+      "y": 1,
+      "z": -9,
+      "yaw": 180,
+      "town": "capital"
+    },
+    "cap_banker": {
+      "x": 60,
+      "y": 1,
+      "z": -20,
+      "yaw": 180,
+      "town": "capital"
+    },
+    "cap_inn": {
+      "x": 95,
+      "y": 1,
+      "z": -15,
+      "yaw": 90,
+      "town": "capital"
+    },
+    "cap_trainer": {
+      "x": 62,
+      "y": 1,
+      "z": 20,
+      "yaw": 0,
+      "town": "capital"
+    },
+    "cap_champion": {
+      "x": 90,
+      "y": 1,
+      "z": 21,
+      "yaw": 0,
+      "town": "capital"
+    },
+    "cap_captain": {
+      "x": 14,
+      "y": 1,
+      "z": -16,
+      "yaw": 180,
+      "town": "capital"
+    },
+    "cap_stablemaster": {
+      "x": 14,
+      "y": 1,
+      "z": 16,
+      "yaw": 0,
+      "town": "capital"
+    },
+    "cap_regent": {
+      "x": 131,
+      "y": 1,
+      "z": 0,
+      "yaw": 270,
+      "town": "capital"
+    },
+    "cap_keep_guard_n": {
+      "x": 109,
+      "y": 1,
+      "z": -4,
+      "yaw": 270,
+      "town": "capital"
+    },
+    "cap_keep_guard_s": {
+      "x": 109,
+      "y": 1,
+      "z": 4,
+      "yaw": 270,
+      "town": "capital"
+    },
+    "cap_priest": {
+      "x": 128,
+      "y": 1,
+      "z": -53,
+      "yaw": 270,
+      "town": "capital"
+    },
+    "cap_barracks": {
+      "x": 120,
+      "y": 1,
+      "z": 53,
+      "yaw": 270,
+      "town": "capital"
+    },
+    "forgotten_gateway": {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "radius": 40,
+      "town": "gateway"
+    },
+    "cap_g_smith": {
+      "x": 56,
+      "y": 1,
+      "z": 22,
+      "yaw": 0,
+      "town": "capital"
+    },
+    "cap_g_artisan": {
+      "x": 69,
+      "y": 1,
+      "z": 22,
+      "yaw": 0,
+      "town": "capital"
+    },
+    "cap_g_cook": {
+      "x": 56,
+      "y": 1,
+      "z": 22,
+      "yaw": 0,
+      "town": "capital"
+    },
+    "cap_g_tanner": {
+      "x": 62,
+      "y": 1,
+      "z": 17,
+      "yaw": 180,
+      "town": "capital"
+    },
+    "cap_g_alchemist": {
+      "x": 69,
+      "y": 1,
+      "z": 17,
+      "yaw": 180,
+      "town": "capital"
+    },
+    "cap_g_farmer": {
+      "x": 68,
+      "y": 1,
+      "z": 23,
+      "yaw": 0,
+      "town": "capital"
+    },
+    "cap_shop_armor": {
+      "x": 34,
+      "y": 1,
+      "z": -64,
+      "yaw": 180,
+      "town": "capital"
+    },
+    "cap_shop_leather": {
+      "x": 20,
+      "y": 1,
+      "z": -64,
+      "yaw": 180,
+      "town": "capital"
+    },
+    "cap_shop_cloth": {
+      "x": 56,
+      "y": 1,
+      "z": -64,
+      "yaw": 180,
+      "town": "capital"
+    },
+    "cap_shop_shields": {
+      "x": 95,
+      "y": 1,
+      "z": -45,
+      "yaw": 0,
+      "town": "capital"
+    },
+    "cap_shop_swords": {
+      "x": 34,
+      "y": 1,
+      "z": 45,
+      "yaw": 180,
+      "town": "capital"
+    },
+    "cap_shop_daggers": {
+      "x": 67,
+      "y": 1,
+      "z": 45,
+      "yaw": 180,
+      "town": "capital"
+    },
+    "cap_shop_bows": {
+      "x": 84,
+      "y": 1,
+      "z": 64,
+      "yaw": 0,
+      "town": "capital"
+    },
+    "cap_slums": {
+      "x": 11,
+      "y": 1,
+      "z": 40,
+      "yaw": 180,
+      "town": "capital"
+    },
+    "slum_beggar": {
+      "x": 10,
+      "y": 1,
+      "z": 47,
+      "yaw": 90,
+      "town": "capital"
+    },
+    "slum_urchin": {
+      "x": 17,
+      "y": 1,
+      "z": 52,
+      "yaw": 0,
+      "town": "capital"
+    },
+    "slum_fence": {
+      "x": 16,
+      "y": 1,
+      "z": 63,
+      "yaw": 270,
+      "town": "capital"
+    }
+  },
+  "npcs": {
+    "harbour": {
+      "name": "Caravan Master Wexley",
+      "title": "Caravan Master",
+      "model": "Rpg_Townsfolk_Klops_Merchant",
+      "place": "dock",
+      "idle": "Caravans come and go. If you need the Guild, it's east of the plaza.",
+      "leavesOn": "caravans_depart",
+      "afterQuest": "east_road",
+      "afterDialogue": "wexley_ride"
+    },
+    "trainer": {
+      "name": "Magister Ada Fairbanks",
+      "title": "Guild Trainer",
+      "model": "Rpg_Townsfolk_Klops_Gentleman",
+      "place": "guild",
+      "idle": "Practice makes the master. Every real fight teaches you something."
+    },
+    "captain": {
+      "name": "Captain Bram Greaves",
+      "title": "Captain of the Watch",
+      "model": "Rpg_Townsfolk_Feran_Civilian",
+      "place": "post",
+      "idle": "Keep your blade sharp. Brightvale's not the whole world, and the rest is far less friendly.",
+      "dialogue": "captain_training"
+    },
+    "farmer": {
+      "name": "Hollis Thatcher",
+      "title": "Farmer",
+      "model": "Rpg_Townsfolk_Kweebec_Sapling",
+      "place": "farm",
+      "idle": "Field's quiet now, thanks to you."
+    },
+    "inn": {
+      "name": "Maewyn Kettle",
+      "title": "Innkeeper",
+      "model": "Rpg_Townsfolk_Klops_Merchant",
+      "place": "inn",
+      "idle": "Stew's on. Your room's ready whenever you are."
+    },
+    "scout": {
+      "name": "Ranger Talia Reed",
+      "title": "Ranger",
+      "model": "Rpg_Townsfolk_Feran_Civilian",
+      "place": "tower_npc",
+      "idle": "I'll keep watch from up here."
+    },
+    "clerk": {
+      "name": "Mira Tolliver",
+      "title": "Torches & Kindling",
+      "model": "Rpg_Townsfolk_Klops_Gentleman",
+      "place": "stall_general",
+      "idle": "Torches and kindling. It's what I've got left.",
+      "dialogue": "clerk_shop"
+    },
+    "grocer": {
+      "name": "Hollin Ashby",
+      "title": "Farmer's Harvest",
+      "model": "Rpg_Townsfolk_Kweebec_Sapling",
+      "place": "stall_grocer",
+      "idle": "Wheat, carrots, and seed for next year. Plant them somewhere safe.",
+      "dialogue": "grocer_shop"
+    },
+    "smith": {
+      "name": "Doran Flint",
+      "title": "Arrows & Stone",
+      "model": "Rpg_Townsfolk_Feran_Civilian",
+      "place": "stall_smith",
+      "idle": "Arrows and copper. Bring me iron and I'll build a new forge.",
+      "dialogue": "smith_shop",
+      "leavesOn": "caravans_depart"
+    },
+    "trader": {
+      "name": "Sefa Marrow",
+      "title": "Flowers & Fiber",
+      "model": "Rpg_Townsfolk_Klops_Merchant",
+      "place": "trader",
+      "idle": "Lavender and orchids, picked on the road. My camel's out in the paddock, resting her feet.",
+      "dialogue": "trader_shop",
+      "leavesOn": "caravans_depart"
+    },
+    "crafter": {
+      "name": "Orrin Hale",
+      "title": "Guild Artisan",
+      "model": "Rpg_Townsfolk_Klops_Gentleman",
+      "place": "guild_crafter",
+      "idle": "If it's made at a workbench or a furnace, I can make it for you.",
+      "dialogue": "crafter_shop"
+    },
+    "guildsmith": {
+      "name": "Brenna Hearth",
+      "title": "Guild Smith",
+      "model": "Rpg_Townsfolk_Feran_Civilian",
+      "place": "guild_smith",
+      "idle": "Anvil or armorer's bench, bring me the metal and I'll do the rest.",
+      "dialogue": "guildsmith_shop"
+    },
+    "cook": {
+      "name": "Pip Marlow",
+      "title": "Guild Cook",
+      "model": "Rpg_Townsfolk_Klops_Merchant",
+      "place": "guild_cook",
+      "idle": "Nobody fights well hungry.",
+      "dialogue": "cook_shop"
+    },
+    "armorer": {
+      "name": "Hadrik Vane",
+      "title": "Armory: Armour",
+      "model": "Rpg_Townsfolk_Klops_Gentleman",
+      "place": "armory_armor",
+      "idle": "Helms, chestplates, gloves, greaves. Copper for recruits, iron for veterans.",
+      "dialogue": "armorer_shop"
+    },
+    "shieldwright": {
+      "name": "Osla Brand",
+      "title": "Armory: Shields",
+      "model": "Rpg_Townsfolk_Feran_Civilian",
+      "place": "armory_shields",
+      "idle": "A good shield has saved more lives than any sword in this armory.",
+      "dialogue": "shieldwright_shop"
+    },
+    "swordsmith": {
+      "name": "Kael Dunmore",
+      "title": "Armory: Swords",
+      "model": "Rpg_Townsfolk_Klops_Gentleman",
+      "place": "armory_swords",
+      "idle": "Swords and longswords, crude to iron. Pick one that suits your arm.",
+      "dialogue": "swordsmith_shop"
+    },
+    "daggersmith": {
+      "name": "Wren Ashdown",
+      "title": "Armory: Daggers",
+      "model": "Rpg_Townsfolk_Kweebec_Sapling",
+      "place": "armory_daggers",
+      "idle": "Light blades for quick hands. Two are better than one.",
+      "dialogue": "daggersmith_shop"
+    },
+    "bowyer": {
+      "name": "Fenna Holt",
+      "title": "Armory: Bows & Arrows",
+      "model": "Rpg_Townsfolk_Feran_Civilian",
+      "place": "armory_bows",
+      "idle": "Bows, crossbows, arrows and quivers. Try them out on the range out back.",
+      "dialogue": "bowyer_shop"
+    },
+    "horse_general": {
+      "name": "",
+      "title": "",
+      "model": "Rpg_Caravan_Horse",
+      "place": "horse_general",
+      "idle": "",
+      "leash": 8
+    },
+    "horse_grocer": {
+      "name": "",
+      "title": "",
+      "model": "Rpg_Caravan_Horse",
+      "place": "horse_grocer",
+      "idle": "",
+      "leash": 8
+    },
+    "camel_trader": {
+      "name": "",
+      "title": "",
+      "model": "Rpg_Caravan_Camel",
+      "place": "camel_trader",
+      "idle": "",
+      "leash": 8,
+      "leavesOn": "caravans_depart"
+    },
+    "horse_smith": {
+      "name": "",
+      "title": "",
+      "model": "Rpg_Caravan_Horse",
+      "place": "horse_smith",
+      "idle": "",
+      "leash": 8,
+      "leavesOn": "caravans_depart"
+    },
+    "horse_alchemist": {
+      "name": "",
+      "title": "",
+      "model": "Rpg_Caravan_Horse",
+      "place": "horse_alchemist",
+      "idle": "",
+      "leash": 8,
+      "leavesOn": "caravans_depart"
+    },
+    "alchemist": {
+      "name": "Lys Corrin",
+      "title": "Remedies",
+      "model": "Rpg_Townsfolk_Kweebec_Sapling",
+      "place": "stall_alchemist",
+      "idle": "Healing draughts and antidotes, while they last.",
+      "dialogue": "alchemist_shop",
+      "leavesOn": "caravans_depart"
+    },
+    "tailor": {
+      "name": "Marla Weft",
+      "title": "Guild Tailor",
+      "model": "Rpg_Townsfolk_Klops_Gentleman",
+      "place": "guild_tailor",
+      "idle": "Cotton in, cloth out: wool, linen, cotton, silk, all from this loom.",
+      "dialogue": "tailor_shop"
+    },
+    "tanner": {
+      "name": "Garrick Hyde",
+      "title": "Guild Tanner",
+      "model": "Rpg_Townsfolk_Feran_Civilian",
+      "place": "guild_tanner",
+      "idle": "Smells, doesn't it? That's honest work. Hides go in, leather comes out.",
+      "dialogue": "tanner_shop"
+    },
+    "armory_clothier": {
+      "name": "Tilly Stitch",
+      "title": "Armory: Cloth Armour",
+      "model": "Rpg_Townsfolk_Kweebec_Sapling",
+      "place": "armory_cloth",
+      "idle": "Robes, hoods, wraps. Light on the shoulders, quick on your feet.",
+      "dialogue": "armory_clothier_shop"
+    },
+    "armory_leatherer": {
+      "name": "Bors Calloway",
+      "title": "Armory: Leather Armour",
+      "model": "Rpg_Townsfolk_Klops_Merchant",
+      "place": "armory_leather",
+      "idle": "Leather for scouts and rangers: soft, light, medium, heavy, and raven-dark if you can afford it.",
+      "dialogue": "armory_leatherer_shop"
+    },
+    "kid": {
+      "name": "Little Bramble",
+      "title": "",
+      "model": "Rpg_Townsfolk_Kweebec_Seedling",
+      "place": "kid",
+      "idle": "*hums and makes the plushie fight an invisible Trork*",
+      "dialogue": "kid_hello"
+    },
+    "wexley_capital": {
+      "name": "Caravan Master Wexley",
+      "title": "Travel Master",
+      "model": "Rpg_Townsfolk_Klops_Merchant",
+      "place": "capital_yard",
+      "idle": "Long road, eh? Wagons leave from this yard whenever you like.",
+      "arrivesOn": "caravans_depart"
+    },
+    "capital_guard": {
+      "name": "Sergeant Ilsa Varn",
+      "title": "Gate Guard",
+      "model": "Rpg_Townsfolk_Feran_Civilian",
+      "place": "capital_guard",
+      "idle": "Welcome to Corvenhall, traveller. Mind the carts. Most of the city past this gate is still being rebuilt after the raids, but it won't be for long.",
+      "arrivesOn": "capital_built",
+      "dialogue": "guard_dir"
+    },
+    "travel_fairford": {
+      "name": "Caravan Master Wexley",
+      "title": "Travel Master",
+      "model": "Rpg_Townsfolk_Klops_Merchant",
+      "place": "dock",
+      "idle": "Back again? My wagons run from here to Corvenhall and back. Just say where.",
+      "arrivesOn": "caravans_depart"
+    },
+    "capital_guard2": {
+      "name": "Guard Tomas Brell",
+      "title": "Gate Guard",
+      "model": "Rpg_Townsfolk_Feran_Civilian",
+      "place": "capital_guard2",
+      "idle": "Keep your blade sheathed inside the walls and we'll get along fine.",
+      "arrivesOn": "capital_built",
+      "dialogue": "guard_dir"
+    },
+    "smith_capital": {
+      "name": "Doran Flint",
+      "title": "Arrows & Stone",
+      "model": "Rpg_Townsfolk_Feran_Civilian",
+      "place": "cap_stall_smith",
+      "idle": "Better crowd here than Fairford. Don't tell Mira I said that.",
+      "dialogue": "smith_shop",
+      "arrivesOn": "caravans_depart"
+    },
+    "trader_capital": {
+      "name": "Sefa Marrow",
+      "title": "Flowers & Fiber",
+      "model": "Rpg_Townsfolk_Klops_Merchant",
+      "place": "cap_stall_trader",
+      "idle": "Corvenhall pays well for good fibre. Bring me some.",
+      "dialogue": "trader_shop",
+      "arrivesOn": "caravans_depart"
+    },
+    "alchemist_capital": {
+      "name": "Lys Corrin",
+      "title": "Remedies",
+      "model": "Rpg_Townsfolk_Kweebec_Sapling",
+      "place": "cap_stall_alchemist",
+      "idle": "Remedies, tonics, the odd mistake. Mostly remedies.",
+      "dialogue": "alchemist_shop",
+      "arrivesOn": "caravans_depart"
+    },
+    "cap_banker": {
+      "name": "Tobias Penwright",
+      "title": "Banker",
+      "model": "Rpg_Townsfolk_Klops_Gentleman",
+      "place": "cap_banker",
+      "idle": "The vaults are being restocked after the raids. Come back soon and I'll keep your coin safer than any purse.",
+      "arrivesOn": "capital_built"
+    },
+    "cap_inn": {
+      "name": "Rosalind Hearthe",
+      "title": "Innkeeper",
+      "model": "Rpg_Townsfolk_Klops_Merchant",
+      "place": "cap_inn",
+      "idle": "Rooms for every purse, and the stew's on.",
+      "arrivesOn": "capital_built",
+      "dialogue": "inn_desk"
+    },
+    "cap_trainer": {
+      "name": "Master Corwin Ashgrove",
+      "title": "Weapons Trainer",
+      "model": "Rpg_Townsfolk_Feran_Civilian",
+      "place": "cap_trainer",
+      "idle": "Every blade, bow and staff in the realm passed through this hall once. Train hard out there.",
+      "arrivesOn": "capital_built"
+    },
+    "cap_champion": {
+      "name": "Dame Elspeth Rook",
+      "title": "Hall of Champions",
+      "model": "Rpg_Townsfolk_Klops_Gentleman",
+      "place": "cap_champion",
+      "idle": "The names on these walls earned their place. Yours could be next.",
+      "arrivesOn": "capital_built"
+    },
+    "cap_captain": {
+      "name": "Commander Hesk Morrow",
+      "title": "City Watch",
+      "model": "Rpg_Townsfolk_Feran_Civilian",
+      "place": "cap_captain",
+      "idle": "The walls held, barely. We're rebuilding the watch one recruit at a time.",
+      "arrivesOn": "capital_built",
+      "dialogue": "guard_dir"
+    },
+    "cap_stablemaster": {
+      "name": "Ida Brindle",
+      "title": "Stablemaster",
+      "model": "Rpg_Townsfolk_Kweebec_Sapling",
+      "place": "cap_stablemaster",
+      "idle": "Wexley's horses get the best stalls. Don't tell the guards.",
+      "arrivesOn": "capital_built"
+    },
+    "cap_regent": {
+      "name": "Lord Regent Alaric Thorne",
+      "title": "Regent of Corvenhall",
+      "model": "Rpg_Townsfolk_Klops_Gentleman",
+      "place": "cap_regent",
+      "idle": "Fairford's road is open again, I hear. The realm owes you more than thanks. We will speak again.",
+      "arrivesOn": "capital_built"
+    },
+    "cap_keep_guard_n": {
+      "name": "Royal Guard",
+      "title": "Keep Guard",
+      "model": "Rpg_Townsfolk_Feran_Civilian",
+      "place": "cap_keep_guard_n",
+      "idle": "The Regent sees visitors. Mind your manners.",
+      "arrivesOn": "capital_built",
+      "dialogue": "guard_dir"
+    },
+    "cap_keep_guard_s": {
+      "name": "Royal Guard",
+      "title": "Keep Guard",
+      "model": "Rpg_Townsfolk_Feran_Civilian",
+      "place": "cap_keep_guard_s",
+      "idle": "Long live the realm.",
+      "arrivesOn": "capital_built",
+      "dialogue": "guard_dir"
+    },
+    "cap_priest": {
+      "name": "Sister Maren Ashby",
+      "title": "Chapel of the Dawn",
+      "model": "Rpg_Townsfolk_Klops_Gentleman",
+      "place": "cap_priest",
+      "idle": "Light a candle for the ones the raids took. Then go and make sure there are no more.",
+      "arrivesOn": "capital_built"
+    },
+    "cap_barracks": {
+      "name": "Sergeant Oswin Hale",
+      "title": "Barracks",
+      "model": "Rpg_Townsfolk_Feran_Civilian",
+      "place": "cap_barracks",
+      "idle": "Recruits drill at dawn. You look like you've already seen your share.",
+      "arrivesOn": "capital_built",
+      "dialogue": "guard_dir"
+    },
+    "cap_g_smith": {
+      "name": "Hilde Brask",
+      "title": "Guild Smith",
+      "model": "Rpg_Townsfolk_Feran_Civilian",
+      "place": "cap_g_smith",
+      "idle": "The anvil and the armourer's bench are the guild's: use them freely, or have me make it.",
+      "arrivesOn": "capital_built",
+      "dialogue": "cap_g_smith_shop"
+    },
+    "cap_g_artisan": {
+      "name": "Edric Vale",
+      "title": "Guild Artisan",
+      "model": "Rpg_Townsfolk_Klops_Gentleman",
+      "place": "cap_g_artisan",
+      "idle": "Workbench and furnace, free to any guild member. Or I'll make it for you.",
+      "arrivesOn": "capital_built",
+      "dialogue": "cap_g_artisan_shop"
+    },
+    "cap_g_cook": {
+      "name": "Marigold Pell",
+      "title": "Guild Cook",
+      "model": "Rpg_Townsfolk_Kweebec_Sapling",
+      "place": "cap_g_cook",
+      "idle": "Stove's hot, campfire's lit. Cook what you like, or let me.",
+      "arrivesOn": "capital_built",
+      "dialogue": "cap_g_cook_shop"
+    },
+    "cap_g_tanner": {
+      "name": "Corin Hask",
+      "title": "Guild Leatherworker",
+      "model": "Rpg_Townsfolk_Klops_Merchant",
+      "place": "cap_g_tanner",
+      "idle": "Tannery and loom, both yours to use. Hides and thread, that's the trade.",
+      "arrivesOn": "capital_built",
+      "dialogue": "cap_g_tanner_shop"
+    },
+    "cap_g_alchemist": {
+      "name": "Isolde Marr",
+      "title": "Guild Alchemist",
+      "model": "Rpg_Townsfolk_Klops_Gentleman",
+      "place": "cap_g_alchemist",
+      "idle": "Alchemy and arcane benches. Mind the fumes, and help yourself.",
+      "arrivesOn": "capital_built"
+    },
+    "cap_g_farmer": {
+      "name": "Wynn Fallow",
+      "title": "Guild Farmer",
+      "model": "Rpg_Townsfolk_Kweebec_Sapling",
+      "place": "cap_g_farmer",
+      "idle": "Saplings, seeds, Essence of Life: the farmer's bench grows a forest if you let it.",
+      "arrivesOn": "capital_built"
+    },
+    "cap_armorer": {
+      "name": "Gunnar Steelbrow",
+      "title": "Heavy Armour",
+      "model": "Rpg_Townsfolk_Klops_Gentleman",
+      "place": "cap_shop_armor",
+      "idle": "Helms, chestplates, gloves, greaves. Copper for recruits, iron for veterans.",
+      "dialogue": "cap_armorer_shop",
+      "arrivesOn": "capital_built"
+    },
+    "cap_leatherer": {
+      "name": "Mabel Thorne",
+      "title": "Leather Armour",
+      "model": "Rpg_Townsfolk_Klops_Merchant",
+      "place": "cap_shop_leather",
+      "idle": "Leather for scouts and rangers: soft, light, medium, heavy, and raven-dark if you can afford it.",
+      "dialogue": "cap_leatherer_shop",
+      "arrivesOn": "capital_built"
+    },
+    "cap_clothier": {
+      "name": "Pell Weaver",
+      "title": "Cloth Armour",
+      "model": "Rpg_Townsfolk_Kweebec_Sapling",
+      "place": "cap_shop_cloth",
+      "idle": "Robes, hoods, wraps. Light on the shoulders, quick on your feet.",
+      "dialogue": "cap_clothier_shop",
+      "arrivesOn": "capital_built"
+    },
+    "cap_shieldwright": {
+      "name": "Rorik Bastion",
+      "title": "Shields",
+      "model": "Rpg_Townsfolk_Feran_Civilian",
+      "place": "cap_shop_shields",
+      "idle": "A good shield has saved more lives than any sword in this armory.",
+      "dialogue": "cap_shieldwright_shop",
+      "arrivesOn": "capital_built"
+    },
+    "cap_swordsmith": {
+      "name": "Elara Keen",
+      "title": "Swords",
+      "model": "Rpg_Townsfolk_Klops_Gentleman",
+      "place": "cap_shop_swords",
+      "idle": "Swords and longswords, crude to iron. Pick one that suits your arm.",
+      "dialogue": "cap_swordsmith_shop",
+      "arrivesOn": "capital_built"
+    },
+    "cap_daggersmith": {
+      "name": "Sly Corwen",
+      "title": "Daggers",
+      "model": "Rpg_Townsfolk_Kweebec_Sapling",
+      "place": "cap_shop_daggers",
+      "idle": "Light blades for quick hands. Two are better than one.",
+      "dialogue": "cap_daggersmith_shop",
+      "arrivesOn": "capital_built"
+    },
+    "cap_bowyer": {
+      "name": "Hana Fletch",
+      "title": "Bows & Arrows",
+      "model": "Rpg_Townsfolk_Feran_Civilian",
+      "place": "cap_shop_bows",
+      "idle": "Bows, crossbows, arrows and quivers. Try them out on the range out back.",
+      "dialogue": "cap_bowyer_shop",
+      "arrivesOn": "capital_built"
+    },
+    "slum_beggar": {
+      "name": "Old Tam",
+      "title": "",
+      "model": "Rpg_Townsfolk_Klops",
+      "place": "slum_beggar",
+      "idle": "Spare a copper? The walls keep the monsters out, not the cold.",
+      "arrivesOn": "capital_built"
+    },
+    "slum_urchin": {
+      "name": "Pip-Squeak",
+      "title": "",
+      "model": "Rpg_Townsfolk_Kweebec_Seedling",
+      "place": "slum_urchin",
+      "idle": "I'm not lurking. I'm... standing efficiently.",
+      "arrivesOn": "capital_built"
+    },
+    "slum_fence": {
+      "name": "Vesk",
+      "title": "Odds & Ends",
+      "model": "Rpg_Townsfolk_Feran_Civilian",
+      "place": "slum_fence",
+      "idle": "Keep your voice down. Walls have ears round here.",
+      "dialogue": "slum_fence_shop",
+      "arrivesOn": "capital_built"
+    }
+  },
+  "tutorial": {
+    "arrival": "arrival",
+    "centre": "plaza",
+    "radius": 72,
+    "firstDialogue": "welcome"
+  },
+  "quests": [
+    {
+      "id": "arrival",
+      "title": "Tutorial: Arrival",
+      "giver": "harbour",
+      "offer": "welcome",
+      "tutorial": true,
+      "hint": "Caravan Master Wexley, at the caravan stop",
+      "summary": "Every newcomer signs Caravan Master Wexley's ledger. Choose your people and your calling.",
+      "objectives": [
+        {
+          "type": "event",
+          "target": "character_created",
+          "label": "Sign the caravan ledger"
+        }
+      ],
+      "reward": {
+        "xp": 0
+      },
+      "offerExternal": "welcome_el",
+      "hintExternal": "Talk to Wexley, or press Tab and pick your race and class in the inventory tabs"
+    },
+    {
+      "id": "guild",
+      "title": "Tutorial: The Guild",
+      "giver": "",
+      "tutorial": true,
+      "hint": "The Guild Hall, east of the plaza",
+      "summary": "Magister Fairbanks trains new adventurers at the Guild Hall. Go and introduce yourself.",
+      "objectives": [
+        {
+          "type": "talk",
+          "target": "trainer",
+          "label": "Talk to Magister Fairbanks"
+        }
+      ],
+      "turnIn": "trainer",
+      "complete": "trainer",
+      "reward": {
+        "xp": 10
+      }
+    },
+    {
+      "id": "path_warrior",
+      "title": "Tutorial: Sword and Shield",
+      "giver": "",
+      "manual": true,
+      "branch": "weapon",
+      "tutorial": true,
+      "hint": "Crude Sword: 2 Sticks, 2 Plant Fiber, 2 Rubble (inventory: Pocket Crafting)",
+      "summary": "Craft a Crude Sword (sticks, plant fiber, rubble) in Pocket Crafting and show it to Magister Fairbanks.",
+      "objectives": [
+        {
+          "type": "collect",
+          "target": "Weapon_Sword_Crude",
+          "count": 1,
+          "consume": false,
+          "label": "Crude Sword"
+        }
+      ],
+      "turnIn": "trainer",
+      "waiting": "path_warrior_wait",
+      "complete": "path_warrior_done",
+      "requires": [
+        "guild"
+      ],
+      "reward": {
+        "xp": 20,
+        "items": [
+          "Weapon_Shield_Wood x1"
+        ]
+      },
+      "gift": {
+        "items": [
+          "Ingredient_Stick x2",
+          "Ingredient_Fibre x2",
+          "Rubble_Stone x2"
+        ],
+        "dialogue": "kid_warrior"
+      }
+    },
+    {
+      "id": "path_rogue",
+      "title": "Tutorial: Twin Daggers",
+      "giver": "",
+      "manual": true,
+      "branch": "weapon",
+      "tutorial": true,
+      "hint": "Crude Daggers: 2 Sticks, 2 Plant Fiber, 3 Rubble (Workbench in the Guild Hall)",
+      "summary": "Craft Crude Daggers at a Workbench (the Guild Hall has one) and show them to Magister Fairbanks.",
+      "objectives": [
+        {
+          "type": "collect",
+          "target": "Weapon_Daggers_Crude",
+          "count": 1,
+          "consume": false,
+          "label": "Crude Daggers"
+        }
+      ],
+      "turnIn": "trainer",
+      "waiting": "path_rogue_wait",
+      "complete": "path_rogue_done",
+      "requires": [
+        "guild"
+      ],
+      "reward": {
+        "xp": 20,
+        "items": [
+          "Rpg_Coin_Copper x20"
+        ]
+      },
+      "gift": {
+        "items": [
+          "Ingredient_Stick x2",
+          "Ingredient_Fibre x2",
+          "Rubble_Stone x3"
+        ],
+        "dialogue": "kid_rogue"
+      }
+    },
+    {
+      "id": "path_ranger",
+      "title": "Tutorial: Bow and Arrows",
+      "giver": "",
+      "manual": true,
+      "branch": "weapon",
+      "tutorial": true,
+      "hint": "Shortbow: 4 Sticks, 6 Plant Fiber; Arrows: 4 Sticks, 1 Rubble (Workbench in the Guild Hall)",
+      "summary": "Craft a Crude Shortbow and Crude Arrows at a Workbench and show them to Magister Fairbanks.",
+      "objectives": [
+        {
+          "type": "collect",
+          "target": "Weapon_Shortbow_Crude",
+          "count": 1,
+          "consume": false,
+          "label": "Crude Shortbow"
+        },
+        {
+          "type": "collect",
+          "target": "Weapon_Arrow_Crude",
+          "count": 4,
+          "consume": false,
+          "label": "Crude Arrows"
+        }
+      ],
+      "turnIn": "trainer",
+      "waiting": "path_ranger_wait",
+      "complete": "path_ranger_done",
+      "requires": [
+        "guild"
+      ],
+      "reward": {
+        "xp": 20,
+        "items": [
+          "Rpg_Quiver_Crude x1",
+          "Weapon_Arrow_Crude x20"
+        ]
+      },
+      "gift": {
+        "items": [
+          "Ingredient_Stick x8",
+          "Ingredient_Fibre x6",
+          "Rubble_Stone x1"
+        ],
+        "dialogue": "kid_ranger"
+      }
+    },
+    {
+      "id": "path_mage",
+      "title": "Tutorial: A Staff of Your Own",
+      "giver": "",
+      "manual": true,
+      "branch": "weapon",
+      "tutorial": true,
+      "hint": "6 Sticks, 4 Plant Fiber, 2 Tree Sap (sap drops from tree trunks)",
+      "summary": "Bring Magister Fairbanks sticks, plant fiber and tree sap; she'll carve your first staff.",
+      "objectives": [
+        {
+          "type": "collect",
+          "target": "Ingredient_Stick",
+          "count": 6,
+          "consume": true,
+          "label": "Sticks"
+        },
+        {
+          "type": "collect",
+          "target": "Ingredient_Fibre",
+          "count": 4,
+          "consume": true,
+          "label": "Plant Fiber"
+        },
+        {
+          "type": "collect",
+          "target": "Ingredient_Tree_Sap",
+          "count": 2,
+          "consume": true,
+          "label": "Tree Sap"
+        }
+      ],
+      "turnIn": "trainer",
+      "waiting": "path_mage_wait",
+      "complete": "path_mage_done",
+      "requires": [
+        "guild"
+      ],
+      "reward": {
+        "xp": 20,
+        "items": [
+          "Weapon_Staff_Wood x1"
+        ]
+      },
+      "gift": {
+        "items": [
+          "Ingredient_Stick x6",
+          "Ingredient_Fibre x4",
+          "Ingredient_Tree_Sap x2"
+        ],
+        "dialogue": "kid_mage"
+      }
+    },
+    {
+      "id": "training",
+      "title": "Tutorial: Training",
+      "giver": "",
+      "tutorial": true,
+      "hint": "Melee: the training grounds behind the barracks (side door). Ranged: the archery range out back.",
+      "summary": "Prove you can swing a weapon: knock down three training dummies in the barracks' training grounds, then report to Captain Greaves.",
+      "spawns": [
+        "dummies"
+      ],
+      "objectives": [
+        {
+          "type": "kill",
+          "target": "training_dummy",
+          "count": 3,
+          "label": "Training Dummies"
+        }
+      ],
+      "turnIn": "captain",
+      "complete": "captain_tut",
+      "reward": {
+        "xp": 40,
+        "skillPoints": 1,
+        "items": [
+          "Rpg_Coin_Copper x50",
+          "Armor_Leather_Light_Hands x1"
+        ]
+      },
+      "completeExternal": "captain_tut_el",
+      "requires": [],
+      "requiresAny": [
+        "path_warrior",
+        "path_rogue",
+        "path_ranger",
+        "path_mage"
+      ],
+      "spawnsIf": {
+        "path_ranger": [
+          "dummies_range"
+        ],
+        "path_mage": [
+          "dummies_range"
+        ]
+      }
+    },
+    {
+      "id": "talents",
+      "title": "Tutorial: Talents",
+      "giver": "",
+      "tutorial": true,
+      "hint": "Press J (or /rpg talents) and learn a talent",
+      "summary": "Every few levels brings a point to spend. Pick your first talent and start shaping your path.",
+      "objectives": [
+        {
+          "type": "event",
+          "target": "talent_learned",
+          "label": "Learn your first talent"
+        }
+      ],
+      "reward": {
+        "xp": 20,
+        "message": "You're cleared to leave town. Hollis at the farm needs help: start there.",
+        "items": [
+          "Rpg_Coin_Copper x50",
+          "Armor_Leather_Light_Head x1"
+        ]
+      },
+      "hintExternal": "Press N (Talents) and spend a skill point"
+    },
+    {
+      "id": "spiders",
+      "title": "Rats in the Barley",
+      "giver": "farmer",
+      "offer": "farmer_offer",
+      "waiting": "farmer_wait",
+      "hint": "The farm, south-west of the plaza",
+      "summary": "Rats are eating the farm's barley. Clear them out before the harvest is lost.",
+      "spawns": [
+        "barley_spiders"
+      ],
+      "objectives": [
+        {
+          "type": "kill",
+          "target": "barley_spider",
+          "count": 5,
+          "label": "Barley Rats"
+        }
+      ],
+      "turnIn": "farmer",
+      "complete": "farmer_done",
+      "reward": {
+        "xp": 120,
+        "items": [
+          "Food_Pie_Apple x4",
+          "Rpg_Coin_Silver x1",
+          "Armor_Leather_Light_Legs x1"
+        ],
+        "skillPoints": 1
+      }
+    },
+    {
+      "id": "supplies",
+      "title": "Stocking the Shelves",
+      "giver": "clerk",
+      "offer": "clerk_offer",
+      "waiting": "clerk_wait",
+      "objectives": [
+        {
+          "type": "collect",
+          "target": "Wood_Oak_Trunk",
+          "count": 8,
+          "label": "Oak logs"
+        }
+      ],
+      "turnIn": "clerk",
+      "complete": "clerk_done",
+      "reward": {
+        "xp": 80,
+        "items": [
+          "Rpg_Coin_Silver x2",
+          "Armor_Leather_Light_Chest x1"
+        ]
+      },
+      "requires": [
+        "talents"
+      ],
+      "hint": "Chop oak trees around town",
+      "summary": "Mira Tolliver's shelves are empty with all the caravans passing through. Bring her oak logs for silver."
+    },
+    {
+      "id": "thatch",
+      "title": "A Roof Over Your Head",
+      "giver": "inn",
+      "offer": "inn_offer",
+      "waiting": "inn_wait",
+      "hint": "Plant fibre comes from bushes and leaves",
+      "summary": "The inn's roof leaks. Bring the innkeeper plant fibre to patch the thatch.",
+      "objectives": [
+        {
+          "type": "collect",
+          "target": "Ingredient_Fibre",
+          "count": 8,
+          "label": "Plant fibre"
+        }
+      ],
+      "turnIn": "inn",
+      "complete": "inn_done",
+      "reward": {
+        "xp": 120,
+        "items": [
+          "Food_Kebab_Vegetable x6",
+          "Upgrade_Backpack_1 x1",
+          "Rpg_Coin_Copper x80"
+        ],
+        "spawnAt": "inn_bed",
+        "message": "A night of rest: your respawn point is now your room at the Riverside Inn. The innkeeper also gave you an old Leather Pack: right-click it to wear it (+9 backpack slots, see B).",
+        "late": {
+          "since": 2,
+          "items": [
+            "Upgrade_Backpack_1 x1"
+          ],
+          "message": "Maewyn Kettle sends word from the Riverside Inn: \"Forgot to give you this old pack, love!\" Right-click the Leather Pack to wear it (+9 backpack slots)."
+        }
+      },
+      "requires": [
+        "spiders"
+      ]
+    },
+    {
+      "id": "craft_workbench",
+      "title": "A Place to Work",
+      "giver": "crafter",
+      "offer": "craft_workbench_offer",
+      "waiting": "craft_workbench_wait",
+      "objectives": [
+        {
+          "type": "craft",
+          "target": "Bench_WorkBench",
+          "count": 1,
+          "label": "Craft a Workbench"
+        }
+      ],
+      "turnIn": "crafter",
+      "complete": "craft_workbench_done",
+      "reward": {
+        "xp": 60,
+        "items": [
+          "Rpg_Coin_Silver x1"
+        ]
+      },
+      "requires": [
+        "talents"
+      ],
+      "hint": "Stone with your pickaxe, trunks with your hatchet, then Tab to craft",
+      "summary": "Orrin Hale says every adventurer needs a bench of their own. Gather stone and tree trunks and craft a Workbench."
+    },
+    {
+      "id": "craft_torches",
+      "title": "Light the Way",
+      "giver": "clerk",
+      "offer": "craft_torches_offer",
+      "waiting": "craft_torches_wait",
+      "objectives": [
+        {
+          "type": "craft",
+          "target": "Furniture_Crude_Torch",
+          "count": 8,
+          "label": "Craft Crude Torches"
+        }
+      ],
+      "turnIn": "clerk",
+      "complete": "craft_torches_done",
+      "reward": {
+        "xp": 60,
+        "items": [
+          "Rpg_Coin_Silver x1"
+        ]
+      },
+      "requires": [
+        "talents"
+      ],
+      "hint": "Plant fiber, tree sap and sticks, crafted from your pack (Tab)",
+      "summary": "Mira Tolliver won't let you near the caves without light. Craft eight Crude Torches."
+    },
+    {
+      "id": "copper_ore",
+      "title": "Copper in the Deep",
+      "giver": "guildsmith",
+      "offer": "copper_ore_offer",
+      "waiting": "copper_ore_wait",
+      "objectives": [
+        {
+          "type": "collect",
+          "target": "Ore_Copper",
+          "count": 6,
+          "consume": false,
+          "label": "Copper Ore"
+        }
+      ],
+      "turnIn": "guildsmith",
+      "complete": "copper_ore_done",
+      "reward": {
+        "xp": 90,
+        "items": [
+          "Rpg_Coin_Silver x2"
+        ]
+      },
+      "requires": [
+        "talents"
+      ],
+      "hint": "Caves near town; bring torches, mine with your pickaxe",
+      "summary": "Brenna Hearth needs copper to teach you smithing. Find a cave, light your way down and mine six Copper Ore."
+    },
+    {
+      "id": "copper_gear",
+      "title": "Fire and Metal",
+      "giver": "guildsmith",
+      "offer": "copper_gear_offer",
+      "waiting": "copper_gear_wait",
+      "objectives": [
+        {
+          "type": "craft",
+          "target": "Bench_Furnace",
+          "count": 1,
+          "label": "Build a Furnace"
+        },
+        {
+          "type": "craft",
+          "target": "Weapon_Shield_Copper",
+          "count": 1,
+          "label": "Copper Shield"
+        },
+        {
+          "type": "craft",
+          "target": "Weapon_Sword_Copper|Weapon_Daggers_Copper|Weapon_Shortbow_Copper|Weapon_Staff_Copper|Weapon_Mace_Copper|Weapon_Battleaxe_Copper",
+          "count": 1,
+          "label": "A copper weapon"
+        }
+      ],
+      "turnIn": "guildsmith",
+      "complete": "copper_gear_done",
+      "reward": {
+        "xp": 150,
+        "items": [
+          "Rpg_Coin_Silver x3"
+        ]
+      },
+      "requires": [
+        "talents"
+      ],
+      "hint": "Furnace from the Workbench; shield at the Armorer's Workbench, weapon at the Blacksmith's Anvil",
+      "summary": "Brenna Hearth will see you properly armed: build a Furnace, smelt copper, then make a Copper Shield and a copper weapon."
+    },
+    {
+      "id": "hot_meal",
+      "title": "A Hot Meal",
+      "giver": "cook",
+      "offer": "hot_meal_offer",
+      "waiting": "hot_meal_wait",
+      "objectives": [
+        {
+          "type": "craft",
+          "target": "Bench_Campfire",
+          "count": 1,
+          "label": "Build a Campfire"
+        },
+        {
+          "type": "collect",
+          "target": "Food_Vegetable_Cooked|Food_Wildmeat_Cooked|Food_Fish_Grilled",
+          "count": 3,
+          "consume": false,
+          "label": "Cooked food"
+        }
+      ],
+      "turnIn": "cook",
+      "complete": "hot_meal_done",
+      "reward": {
+        "xp": 70,
+        "items": [
+          "Rpg_Coin_Silver x1"
+        ]
+      },
+      "requires": [
+        "talents"
+      ],
+      "hint": "Campfire: sticks and rubble (Tab). Cook vegetables, meat or fish on it",
+      "summary": "Pip Marlow says nobody fights well hungry. Build a Campfire and cook three meals."
+    },
+    {
+      "id": "watchtower",
+      "title": "The Old Watchtower",
+      "giver": "captain",
+      "offer": "captain_tower",
+      "hint": "The watchtower on the hill, north-east",
+      "summary": "The old watchtower on the north-east hill has gone quiet. Find out what happened to Ranger Reed.",
+      "objectives": [
+        {
+          "type": "reach",
+          "target": "tower",
+          "label": "Reach the old watchtower"
+        },
+        {
+          "type": "talk",
+          "target": "scout",
+          "label": "Find Ranger Reed"
+        }
+      ],
+      "reward": {
+        "xp": 80,
+        "items": [
+          "Rpg_Coin_Silver x1"
+        ]
+      },
+      "turnIn": "scout",
+      "complete": "scout_found",
+      "requires": [
+        "thatch",
+        "craft_workbench",
+        "craft_torches",
+        "copper_ore",
+        "copper_gear",
+        "hot_meal"
+      ]
+    },
+    {
+      "id": "bandits",
+      "title": "Trork Trouble",
+      "giver": "scout",
+      "offer": "scout_offer",
+      "waiting": "scout_wait",
+      "hint": "The Trork camp, south-east of town",
+      "summary": "Trork raiders are scouting the east road. Drive them off before they strike the caravans.",
+      "spawns": [
+        "bandit_scouts"
+      ],
+      "objectives": [
+        {
+          "type": "kill",
+          "target": "bandit_scout",
+          "count": 4,
+          "label": "Trork Raiders"
+        }
+      ],
+      "turnIn": "scout",
+      "complete": "scout_done",
+      "reward": {
+        "xp": 160,
+        "items": [
+          "Ingredient_Bar_Iron x6",
+          "Rpg_Coin_Silver x2"
+        ],
+        "skillPoints": 1
+      },
+      "requires": [
+        "watchtower"
+      ]
+    },
+    {
+      "id": "gateway",
+      "title": "The Forgotten Gateway",
+      "giver": "scout",
+      "offer": "scout_gateway",
+      "waiting": "scout_gateway_wait",
+      "hint": "The Forgotten Temple Gateway: follow the temple marker on your compass",
+      "summary": "The Trork Chieftain went down into the caverns beneath the Forgotten Temple Gateway, and something came back up in his place. Put it down, then step through the gateway.",
+      "objectives": [
+        {
+          "type": "reach",
+          "target": "forgotten_gateway",
+          "label": "Find the Forgotten Temple Gateway"
+        },
+        {
+          "type": "kill",
+          "target": "role:Golem_Crystal_Earth",
+          "count": 1,
+          "label": "Defeat the Trork Chieftain"
+        },
+        {
+          "type": "event",
+          "target": "entered_other_world",
+          "label": "Step through the gateway"
+        }
+      ],
+      "turnIn": "",
+      "requires": [
+        "bandits"
+      ],
+      "reward": {
+        "xp": 400,
+        "items": [
+          "Ingredient_Bar_Thorium x4",
+          "Rpg_Coin_Silver x10"
+        ],
+        "skillPoints": 2,
+        "message": "The chieftain's spirit is free of the stone. When you're ready, Captain Greaves will want to hear of it in Fairford."
+      }
+    },
+    {
+      "id": "east_road",
+      "title": "The Road Is Open",
+      "giver": "captain",
+      "offer": "captain_road",
+      "hint": "Caravan Master Wexley, at the caravan stop (west side of town)",
+      "summary": "Tell Caravan Master Wexley the east road is clear, so the caravans can roll again.",
+      "objectives": [
+        {
+          "type": "talk",
+          "target": "harbour",
+          "label": "Tell Wexley the road is clear"
+        }
+      ],
+      "turnIn": "harbour",
+      "complete": "wexley_road",
+      "reward": {
+        "xp": 150,
+        "items": [
+          "Rpg_Coin_Silver x5",
+          "Upgrade_Backpack_2 x1"
+        ],
+        "message": "Brightvale is safe... for now. The road east to Corvenhall is open."
+      },
+      "requires": [
+        "gateway"
+      ]
+    },
+    {
+      "id": "general",
+      "title": "General Gorrak",
+      "giver": "scout",
+      "offer": "scout_general",
+      "waiting": "scout_general_wait",
+      "hint": "The heart of the Trork camp, south-east of Fairford",
+      "summary": "With the chieftain gone, his general Gorrak has rallied the warband at the old camp and swears the cause lives on. End it.",
+      "spawns": [
+        "chief"
+      ],
+      "objectives": [
+        {
+          "type": "kill",
+          "target": "bandit_chief",
+          "count": 1,
+          "label": "Defeat General Gorrak"
+        }
+      ],
+      "turnIn": "captain",
+      "complete": "captain_done",
+      "reward": {
+        "xp": 350,
+        "items": [
+          "Ingredient_Bar_Iron x8",
+          "Rpg_Coin_Silver x8"
+        ],
+        "skillPoints": 1,
+        "message": "The warband is broken for good. Fairford can breathe."
+      },
+      "requires": [
+        "gateway"
+      ]
+    },
+    {
+      "id": "chapter1",
+      "title": "Out of the Breach",
+      "giver": "cap_regent",
+      "offer": "regent_breach",
+      "waiting": "regent_breach_wait",
+      "hint": "Breaches tear open in the wilds near you (from the third day, every few minutes; never inside the walls). The tracker points at the nearest one: a tall yellow beam of light. Shiny Scrap Piles inside need a copper pickaxe",
+      "summary": "Goblin Breaches are tearing open across the land. The Lord Regent wants scrap from inside one, so the old machines in the Forgotten Temple can be made to run again.",
+      "objectives": [
+        {
+          "type": "collect",
+          "target": "Ingredient_Scraps",
+          "count": 10,
+          "consume": false,
+          "label": "Scrap from a Goblin Breach"
+        }
+      ],
+      "turnIn": "cap_regent",
+      "complete": "regent_breach_done",
+      "reward": {
+        "xp": 300,
+        "items": [
+          "Rpg_Coin_Silver x15"
+        ],
+        "message": "Feed the scrap to the Goblin Power Generator in the Forgotten Temple (left of the Heart of Orbis) to open the Goblin Lab."
+      },
+      "requires": [
+        "east_road"
+      ],
+      "track": "goblin_breach"
+    }
+  ],
+  "dialogues": {
+    "welcome": {
+      "speaker": "Caravan Master Wexley",
+      "canClose": false,
+      "text": [
+        "Easy there, traveller, the caravan's still unloading. Welcome to Fairford, the last safe crossroads on the east road.",
+        "Ships have been coming in full of folk like you. Something's stirring past the hills: smoke over Gloomwood, Trorks on the east road, the old watchtower gone quiet.",
+        "Every arrival signs the caravan ledger. Tell me who you are and what you do."
+      ],
+      "choices": [
+        {
+          "label": "Sign the ledger",
+          "actions": [
+            "accept:arrival",
+            "dialogue:race"
+          ]
+        }
+      ]
+    },
+    "race": {
+      "speaker": "The Caravan Ledger: Who are you?",
+      "canClose": false,
+      "text": [
+        "Choose your people. This is for life."
+      ],
+      "choices": [
+        {
+          "label": "Human",
+          "tooltip": "Adaptable and lucky. +luck, +stamina.",
+          "actions": [
+            "set_race:human",
+            "dialogue:class"
+          ]
+        },
+        {
+          "label": "Wood Elf",
+          "tooltip": "Tall and quick. +speed, +mana.",
+          "actions": [
+            "set_race:elf",
+            "dialogue:class"
+          ]
+        },
+        {
+          "label": "Dwarf",
+          "tooltip": "Short and tough. +health, +armour, faster mining.",
+          "actions": [
+            "set_race:dwarf",
+            "dialogue:class"
+          ]
+        }
+      ]
+    },
+    "class": {
+      "speaker": "The Caravan Ledger: What's your trade?",
+      "canClose": false,
+      "text": [
+        "Choose your calling. Your starter kit goes straight into your pack."
+      ],
+      "choices": [
+        {
+          "label": "Warrior",
+          "tooltip": "Sword, shield and heavy armour.",
+          "actions": [
+            "set_class:warrior",
+            "event:character_created",
+            "dialogue:signed"
+          ]
+        },
+        {
+          "label": "Ranger",
+          "tooltip": "Bow, daggers and light armour.",
+          "actions": [
+            "set_class:ranger",
+            "event:character_created",
+            "dialogue:signed"
+          ]
+        },
+        {
+          "label": "Mage",
+          "tooltip": "Staff and robes; fragile but powerful.",
+          "actions": [
+            "set_class:mage",
+            "event:character_created",
+            "dialogue:signed"
+          ]
+        },
+        {
+          "label": "Rogue",
+          "tooltip": "Twin daggers, quick and deadly.",
+          "actions": [
+            "set_class:rogue",
+            "event:character_created",
+            "dialogue:signed"
+          ]
+        }
+      ]
+    },
+    "signed": {
+      "speaker": "Caravan Master Wexley",
+      "text": [
+        "There. Welcome to Fairford. The Guild Hall is east of the plaza; Magister Fairbanks trains every newcomer.",
+        "Don't wander off before she's done with you. The roads aren't safe for the untrained. (Press L any time to see your quests and where to go.)"
+      ],
+      "choices": [
+        {
+          "label": "I'll find her",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "trainer": {
+      "speaker": "Magister Ada Fairbanks",
+      "text": [
+        "Ah, a new face. Whatever your trade, you'll only get better by using it.",
+        "But you can't train with bare hands, and every adventurer's first weapon is one they make themselves. Call it a rite of passage.",
+        "So: what kind of fighter are you? Choose your weapon, and I'll tell you how to make it."
+      ],
+      "choices": [
+        {
+          "label": "Sword and shield (Warrior)",
+          "tooltip": "Crude Sword: 2 Sticks, 2 Plant Fiber, 2 Rubble, in Pocket Crafting. Fairbanks adds a Wooden Shield.",
+          "actions": [
+            "turnin:guild",
+            "accept:path_warrior"
+          ]
+        },
+        {
+          "label": "Twin daggers (Rogue)",
+          "tooltip": "Crude Daggers: 2 Sticks, 2 Plant Fiber, 3 Rubble, at a Workbench.",
+          "actions": [
+            "turnin:guild",
+            "accept:path_rogue"
+          ]
+        },
+        {
+          "label": "Bow and arrows (Ranger)",
+          "tooltip": "Crude Shortbow (4 Sticks, 6 Plant Fiber) + Crude Arrows (4 Sticks, 1 Rubble), at a Workbench. Fairbanks adds a quiver.",
+          "actions": [
+            "turnin:guild",
+            "accept:path_ranger"
+          ]
+        },
+        {
+          "label": "A staff (Mage)",
+          "tooltip": "Bring Fairbanks 6 Sticks, 4 Plant Fiber and 2 Tree Sap; she carves you a Wooden Earth Staff.",
+          "actions": [
+            "turnin:guild",
+            "accept:path_mage"
+          ]
+        }
+      ]
+    },
+    "captain_tut": {
+      "speaker": "Captain Bram Greaves",
+      "text": [
+        "Saw you thrashing those dummies. Not bad at all.",
+        "Here's a talent point. Press J (or type /rpg talents) and choose one: that's your path, so choose well."
+      ],
+      "choices": [
+        {
+          "label": "I'll choose now",
+          "actions": [
+            "turnin:training",
+            "open:talents"
+          ]
+        }
+      ]
+    },
+    "farmer_offer": {
+      "speaker": "Hollis Thatcher",
+      "text": [
+        "Oh thank the river, a fighter. Rats. Big ones, in my barley, chewing the crop down to the roots.",
+        "Clear them out and the first pie from this harvest is yours."
+      ],
+      "choices": [
+        {
+          "label": "I'll deal with them",
+          "actions": [
+            "accept:spiders"
+          ]
+        },
+        {
+          "label": "Not right now",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "farmer_wait": {
+      "speaker": "Hollis Thatcher",
+      "text": [
+        "They're still out there in the field. I can hear the squeaking from here."
+      ],
+      "choices": [
+        {
+          "label": "On it",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "farmer_done": {
+      "speaker": "Hollis Thatcher",
+      "text": [
+        "Gone? All of them? You're a marvel. Here, take these.",
+        "Maewyn at the inn has a leaky roof and no one to fix it. She'll put you up if you help."
+      ],
+      "choices": [
+        {
+          "label": "Glad to help",
+          "actions": [
+            "turnin:spiders"
+          ]
+        }
+      ]
+    },
+    "inn_offer": {
+      "speaker": "Maewyn Kettle",
+      "text": [
+        "Rain's coming through the roof, love. Bring me eight bundles of plant fibre for the thatch, bushes and leaves are full of it, and there's a warm room in it for you."
+      ],
+      "choices": [
+        {
+          "label": "Eight bundles, coming up",
+          "actions": [
+            "accept:thatch"
+          ]
+        },
+        {
+          "label": "Maybe later",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "inn_wait": {
+      "speaker": "Maewyn Kettle",
+      "text": [
+        "Eight bundles of plant fibre, love. Bushes and leaves."
+      ],
+      "choices": [
+        {
+          "label": "Right",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "inn_done": {
+      "speaker": "Maewyn Kettle",
+      "text": [
+        "Lovely, that'll keep the rain out. Here's a hot meal, and the room at the top of the stairs is yours whenever you need it. Sleep there and you'll wake up here, safe and sound.",
+        "Word from the barracks: the old watchtower on the north-east hill went quiet. Captain wants someone to check on it."
+      ],
+      "choices": [
+        {
+          "label": "Thank you",
+          "actions": [
+            "turnin:thatch"
+          ]
+        }
+      ]
+    },
+    "captain_tower": {
+      "speaker": "Captain Bram Greaves",
+      "text": [
+        "Ranger Reed hasn't sent word from the old watchtower in three days. North-east, up on the hill. Find her."
+      ],
+      "choices": [
+        {
+          "label": "I'll go",
+          "actions": [
+            "accept:watchtower"
+          ]
+        },
+        {
+          "label": "Not yet",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "scout_offer": {
+      "speaker": "Ranger Talia Reed",
+      "text": [
+        "Quiet, they'll hear you. See the smoke to the south-east? Trorks. A whole raiding camp, and their raiders have been testing the town's edges.",
+        "Thin them out, four should do it, and come back to me."
+      ],
+      "choices": [
+        {
+          "label": "Four Trorks",
+          "actions": [
+            "accept:bandits"
+          ]
+        },
+        {
+          "label": "Give me a moment",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "scout_wait": {
+      "speaker": "Ranger Talia Reed",
+      "text": [
+        "Their raiders are still prowling around the camp. Stay low."
+      ],
+      "choices": [
+        {
+          "label": "Right",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "scout_done": {
+      "speaker": "Ranger Talia Reed",
+      "text": [
+        "Good work. Take these, you've earned them."
+      ],
+      "choices": [
+        {
+          "label": "What's next?",
+          "actions": [
+            "turnin:bandits",
+            "dialogue:scout_gateway"
+          ]
+        }
+      ]
+    },
+    "captain_done": {
+      "speaker": "Captain Bram Greaves",
+      "text": [
+        "Gorrak, finished? Then the chieftain's cause died with him. You've done more for this town than my whole watch did in a year.",
+        "Fairford owes you. Take this, and know the gates are always open to you."
+      ],
+      "choices": [
+        {
+          "label": "For Fairford",
+          "actions": [
+            "turnin:general"
+          ]
+        }
+      ]
+    },
+    "welcome_el": {
+      "speaker": "Caravan Master Wexley",
+      "canClose": false,
+      "text": [
+        "Easy there, traveller, the caravan's still unloading. Welcome to Fairford, the last safe crossroads on the east road.",
+        "Ships and caravans have been coming in full of folk like you. Something's stirring past the hills: smoke over Gloomwood, Trorks on the east road, the old watchtower gone quiet.",
+        "Every arrival signs the caravan ledger: choose your people and your calling. (Later you'll find them under P, your class window.) When you're done, Magister Fairbanks at the Guild Hall will train you. Press L any time to see your quests."
+      ],
+      "choices": [
+        {
+          "label": "Sign the ledger (choose race and class)",
+          "tooltip": "Opens the Endless Leveling race and class screen. Later: press Tab, the race and class tabs are in your inventory.",
+          "actions": [
+            "accept:arrival",
+            "open:identity"
+          ]
+        }
+      ]
+    },
+    "clerk_shop": {
+      "speaker": "Mira Tolliver",
+      "text": [
+        "I had a proper shop in Gloomwood once. Then the smoke came. All I got out with was a crate of torches.",
+        "Torches, four for a few copper, and kindling sticks. I'll buy oak logs too: we're cold at night in the camp."
+      ],
+      "choices": [
+        {
+          "label": "Show me your wares",
+          "actions": [
+            "shop:Rpg_General_Store"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "clerk_offer": {
+      "speaker": "Mira Tolliver",
+      "text": [
+        "With all these folk fleeing west, there's not a stick of firewood left in town.",
+        "Bring me eight oak logs and I'll pay you in silver. The woods round town are full of oak."
+      ],
+      "choices": [
+        {
+          "label": "Eight oak logs, coming up",
+          "actions": [
+            "accept:supplies"
+          ]
+        },
+        {
+          "label": "Show me your wares",
+          "actions": [
+            "shop:Rpg_General_Store"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "clerk_wait": {
+      "speaker": "Mira Tolliver",
+      "text": [
+        "Eight oak logs, love. The woods round town are full of them."
+      ],
+      "choices": [
+        {
+          "label": "Show me your wares",
+          "actions": [
+            "shop:Rpg_General_Store"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "clerk_done": {
+      "speaker": "Mira Tolliver",
+      "text": [
+        "Oak! Lovely and dry. Here's your silver, and come back whenever you need supplies or change."
+      ],
+      "choices": [
+        {
+          "label": "Pleasure doing business",
+          "actions": [
+            "turnin:supplies"
+          ]
+        }
+      ]
+    },
+    "grocer_shop": {
+      "speaker": "Hollin Ashby",
+      "text": [
+        "Farm's gone, but I got the harvest out, and the seed for next year. Wheat, carrots, and a bag of seed for each.",
+        "Plant them somewhere safe for me, would you? And if you hunt, I'll buy raw meat: there's a lot of hungry mouths in the camp."
+      ],
+      "choices": [
+        {
+          "label": "Show me your wares",
+          "actions": [
+            "shop:Rpg_Grocer"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "smith_shop": {
+      "speaker": "Doran Flint",
+      "text": [
+        "Lost my forge, kept my arrows. And there's stone aplenty from what's left of it: rubble for a first blade, stone for a workbench.",
+        "Bring me iron ingots and I'll pay well: I mean to build another forge. For weapons, see the Watch armory in the barracks."
+      ],
+      "choices": [
+        {
+          "label": "Show me your wares",
+          "actions": [
+            "shop:Rpg_Smith"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "trader_shop": {
+      "speaker": "Sefa Marrow",
+      "text": [
+        "My caravan carried silks once. Now it's what I picked along the road: lavender, and red orchids from the river fields.",
+        "Folk still want something pretty, even now. And the stems make good plant fiber, if you're binding a first blade."
+      ],
+      "choices": [
+        {
+          "label": "Show me your wares",
+          "actions": [
+            "shop:Rpg_Caravan_Trader"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "captain_training": {
+      "speaker": "Captain Bram Greaves",
+      "text": [
+        "The watch trains anyone willing to sweat for it. For a fee, mind.",
+        "Each drill is yours for good once you've done it."
+      ],
+      "choices": [
+        {
+          "label": "Weapon Drills (1s 50c)",
+          "actions": [
+            "train:weapon_drills"
+          ]
+        },
+        {
+          "label": "Shield Drills (1s 50c)",
+          "actions": [
+            "train:shield_drills"
+          ]
+        },
+        {
+          "label": "Footwork (1s 50c)",
+          "actions": [
+            "train:footwork"
+          ]
+        },
+        {
+          "label": "Battle Discipline (5s, level 5)",
+          "actions": [
+            "train:discipline"
+          ]
+        },
+        {
+          "label": "Not today",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "captain_tut_el": {
+      "speaker": "Captain Bram Greaves",
+      "text": [
+        "Saw you thrashing those dummies. Not bad at all.",
+        "Every level gives you skill points. Spend one now: press N for your Talents (Endless Leveling's attributes page)."
+      ],
+      "choices": [
+        {
+          "label": "I'll spend it now",
+          "actions": [
+            "turnin:training",
+            "open:talents"
+          ]
+        }
+      ]
+    },
+    "scout_found": {
+      "speaker": "Ranger Talia Reed",
+      "text": [
+        "Get down! ...Oh. Greaves sent you? Good. Took him long enough.",
+        "I haven't sent word because I can't: Trork raiders have been watching the path down this hill for three days. I've been counting them from up here."
+      ],
+      "choices": [
+        {
+          "label": "What did you see?",
+          "actions": [
+            "turnin:watchtower",
+            "dialogue:scout_offer"
+          ]
+        }
+      ]
+    },
+    "captain_road": {
+      "speaker": "Captain Bram Greaves",
+      "text": [
+        "One more thing. Wexley's been holding his caravans at the stop since the raids started.",
+        "Go and tell him the east road is clear. He'll want to hear it from the one who cleared it."
+      ],
+      "choices": [
+        {
+          "label": "I'll tell him",
+          "actions": [
+            "accept:east_road"
+          ]
+        },
+        {
+          "label": "Later",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "wexley_road": {
+      "speaker": "Caravan Master Wexley",
+      "text": [
+        "The chieftain's guardian, broken? And the road clear? Then the wheels can turn again. Ha! We roll east for Corvenhall the moment you say.",
+        "Folk say there's more trouble out past the hills, and fortunes to match. There's a seat on my cart if you want it."
+      ],
+      "choices": [
+        {
+          "label": "Ride out with the caravan",
+          "actions": [
+            "turnin:east_road",
+            "world:caravans_depart",
+            "close"
+          ]
+        },
+        {
+          "label": "Not yet, I have business here",
+          "actions": [
+            "turnin:east_road",
+            "close"
+          ]
+        }
+      ]
+    },
+    "path_warrior_wait": {
+      "speaker": "Magister Ada Fairbanks",
+      "text": [
+        "A Crude Sword: 2 Sticks, 2 Plant Fiber, 2 Rubble. Open your inventory (Tab) and look for Pocket Crafting.",
+        "Sticks lie under trees (fallen branches, stick piles), Plant Fiber comes from tall grass and bushes, Rubble is the loose stone on the ground.",
+        "Or buy them in the market on the square: sticks from Mira, plant fiber from Sefa, rubble and stone from Doran, tree sap from Lys."
+      ],
+      "choices": [
+        {
+          "label": "On it",
+          "actions": [
+            "close"
+          ]
+        },
+        {
+          "label": "I'd rather use a different weapon",
+          "actions": [
+            "abandon:path_warrior",
+            "dialogue:trainer"
+          ]
+        }
+      ]
+    },
+    "path_warrior_done": {
+      "speaker": "Magister Ada Fairbanks",
+      "text": [
+        "Crude, but it'll do. Every hero's first blade looks like that.",
+        "And a warrior needs a shield. Shields want metal, so take my old wooden one for now. When you find copper, the Armor Bench makes a proper Copper Shield.",
+        "Now go to the training grounds behind the barracks, south of the square (through the side door) and put three Training Dummies down. Weapon in hand, then report to Captain Greaves."
+      ],
+      "choices": [
+        {
+          "label": "To the training grounds",
+          "actions": [
+            "turnin:path_warrior"
+          ]
+        }
+      ]
+    },
+    "path_rogue_wait": {
+      "speaker": "Magister Ada Fairbanks",
+      "text": [
+        "Crude Daggers: 2 Sticks, 2 Plant Fiber, 3 Rubble, made at a Workbench.",
+        "There is a Workbench right here in the Guild Hall. Or make your own in Pocket Crafting: 4 logs and 3 stone.",
+        "Sticks lie under trees (fallen branches, stick piles), Plant Fiber comes from tall grass and bushes, Rubble is the loose stone on the ground.",
+        "Or buy them in the market on the square: sticks from Mira, plant fiber from Sefa, rubble and stone from Doran, tree sap from Lys."
+      ],
+      "choices": [
+        {
+          "label": "On it",
+          "actions": [
+            "close"
+          ]
+        },
+        {
+          "label": "I'd rather use a different weapon",
+          "actions": [
+            "abandon:path_rogue",
+            "dialogue:trainer"
+          ]
+        }
+      ]
+    },
+    "path_rogue_done": {
+      "speaker": "Magister Ada Fairbanks",
+      "text": [
+        "Two blades, light and quick. Strike, step away, strike again.",
+        "Rogues win by not being where the blow lands. Now go to the training grounds behind the barracks, south of the square (through the side door) and put three Training Dummies down. Weapon in hand, then report to Captain Greaves."
+      ],
+      "choices": [
+        {
+          "label": "To the training grounds",
+          "actions": [
+            "turnin:path_rogue"
+          ]
+        }
+      ]
+    },
+    "path_ranger_wait": {
+      "speaker": "Magister Ada Fairbanks",
+      "text": [
+        "A Crude Shortbow (4 Sticks, 6 Plant Fiber) and a bundle of Crude Arrows (4 Sticks, 1 Rubble makes 4), both at a Workbench.",
+        "There is a Workbench right here in the Guild Hall. Or make your own in Pocket Crafting: 4 logs and 3 stone.",
+        "Sticks lie under trees (fallen branches, stick piles), Plant Fiber comes from tall grass and bushes, Rubble is the loose stone on the ground.",
+        "Or buy them in the market on the square: sticks from Mira, plant fiber from Sefa, rubble and stone from Doran, tree sap from Lys."
+      ],
+      "choices": [
+        {
+          "label": "On it",
+          "actions": [
+            "close"
+          ]
+        },
+        {
+          "label": "I'd rather use a different weapon",
+          "actions": [
+            "abandon:path_ranger",
+            "dialogue:trainer"
+          ]
+        }
+      ]
+    },
+    "path_ranger_done": {
+      "speaker": "Magister Ada Fairbanks",
+      "text": [
+        "A fine first bow. Here: a grass quiver to go with it, and a few more arrows.",
+        "Wear the quiver in a utility slot and your bow draws from it first, so your arrows stay off your hotbar. Metal-bound quivers that hold more are made at the Armor Bench.",
+        "Now go to the archery range behind the barracks, south of the square: three Training Dummies stand down the range at different distances. Bring them down from behind the shooting counter. Weapon in hand, then report to Captain Greaves."
+      ],
+      "choices": [
+        {
+          "label": "To the training grounds",
+          "actions": [
+            "turnin:path_ranger"
+          ]
+        }
+      ]
+    },
+    "path_mage_wait": {
+      "speaker": "Magister Ada Fairbanks",
+      "text": [
+        "Bring me 6 Sticks, 4 Plant Fiber and 2 Tree Sap, and I'll carve your staff.",
+        "Tree Sap comes from tree trunks: hit a log and some will drop. Sticks lie under trees (fallen branches, stick piles), Plant Fiber comes from tall grass and bushes, Rubble is the loose stone on the ground.",
+        "Or buy them in the market on the square: sticks from Mira, plant fiber from Sefa, rubble and stone from Doran, tree sap from Lys."
+      ],
+      "choices": [
+        {
+          "label": "On it",
+          "actions": [
+            "close"
+          ]
+        },
+        {
+          "label": "I'd rather use a different weapon",
+          "actions": [
+            "abandon:path_mage",
+            "dialogue:trainer"
+          ]
+        }
+      ]
+    },
+    "path_mage_done": {
+      "speaker": "Magister Ada Fairbanks",
+      "text": [
+        "Good wood, good sap. Hold still while I bind it...",
+        "There. A Wooden Earth Staff. It's a beginner's focus, but it's yours. Now go to the archery range behind the barracks, south of the square: three Training Dummies stand down the range at different distances. Bring them down from behind the shooting counter. Weapon in hand, then report to Captain Greaves."
+      ],
+      "choices": [
+        {
+          "label": "To the training grounds",
+          "actions": [
+            "turnin:path_mage"
+          ]
+        }
+      ]
+    },
+    "crafter_shop": {
+      "speaker": "Orrin Hale",
+      "text": [
+        "Tools, torches, chests, benches, smelted bars: anything a workbench or the furnace can make, I'll make for you.",
+        "Or use the workbench and furnace yourself, they're right behind me.",
+        "Click a card to pay with the ingredients (any log or stone counts, whatever kind you've got), or right-click to pay in coin."
+      ],
+      "choices": [
+        {
+          "label": "Show me what you can make",
+          "actions": [
+            "craft:guild_crafts"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "guildsmith_shop": {
+      "speaker": "Brenna Hearth",
+      "text": [
+        "Weapons from the anvil, armour and shields from the armorer's bench.",
+        "Bring me the bars and the leather, or the coin, and it's yours.",
+        "Click a card to pay with the ingredients (any log or stone counts, whatever kind you've got), or right-click to pay in coin."
+      ],
+      "choices": [
+        {
+          "label": "Show me what you can make",
+          "actions": [
+            "craft:guild_smithing"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "cook_shop": {
+      "speaker": "Pip Marlow",
+      "text": [
+        "Bread, pies, kebabs, salads... if the stove can cook it, I can.",
+        "Bring me the makings, or pay for the trouble.",
+        "Click a card to pay with the ingredients (any log or stone counts, whatever kind you've got), or right-click to pay in coin."
+      ],
+      "choices": [
+        {
+          "label": "Show me what you can make",
+          "actions": [
+            "craft:guild_kitchen"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "armorer_shop": {
+      "speaker": "Hadrik Vane",
+      "text": [
+        "Helms, chestplates, gloves, greaves. Copper for recruits, iron for veterans.",
+        "Click a card to pay with the materials (any log or stone counts), or right-click to pay in coin."
+      ],
+      "choices": [
+        {
+          "label": "Show me what you have",
+          "actions": [
+            "craft:armory_armor"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "shieldwright_shop": {
+      "speaker": "Osla Brand",
+      "text": [
+        "A good shield has saved more lives than any sword in this armory.",
+        "Click a card to pay with the materials (any log or stone counts), or right-click to pay in coin."
+      ],
+      "choices": [
+        {
+          "label": "Show me what you have",
+          "actions": [
+            "craft:armory_shields"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "swordsmith_shop": {
+      "speaker": "Kael Dunmore",
+      "text": [
+        "Swords and longswords, crude to iron. Pick one that suits your arm.",
+        "Click a card to pay with the materials (any log or stone counts), or right-click to pay in coin."
+      ],
+      "choices": [
+        {
+          "label": "Show me what you have",
+          "actions": [
+            "craft:armory_swords"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "daggersmith_shop": {
+      "speaker": "Wren Ashdown",
+      "text": [
+        "Light blades for quick hands. Two are better than one.",
+        "Click a card to pay with the materials (any log or stone counts), or right-click to pay in coin."
+      ],
+      "choices": [
+        {
+          "label": "Show me what you have",
+          "actions": [
+            "craft:armory_daggers"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "bowyer_shop": {
+      "speaker": "Fenna Holt",
+      "text": [
+        "Bows, crossbows, arrows and quivers. Try them out on the range out back.",
+        "Click a card to pay with the materials (any log or stone counts), or right-click to pay in coin."
+      ],
+      "choices": [
+        {
+          "label": "Show me what you have",
+          "actions": [
+            "craft:armory_bows"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "alchemist_shop": {
+      "speaker": "Lys Corrin",
+      "text": [
+        "Most of my medicine chest went into the river crossing. What's left: lesser healing draughts, antidotes, and tree sap for brewing.",
+        "Buy them while I've still got them."
+      ],
+      "choices": [
+        {
+          "label": "Show me your wares",
+          "actions": [
+            "shop:Rpg_Alchemist"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "tailor_shop": {
+      "speaker": "Marla Weft",
+      "text": [
+        "Cotton in, cloth out: wool, linen, cotton, silk, all from this loom.",
+        "And cloth armour for mages and anyone who'd rather move than clank. The loom's right here, use it any time.",
+        "Click a card to pay with the materials (any log counts), or right-click to pay in coin."
+      ],
+      "choices": [
+        {
+          "label": "Show me what you can make",
+          "actions": [
+            "craft:guild_tailoring"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "tanner_shop": {
+      "speaker": "Garrick Hyde",
+      "text": [
+        "Smells, doesn't it? That's honest work. Hides go in, leather comes out.",
+        "Leather armour too: put leather and the trimmings in the tannery and wait. Chest takes logs, legs wool, a hood fiber, gloves sticks.",
+        "Click a card to pay with the materials (any log counts), or right-click to pay in coin."
+      ],
+      "choices": [
+        {
+          "label": "Show me what you can make",
+          "actions": [
+            "craft:guild_tanning"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "armory_clothier_shop": {
+      "speaker": "Tilly Stitch",
+      "text": [
+        "Robes, hoods, wraps. Light on the shoulders, quick on your feet.",
+        "Click a card to pay with the materials (any log counts), or right-click to pay in coin."
+      ],
+      "choices": [
+        {
+          "label": "Show me what you have",
+          "actions": [
+            "craft:armory_cloth"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "armory_leatherer_shop": {
+      "speaker": "Bors Calloway",
+      "text": [
+        "Leather for scouts and rangers: soft, light, medium, heavy, and raven-dark if you can afford it.",
+        "Click a card to pay with the materials (any log counts), or right-click to pay in coin."
+      ],
+      "choices": [
+        {
+          "label": "Show me what you have",
+          "actions": [
+            "craft:armory_leather"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "kid_hello": {
+      "speaker": "Little Bramble",
+      "text": [
+        "Shh! Mister Nibbles is guarding the cart. He's very brave. He wasn't scared of the smoke AT ALL.",
+        "We had the biggest pumpkins in the whole valley, before. Papa says we're on an adventure now. A long one.",
+        "Do you want to play adventurers? I'll be the shopkeeper! Shopkeepers give the heroes their stuff."
+      ],
+      "choices": [
+        {
+          "label": "Let's play!",
+          "actions": [
+            "gift:kid"
+          ]
+        },
+        {
+          "label": "Maybe later",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "kid_warrior": {
+      "speaker": "Little Bramble",
+      "text": [
+        "Welcome to my shop, hero! For your sword: two sticks, two grassy bits, and two rocks. On the house!",
+        "They're just sticks and stones... but you can make a REAL sword out of them, right? Right?!"
+      ],
+      "choices": [
+        {
+          "label": "Thank you, shopkeeper!",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "kid_rogue": {
+      "speaker": "Little Bramble",
+      "text": [
+        "Welcome to my shop, sneaky hero! Two sticks, two grassy bits, three pointy rocks. Shh, don't tell Papa.",
+        "They're just sticks and pebbles... but daggers have to start somewhere!"
+      ],
+      "choices": [
+        {
+          "label": "Thank you, shopkeeper!",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "kid_ranger": {
+      "speaker": "Little Bramble",
+      "text": [
+        "Welcome to my shop, archer hero! Lots of sticks, lots of grassy string, and a rock for the arrow-pointy-bits.",
+        "They're just sticks and grass... but Papa says a bow is only sticks and string anyway!"
+      ],
+      "choices": [
+        {
+          "label": "Thank you, shopkeeper!",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "kid_mage": {
+      "speaker": "Little Bramble",
+      "text": [
+        "Welcome to my shop, wizard hero! Sticks, grassy bits, and tree goo. The goo is very sticky. Sorry.",
+        "They're just sticks and sap... but Magister Fairbanks can make anything magic!"
+      ],
+      "choices": [
+        {
+          "label": "Thank you, shopkeeper!",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "kid_again": {
+      "speaker": "Little Bramble",
+      "text": [
+        "We already played! I'm the shopkeeper and you're the hero, remember?",
+        "Mister Nibbles says go and hit some dummies."
+      ],
+      "choices": [
+        {
+          "label": "Yes, shopkeeper",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "kid_none": {
+      "speaker": "Little Bramble",
+      "text": [
+        "Hmm. You don't need any hero stuff right now.",
+        "Come back when Magister Fairbanks tells you to make your first weapon! I'll have the shop ready."
+      ],
+      "choices": [
+        {
+          "label": "I'll come back",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "wexley_ride": {
+      "speaker": "Caravan Master Wexley",
+      "text": [
+        "Wagons are loaded and the horses are restless. Corvenhall's a long road east.",
+        "Ready to ride?"
+      ],
+      "choices": [
+        {
+          "label": "Ride out with the caravan",
+          "actions": [
+            "world:caravans_depart",
+            "close"
+          ]
+        },
+        {
+          "label": "Not yet",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "craft_workbench_offer": {
+      "speaker": "Orrin Hale",
+      "text": [
+        "Guild's bench is fine for guild work, but out there you'll want your own.",
+        "Stone from the rocks, trunks from the trees: chop the bottom block and the whole tree comes down. Then craft a Workbench from your pack (Tab). Almost everything else starts at one."
+      ],
+      "choices": [
+        {
+          "label": "I'll build one",
+          "actions": [
+            "accept:craft_workbench"
+          ]
+        },
+        {
+          "label": "Show me what you can make",
+          "actions": [
+            "craft:guild_crafts"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "craft_workbench_wait": {
+      "speaker": "Orrin Hale",
+      "text": [
+        "A Workbench: stone and tree trunks, crafted from your pack (Tab)."
+      ],
+      "choices": [
+        {
+          "label": "Show me what you can make",
+          "actions": [
+            "craft:guild_crafts"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "craft_workbench_done": {
+      "speaker": "Orrin Hale",
+      "text": [
+        "There it is, your own bench. Put it somewhere safe, it's the heart of any camp."
+      ],
+      "choices": [
+        {
+          "label": "Thanks",
+          "actions": [
+            "turnin:craft_workbench"
+          ]
+        }
+      ]
+    },
+    "craft_torches_offer": {
+      "speaker": "Mira Tolliver",
+      "text": [
+        "Going underground? Not without light, you're not.",
+        "A Crude Torch is a stick, a bit of plant fiber and some tree sap. Sap drops when you fell a tree. Each one you craft makes four. Make me eight and I'll know you won't get lost down there."
+      ],
+      "choices": [
+        {
+          "label": "Eight torches it is",
+          "actions": [
+            "accept:craft_torches"
+          ]
+        },
+        {
+          "label": "Show me your wares",
+          "actions": [
+            "shop:Rpg_General_Store"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "craft_torches_wait": {
+      "speaker": "Mira Tolliver",
+      "text": [
+        "Eight torches, love. Stick, fiber and sap."
+      ],
+      "choices": [
+        {
+          "label": "Show me your wares",
+          "actions": [
+            "shop:Rpg_General_Store"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "craft_torches_done": {
+      "speaker": "Mira Tolliver",
+      "text": [
+        "Eight! Now you can see what's trying to bite you. Keep them handy."
+      ],
+      "choices": [
+        {
+          "label": "Thanks",
+          "actions": [
+            "turnin:craft_torches"
+          ]
+        }
+      ]
+    },
+    "copper_ore_offer": {
+      "speaker": "Brenna Hearth",
+      "text": [
+        "Crude stone won't keep you alive for long. Copper will.",
+        "There are caves all round these hills. Take torches, work your way down in steps, never straight down, and look for the orange-flecked stone. Six chunks of ore will do."
+      ],
+      "choices": [
+        {
+          "label": "Six ore",
+          "actions": [
+            "accept:copper_ore"
+          ]
+        },
+        {
+          "label": "Show me what you can make",
+          "actions": [
+            "craft:guild_smithing"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "copper_ore_wait": {
+      "speaker": "Brenna Hearth",
+      "text": [
+        "Six Copper Ore. Caves, torches, and don't dig straight down."
+      ],
+      "choices": [
+        {
+          "label": "Show me what you can make",
+          "actions": [
+            "craft:guild_smithing"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "copper_ore_done": {
+      "speaker": "Brenna Hearth",
+      "text": [
+        "Good honest copper. Keep it; you'll be smelting it yourself."
+      ],
+      "choices": [
+        {
+          "label": "Thanks",
+          "actions": [
+            "turnin:copper_ore"
+          ]
+        }
+      ]
+    },
+    "copper_gear_offer": {
+      "speaker": "Brenna Hearth",
+      "text": [
+        "Ore's no use in a pile. Time you learned the forge.",
+        "Build a Furnace at your Workbench and smelt your ore into ingots, wood or sticks for fuel. Then an Armorer's Workbench for a shield, and a Blacksmith's Anvil for a weapon of your trade. A shield in the off hand has saved more lives than any blade."
+      ],
+      "choices": [
+        {
+          "label": "Teach me the forge",
+          "actions": [
+            "accept:copper_gear"
+          ]
+        },
+        {
+          "label": "Show me what you can make",
+          "actions": [
+            "craft:guild_smithing"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "copper_gear_wait": {
+      "speaker": "Brenna Hearth",
+      "text": [
+        "Furnace, ingots, a shield and a copper weapon. The benches all come from your Workbench."
+      ],
+      "choices": [
+        {
+          "label": "Show me what you can make",
+          "actions": [
+            "craft:guild_smithing"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "copper_gear_done": {
+      "speaker": "Brenna Hearth",
+      "text": [
+        "Now that's a fighter's kit. Raise that shield before you need it, not after."
+      ],
+      "choices": [
+        {
+          "label": "Thanks",
+          "actions": [
+            "turnin:copper_gear"
+          ]
+        }
+      ]
+    },
+    "hot_meal_offer": {
+      "speaker": "Pip Marlow",
+      "text": [
+        "You look like you've been living on berries.",
+        "Build a Campfire, four sticks and two bits of rubble, and cook something on it: carrots, mushrooms, meat, fish. Cooked food heals you and keeps you strong for a good while. Eat before a fight, not halfway through one."
+      ],
+      "choices": [
+        {
+          "label": "Three hot meals",
+          "actions": [
+            "accept:hot_meal"
+          ]
+        },
+        {
+          "label": "Show me what you can make",
+          "actions": [
+            "craft:guild_kitchen"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "hot_meal_wait": {
+      "speaker": "Pip Marlow",
+      "text": [
+        "A Campfire and three cooked meals. Sticks and rubble for the fire."
+      ],
+      "choices": [
+        {
+          "label": "Show me what you can make",
+          "actions": [
+            "craft:guild_kitchen"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "hot_meal_done": {
+      "speaker": "Pip Marlow",
+      "text": [
+        "Smells like a proper adventurer's supper. Keep a few in your pack."
+      ],
+      "choices": [
+        {
+          "label": "Thanks",
+          "actions": [
+            "turnin:hot_meal"
+          ]
+        }
+      ]
+    },
+    "scout_gateway": {
+      "speaker": "Ranger Talia Reed",
+      "text": [
+        "Those raiders were only the edge of it. Their chieftain is the real trouble, or was.",
+        "A month ago he led his best warriors to the Forgotten Temple Gateway, the old ruin with the glowing statue. They say he went down into the caverns beneath it, hunting some old power. His warriors came back without him, babbling that the stone swallowed him whole.",
+        "Now something walks those caverns that wasn't there before: a guardian of living rock that fights like a Trork, with the chieftain's rage in it. Put it down and free whatever's left of him. Then step through the gateway; the old texts say it opens onto the Forgotten Temple itself.",
+        "Follow the temple marker on your compass. And take a shield; whatever that thing is, it hits harder than any Trork."
+      ],
+      "choices": [
+        {
+          "label": "I'll face it",
+          "actions": [
+            "accept:gateway"
+          ]
+        },
+        {
+          "label": "I need to prepare",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "scout_gateway_wait": {
+      "speaker": "Ranger Talia Reed",
+      "text": [
+        "The Forgotten Temple Gateway: follow the temple marker on your compass. When the guardian winds up to spin, don't block, run."
+      ],
+      "choices": [
+        {
+          "label": "Right",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "scout_general": {
+      "speaker": "Ranger Talia Reed",
+      "text": [
+        "You did it. My scouts say the warband scattered the day the guardian fell. Most of them.",
+        "But their chieftain kept a general: Gorrak. He's gathered the stragglers back at the old camp and he's telling them the chieftain didn't fall, he was taken into the stone, and that every Trork who dies fighting brings him back.",
+        "As long as Gorrak's preaching that, the cause lives on, and the raids start again. Go and end it. He's in the heart of the camp, and he hits like a falling tree."
+      ],
+      "choices": [
+        {
+          "label": "Gorrak ends today",
+          "actions": [
+            "accept:general"
+          ]
+        },
+        {
+          "label": "Not yet",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "scout_general_wait": {
+      "speaker": "Ranger Talia Reed",
+      "text": [
+        "Gorrak's in the heart of the camp, south-east. Watch his swings."
+      ],
+      "choices": [
+        {
+          "label": "Right",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "regent_breach": {
+      "speaker": "Lord Regent Alaric Thorne",
+      "text": [
+        "So you're the one who cleared Fairford's road and freed the gateway. Good. I have need of someone who doesn't scare.",
+        "Storms of yellow lightning have been tearing holes in the land: goblin breaches, the scholars call them. Goblins pour out, and the Void presses in behind them.",
+        "The scholars at the Forgotten Temple say the goblins' broken machines there could tell us how the breaches work, if the old generator ran again. It wants scrap. Find a breach, go through, and bring back ten pieces of scrap. Look for the shiny piles; a copper pickaxe will break them."
+      ],
+      "choices": [
+        {
+          "label": "I'll find a breach",
+          "actions": [
+            "accept:chapter1"
+          ]
+        },
+        {
+          "label": "Not yet",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "regent_breach_wait": {
+      "speaker": "Lord Regent Alaric Thorne",
+      "text": [
+        "Ten pieces of goblin scrap, from inside a breach. The yellow beams of light mark them; you'll see them on your map."
+      ],
+      "choices": [
+        {
+          "label": "At once",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "regent_breach_done": {
+      "speaker": "Lord Regent Alaric Thorne",
+      "text": [
+        "Ten pieces, and you came back in one piece yourself. The realm is in your debt again.",
+        "Take the scrap to the Goblin Power Generator in the Forgotten Temple, left of the Heart of Orbis. Get it running and the goblins' own workshop is yours to learn from. Then we find out where these breaches lead."
+      ],
+      "choices": [
+        {
+          "label": "I'll see to it",
+          "actions": [
+            "turnin:chapter1"
+          ]
+        }
+      ]
+    },
+    "cap_g_smith_shop": {
+      "speaker": "Hilde Brask",
+      "text": [
+        "The anvil and the armourer's bench are the guild's: use them freely, or have me make it.",
+        "Click a card to pay with the materials, or right-click to pay in coin."
+      ],
+      "choices": [
+        {
+          "label": "Show me what you can make",
+          "actions": [
+            "craft:guild_smithing"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "cap_g_artisan_shop": {
+      "speaker": "Edric Vale",
+      "text": [
+        "Workbench and furnace, free to any guild member. Or I'll make it for you.",
+        "Click a card to pay with the materials, or right-click to pay in coin."
+      ],
+      "choices": [
+        {
+          "label": "Show me what you can make",
+          "actions": [
+            "craft:guild_crafts"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "cap_g_cook_shop": {
+      "speaker": "Marigold Pell",
+      "text": [
+        "Stove's hot, campfire's lit. Cook what you like, or let me.",
+        "Click a card to pay with the materials, or right-click to pay in coin."
+      ],
+      "choices": [
+        {
+          "label": "Show me what you can make",
+          "actions": [
+            "craft:guild_kitchen"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "cap_g_tanner_shop": {
+      "speaker": "Corin Hask",
+      "text": [
+        "Tannery and loom, both yours to use. Hides and thread, that's the trade.",
+        "Click a card to pay with the materials, or right-click to pay in coin."
+      ],
+      "choices": [
+        {
+          "label": "Show me what you can make",
+          "actions": [
+            "craft:guild_tanning"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "inn_desk": {
+      "speaker": "Rosalind Hearthe",
+      "text": [
+        "Welcome to the inn! A hot meal downstairs, and beds upstairs for every purse.",
+        "A room is 5 copper a night, a large room is 1 silver, and the penthouse up top is 1 gold. Your room is yours until morning, and you'll wake up right there if you fall. The door only opens for guests of that room."
+      ],
+      "choices": [
+        {
+          "label": "A room (5 copper)",
+          "actions": [
+            "rent:copper"
+          ]
+        },
+        {
+          "label": "A large room (1 silver)",
+          "actions": [
+            "rent:silver"
+          ]
+        },
+        {
+          "label": "The penthouse (1 gold)",
+          "actions": [
+            "rent:gold"
+          ]
+        },
+        {
+          "label": "I'd like to check out",
+          "actions": [
+            "checkout"
+          ]
+        }
+      ]
+    },
+    "inn_morning": {
+      "speaker": "Rosalind Hearthe",
+      "text": [
+        "Morning, love! Sleep well? Your night's up.",
+        "Would you like to stay another night, try a different room, or are you off?"
+      ],
+      "choices": [
+        {
+          "label": "Stay another night",
+          "actions": [
+            "rent:same"
+          ]
+        },
+        {
+          "label": "Upgrade my room",
+          "actions": [
+            "innupgrade"
+          ]
+        },
+        {
+          "label": "Check out",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "inn_upgrade_copper": {
+      "speaker": "Rosalind Hearthe",
+      "text": [
+        "Which would you like instead?"
+      ],
+      "choices": [
+        {
+          "label": "A large room (1 silver)",
+          "actions": [
+            "rent:silver"
+          ]
+        },
+        {
+          "label": "The penthouse (1 gold)",
+          "actions": [
+            "rent:gold"
+          ]
+        },
+        {
+          "label": "Never mind, I'll check out",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "inn_upgrade_silver": {
+      "speaker": "Rosalind Hearthe",
+      "text": [
+        "Which would you like instead?"
+      ],
+      "choices": [
+        {
+          "label": "A room (5 copper)",
+          "actions": [
+            "rent:copper"
+          ]
+        },
+        {
+          "label": "The penthouse (1 gold)",
+          "actions": [
+            "rent:gold"
+          ]
+        },
+        {
+          "label": "Never mind, I'll check out",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "inn_upgrade_gold": {
+      "speaker": "Rosalind Hearthe",
+      "text": [
+        "Which would you like instead?"
+      ],
+      "choices": [
+        {
+          "label": "A room (5 copper)",
+          "actions": [
+            "rent:copper"
+          ]
+        },
+        {
+          "label": "A large room (1 silver)",
+          "actions": [
+            "rent:silver"
+          ]
+        },
+        {
+          "label": "Never mind, I'll check out",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "guard_dir": {
+      "speaker": "City Guard",
+      "text": [
+        "Lost? Corvenhall's a big place. Where are you headed?"
+      ],
+      "choices": [
+        {
+          "label": "Merchants",
+          "actions": [
+            "dialogue:guard_dir_shops"
+          ]
+        },
+        {
+          "label": "The inn, bank or stables",
+          "actions": [
+            "dialogue:guard_dir_services"
+          ]
+        },
+        {
+          "label": "The guild and training",
+          "actions": [
+            "dialogue:guard_dir_training"
+          ]
+        },
+        {
+          "label": "Landmarks",
+          "actions": [
+            "dialogue:guard_dir_landmarks"
+          ]
+        }
+      ]
+    },
+    "guard_dir_shops": {
+      "speaker": "City Guard",
+      "text": [
+        "The plaza stalls, or the armour and weapon shops round the city?"
+      ],
+      "choices": [
+        {
+          "label": "The plaza stalls",
+          "actions": [
+            "dialogue:guard_dir_stalls"
+          ]
+        },
+        {
+          "label": "Armour shops",
+          "actions": [
+            "dialogue:guard_dir_armour"
+          ]
+        },
+        {
+          "label": "Weapon shops",
+          "actions": [
+            "dialogue:guard_dir_weapons"
+          ]
+        },
+        {
+          "label": "Somewhere else",
+          "actions": [
+            "dialogue:guard_dir"
+          ]
+        }
+      ]
+    },
+    "guard_dir_services": {
+      "speaker": "City Guard",
+      "text": [
+        "Plenty of those."
+      ],
+      "choices": [
+        {
+          "label": "The Inn",
+          "actions": [
+            "directions:cap_inn|The Inn"
+          ]
+        },
+        {
+          "label": "The Bank",
+          "actions": [
+            "directions:cap_banker|The Bank"
+          ]
+        },
+        {
+          "label": "The Stables",
+          "actions": [
+            "directions:cap_stablemaster|The Stables"
+          ]
+        },
+        {
+          "label": "Somewhere else",
+          "actions": [
+            "dialogue:guard_dir"
+          ]
+        }
+      ]
+    },
+    "guard_dir_training": {
+      "speaker": "City Guard",
+      "text": [
+        "Looking to sharpen your skills?"
+      ],
+      "choices": [
+        {
+          "label": "The Artisans' Guild",
+          "actions": [
+            "directions:cap_g_artisan|The Artisans' Guild"
+          ]
+        },
+        {
+          "label": "Weapons training (the armory)",
+          "actions": [
+            "directions:cap_trainer|Weapons training (the armory)"
+          ]
+        },
+        {
+          "label": "Hall of Champions",
+          "actions": [
+            "directions:cap_champion|Hall of Champions"
+          ]
+        },
+        {
+          "label": "Somewhere else",
+          "actions": [
+            "dialogue:guard_dir"
+          ]
+        }
+      ]
+    },
+    "guard_dir_landmarks": {
+      "speaker": "City Guard",
+      "text": [
+        "The sights, then."
+      ],
+      "choices": [
+        {
+          "label": "The Keep",
+          "actions": [
+            "directions:cap_regent|The Keep"
+          ]
+        },
+        {
+          "label": "Chapel of the Dawn",
+          "actions": [
+            "directions:cap_priest|Chapel of the Dawn"
+          ]
+        },
+        {
+          "label": "The caravan yard",
+          "actions": [
+            "directions:capital_yard|The caravan yard"
+          ]
+        },
+        {
+          "label": "More...",
+          "actions": [
+            "dialogue:guard_dir_landmarks2"
+          ]
+        }
+      ]
+    },
+    "cap_armorer_shop": {
+      "speaker": "Gunnar Steelbrow",
+      "text": [
+        "Helms, chestplates, gloves, greaves. Copper for recruits, iron for veterans.",
+        "Click a card to pay with the materials (any log or stone counts), or right-click to pay in coin."
+      ],
+      "choices": [
+        {
+          "label": "Show me what you have",
+          "actions": [
+            "craft:armory_armor"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "cap_leatherer_shop": {
+      "speaker": "Mabel Thorne",
+      "text": [
+        "Leather for scouts and rangers: soft, light, medium, heavy, and raven-dark if you can afford it.",
+        "Click a card to pay with the materials (any log counts), or right-click to pay in coin."
+      ],
+      "choices": [
+        {
+          "label": "Show me what you have",
+          "actions": [
+            "craft:armory_leather"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "cap_clothier_shop": {
+      "speaker": "Pell Weaver",
+      "text": [
+        "Robes, hoods, wraps. Light on the shoulders, quick on your feet.",
+        "Click a card to pay with the materials (any log counts), or right-click to pay in coin."
+      ],
+      "choices": [
+        {
+          "label": "Show me what you have",
+          "actions": [
+            "craft:armory_cloth"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "cap_shieldwright_shop": {
+      "speaker": "Rorik Bastion",
+      "text": [
+        "A good shield has saved more lives than any sword in this armory.",
+        "Click a card to pay with the materials (any log or stone counts), or right-click to pay in coin."
+      ],
+      "choices": [
+        {
+          "label": "Show me what you have",
+          "actions": [
+            "craft:armory_shields"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "cap_swordsmith_shop": {
+      "speaker": "Elara Keen",
+      "text": [
+        "Swords and longswords, crude to iron. Pick one that suits your arm.",
+        "Click a card to pay with the materials (any log or stone counts), or right-click to pay in coin."
+      ],
+      "choices": [
+        {
+          "label": "Show me what you have",
+          "actions": [
+            "craft:armory_swords"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "cap_daggersmith_shop": {
+      "speaker": "Sly Corwen",
+      "text": [
+        "Light blades for quick hands. Two are better than one.",
+        "Click a card to pay with the materials (any log or stone counts), or right-click to pay in coin."
+      ],
+      "choices": [
+        {
+          "label": "Show me what you have",
+          "actions": [
+            "craft:armory_daggers"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "cap_bowyer_shop": {
+      "speaker": "Hana Fletch",
+      "text": [
+        "Bows, crossbows, arrows and quivers. Try them out on the range out back.",
+        "Click a card to pay with the materials (any log or stone counts), or right-click to pay in coin."
+      ],
+      "choices": [
+        {
+          "label": "Show me what you have",
+          "actions": [
+            "craft:armory_bows"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "slum_fence_shop": {
+      "speaker": "Vesk",
+      "text": [
+        "Remedies, salves, the odd tonic. Don't ask where it came from and I won't ask where you're going."
+      ],
+      "choices": [
+        {
+          "label": "Show me",
+          "actions": [
+            "shop:Rpg_Alchemist"
+          ]
+        },
+        {
+          "label": "Goodbye",
+          "actions": [
+            "close"
+          ]
+        }
+      ]
+    },
+    "guard_dir_stalls": {
+      "speaker": "City Guard",
+      "text": [
+        "Merchants set up round the plaza."
+      ],
+      "choices": [
+        {
+          "label": "Arrows & Stone",
+          "actions": [
+            "directions:cap_stall_smith|Arrows & Stone"
+          ]
+        },
+        {
+          "label": "Flowers & Fiber",
+          "actions": [
+            "directions:cap_stall_trader|Flowers & Fiber"
+          ]
+        },
+        {
+          "label": "Remedies",
+          "actions": [
+            "directions:cap_stall_alchemist|Remedies"
+          ]
+        },
+        {
+          "label": "Somewhere else",
+          "actions": [
+            "dialogue:guard_dir"
+          ]
+        }
+      ]
+    },
+    "guard_dir_armour": {
+      "speaker": "City Guard",
+      "text": [
+        "Armourers keep shop in the north quarter."
+      ],
+      "choices": [
+        {
+          "label": "Heavy Armour",
+          "actions": [
+            "directions:cap_shop_armor|Heavy Armour"
+          ]
+        },
+        {
+          "label": "Leather Armour",
+          "actions": [
+            "directions:cap_shop_leather|Leather Armour"
+          ]
+        },
+        {
+          "label": "Cloth Armour",
+          "actions": [
+            "directions:cap_shop_cloth|Cloth Armour"
+          ]
+        },
+        {
+          "label": "Shields...",
+          "actions": [
+            "dialogue:guard_dir_shields"
+          ]
+        }
+      ]
+    },
+    "guard_dir_shields": {
+      "speaker": "City Guard",
+      "text": [
+        "The shieldwright's out east, past the north lane."
+      ],
+      "choices": [
+        {
+          "label": "Shields",
+          "actions": [
+            "directions:cap_shop_shields|Shields"
+          ]
+        },
+        {
+          "label": "Somewhere else",
+          "actions": [
+            "dialogue:guard_dir"
+          ]
+        }
+      ]
+    },
+    "guard_dir_weapons": {
+      "speaker": "City Guard",
+      "text": [
+        "Blades and bows, spread about the south side."
+      ],
+      "choices": [
+        {
+          "label": "Swords",
+          "actions": [
+            "directions:cap_shop_swords|Swords"
+          ]
+        },
+        {
+          "label": "Daggers",
+          "actions": [
+            "directions:cap_shop_daggers|Daggers"
+          ]
+        },
+        {
+          "label": "Bows & Arrows",
+          "actions": [
+            "directions:cap_shop_bows|Bows & Arrows"
+          ]
+        },
+        {
+          "label": "Somewhere else",
+          "actions": [
+            "dialogue:guard_dir"
+          ]
+        }
+      ]
+    },
+    "guard_dir_landmarks2": {
+      "speaker": "City Guard",
+      "text": [
+        "Cinder Row's down in the south-west corner. Mind your purse there."
+      ],
+      "choices": [
+        {
+          "label": "Cinder Row",
+          "actions": [
+            "directions:cap_slums|Cinder Row"
+          ]
+        },
+        {
+          "label": "Somewhere else",
+          "actions": [
+            "dialogue:guard_dir"
+          ]
+        }
+      ]
+    }
+  },
+  "mobGroups": {
+    "dummies": {
+      "role": "Rpg_Training_Dummy",
+      "name": "Training Dummy",
+      "tag": "training_dummy",
+      "place": "yard",
+      "count": 3,
+      "spread": 3,
+      "level": 1,
+      "health": 30,
+      "leash": 6
+    },
+    "barley_spiders": {
+      "role": "Rat",
+      "name": "Barley Rat",
+      "tag": "barley_spider",
+      "place": "field",
+      "count": 5,
+      "spread": 7,
+      "level": 2,
+      "leash": 12
+    },
+    "bandit_scouts": {
+      "role": "Trork_Warrior",
+      "name": "Trork Raider",
+      "tag": "bandit_scout",
+      "place": "camp",
+      "count": 4,
+      "spread": 10,
+      "level": 4,
+      "leash": 18,
+      "ambient": true,
+      "respawnSeconds": 120
+    },
+    "chief": {
+      "role": "Trork_Chieftain",
+      "name": "General Gorrak",
+      "tag": "bandit_chief",
+      "place": "camp",
+      "count": 1,
+      "spread": 1,
+      "level": 6,
+      "health": 400,
+      "boss": true,
+      "leash": 14
+    },
+    "dummies_range": {
+      "role": "Rpg_Training_Dummy",
+      "name": "Training Dummy",
+      "tag": "training_dummy",
+      "place": "archery",
+      "count": 3,
+      "spread": 1,
+      "level": 1,
+      "health": 30,
+      "leash": 30,
+      "points": [
+        [
+          -9,
+          -4
+        ],
+        [
+          -15,
+          0
+        ],
+        [
+          -21,
+          4
+        ]
+      ]
+    }
+  },
+  "zones": [
+    {
+      "id": "fairford",
+      "name": "Fairford",
+      "minLevel": 1,
+      "maxLevel": 6,
+      "safe": true,
+      "areas": [
+        [
+          -45,
+          -40,
+          45,
+          45
+        ]
+      ]
+    },
+    {
+      "id": "watchtower",
+      "name": "The Old Watchtower",
+      "minLevel": 1,
+      "maxLevel": 6,
+      "safe": true,
+      "areas": [
+        [
+          66,
+          -155,
+          90,
+          -131
+        ]
+      ]
+    },
+    {
+      "id": "brightvale",
+      "name": "Brightvale",
+      "minLevel": 1,
+      "maxLevel": 6,
+      "areas": [
+        [
+          -400,
+          -400,
+          400,
+          400
+        ]
+      ]
+    },
+    {
+      "id": "capital",
+      "name": "Corvenhall",
+      "minLevel": 1,
+      "maxLevel": 12,
+      "safe": true,
+      "areas": [
+        [
+          -44,
+          -84,
+          152,
+          84
+        ]
+      ],
+      "town": "capital"
+    }
+  ],
+  "palette": {
+    "ground": "Soil_Dirt",
+    "path": "Soil_Pathway",
+    "plaza": "Rock_Shale_Brick",
+    "plaza_centre": "Rock_Shale_Cobble",
+    "plaza_edge": "Rock_Stone_Cobble",
+    "water": "Water_Source",
+    "fence": "Wood_Softwood_Fence",
+    "lamp": "Deco_Lantern",
+    "lamp_post": "Rock_Shale_Brick_Beam",
+    "wood_post": "Wood_Softwood_Beam",
+    "beam": "Wood_Softwood_Beam",
+    "ceiling_lamp": "Deco_Lantern_Ceiling",
+    "workbench": "Bench_WorkBench",
+    "furnace": "Bench_Furnace",
+    "campfire": "Bench_Campfire",
+    "floor": "Wood_Softwood_Planks",
+    "crate": "Furniture_Village_Crate",
+    "wall": "Wood_Softwood_Planks",
+    "frame": "Wood_Oak_Trunk",
+    "roof": "Wood_Hardwood_Planks",
+    "foundation": "Rock_Stone_Cobble",
+    "window": "Furniture_Crude_Window",
+    "door": "Furniture_Village_Door",
+    "counter": "Wood_Hardwood_Planks",
+    "barrel": "Furniture_Tavern_Barrel",
+    "table": "Furniture_Tavern_Table",
+    "bed": "Furniture_Tavern_Bed",
+    "chest": "Furniture_Tavern_Chest_Small",
+    "guild_wall": "Rock_Shale_Brick",
+    "guild_frame": "Wood_Ash_Trunk",
+    "guild_roof": "Rock_Shale_Cobble",
+    "anvil": "Bench_Weapon",
+    "bookshelf": "Furniture_Village_Bookcase",
+    "post_wall": "Rock_Stone_Cobble",
+    "yard": "Soil_Dirt_Dry",
+    "soil": "Soil_Dirt_Lush",
+    "crop": "Plant_Crop_Wheat_Block_Eternal",
+    "tower_wall": "Rock_Shale_Brick",
+    "ladder": "Furniture_Village_Ladder",
+    "palisade": "Wood_Beech_Trunk",
+    "tent": "Cloth_Block_Wool_Red",
+    "awning_blue": "Cloth_Block_Wool_Blue",
+    "awning_green": "Cloth_Block_Wool_Green",
+    "awning_yellow": "Cloth_Block_Wool_Yellow",
+    "armor_bench": "Bench_Armour",
+    "stove": "Bench_Cooking",
+    "desk": "Furniture_Village_Table",
+    "chair": "Furniture_Village_Chair",
+    "wall_shelf": "Furniture_Tavern_Shelf",
+    "painting": "Furniture_Village_Painting_1x1",
+    "inkwell": "Deco_Inkwell",
+    "scroll": "Deco_Scroll",
+    "books": "Deco_Book_Pile_Small",
+    "potion": "Deco_Potion",
+    "plate": "Deco_Plate",
+    "mug": "Deco_Mug",
+    "bucket": "Deco_Bucket",
+    "hay": "Ingredient_Hay",
+    "target": "Deco_Target",
+    "stool": "Furniture_Tavern_Stool",
+    "awning_purple": "Cloth_Block_Wool_Purple",
+    "awning_red": "Cloth_Block_Wool_Red",
+    "awning_orange": "Cloth_Block_Wool_Orange",
+    "awning_cyan": "Cloth_Block_Wool_Cyan",
+    "awning_white": "Cloth_Block_Wool_White",
+    "cart": "Halloween_Wagon",
+    "loom": "Bench_Loom",
+    "tannery": "Bench_Tannery",
+    "plush": "Deco_Kweebec_Plush",
+    "gate": "Wood_Softwood_Fence_Gate",
+    "torch": "Furniture_Crude_Torch",
+    "path_stair": "Rock_Stone_Cobble_Stairs",
+    "inn_stair": "Wood_Softwood_Stairs",
+    "bridge_deck": "Wood_Softwood_Planks",
+    "bridge_stair": "Wood_Softwood_Stairs",
+    "roof_tile": "Wood_Hardwood_Roof",
+    "roof_tile_cap": "Wood_Hardwood_Roof_Flat",
+    "guild_roof_tile": "Rock_Shale_Cobble_Roof",
+    "guild_roof_tile_cap": "Rock_Shale_Cobble_Roof_Flat",
+    "cap_wall": "Rock_Marble_Brick",
+    "cap_wall_smooth": "Rock_Marble_Brick_Smooth",
+    "cap_trim": "Rock_Marble_Brick_Decorative",
+    "cap_pillar": "Rock_Marble_Brick_Pillar_Middle",
+    "cap_pillar_base": "Rock_Marble_Brick_Pillar_Base",
+    "cap_street": "Rock_Marble_Cobble",
+    "cap_plaza": "Rock_Marble_Brick_Smooth",
+    "cap_ground": "Soil_Grass",
+    "cap_foundation": "Rock_Marble_Cobble",
+    "cap_rail": "Rock_Marble_Brick_Wall",
+    "cap_roof_tile": "Cloth_Roof_Blue",
+    "cap_roof_tile_cap": "Cloth_Roof_Blue_Flat",
+    "cap_floor": "Wood_Darkwood_Planks",
+    "cap_window": "Furniture_Village_Window",
+    "cap_statue": "Furniture_Temple_Light_Statue",
+    "cap_lamp": "Furniture_Temple_Light_Lantern",
+    "cap_banner": "Furniture_Human_Ruins_Banner",
+    "sign_armor": "HytaleRPG_ShopSign_Armor",
+    "sign_leather": "HytaleRPG_ShopSign_Leather",
+    "sign_cloth": "HytaleRPG_ShopSign_Cloth",
+    "sign_shields": "HytaleRPG_ShopSign_Shields",
+    "sign_swords": "HytaleRPG_ShopSign_Swords",
+    "sign_daggers": "HytaleRPG_ShopSign_Daggers",
+    "sign_bows": "HytaleRPG_ShopSign_Bows",
+    "sign_inn": "HytaleRPG_ShopSign_Inn",
+    "sign_guild": "HytaleRPG_ShopSign_Guild",
+    "sign_bank": "HytaleRPG_ShopSign_Bank",
+    "sign_barracks": "HytaleRPG_ShopSign_Barracks",
+    "cap_bench": "Furniture_Castle_Bench",
+    "road": "Rock_Stone_Cobble",
+    "road_stair": "Rock_Stone_Cobble_Stairs",
+    "bed_silver": "Furniture_Village_Bed",
+    "bed_gold": "Furniture_Royal_Magic_Bed",
+    "alchemy": "Bench_Alchemy",
+    "arcane": "Bench_Arcane",
+    "farming": "Bench_Farming",
+    "cap_stair": "Wood_Darkwood_Stairs",
+    "slum_plank": "Wood_Deadwood_Planks",
+    "slum_plank_half": "Wood_Deadwood_Planks_Half",
+    "slum_deco": "Wood_Deadwood_Decorative",
+    "slum_post": "Wood_Redwood_Trunk",
+    "slum_roof": "Wood_Deadwood_Roof_Flat",
+    "slum_hide": "Cloth_Roof_Hide_Flat",
+    "slum_fence": "Wood_Deadwood_Fence",
+    "slum_dirt": "Soil_Dirt",
+    "slum_mud": "Soil_Mud",
+    "slum_gravel": "Soil_Gravel",
+    "slum_rubble": "Rubble_Basalt",
+    "slum_rubble2": "Rubble_Slate",
+    "slum_trash": "Deco_Trash_Pile_Large",
+    "slum_lantern": "Furniture_Human_Ruins_Lantern",
+    "slum_pot": "Furniture_Human_Ruins_Pot",
+    "grass": "Soil_Grass"
+  },
+  "trainings": {
+    "weapon_drills": {
+      "name": "Weapon Drills",
+      "description": "You hit harder (+5 Strength).",
+      "cost": 150,
+      "attribute": "strength",
+      "amount": 5
+    },
+    "shield_drills": {
+      "name": "Shield Drills",
+      "description": "You take blows better (+5 Defense).",
+      "cost": 150,
+      "attribute": "defense",
+      "amount": 5
+    },
+    "footwork": {
+      "name": "Footwork",
+      "description": "You move and swing faster (+5 Haste).",
+      "cost": 150,
+      "attribute": "haste",
+      "amount": 5
+    },
+    "discipline": {
+      "name": "Battle Discipline",
+      "description": "Steady breathing, steady hands (+5 Discipline).",
+      "cost": 500,
+      "attribute": "discipline",
+      "amount": 5,
+      "level": 5
+    }
+  },
+  "chestLoot": {
+    "loot_trork_1": "Rpg_Trork_Camp_Chest",
+    "loot_trork_2": "Rpg_Trork_Camp_Chest",
+    "loot_trork_3": "Rpg_Trork_Camp_Chest"
+  },
+  "travel": {
+    "fairford": {
+      "name": "Fairford",
+      "master": "travel_fairford",
+      "place": "arrival"
+    },
+    "capital": {
+      "name": "Corvenhall",
+      "master": "wexley_capital",
+      "place": "capital_yard_stop"
+    }
+  }
+}

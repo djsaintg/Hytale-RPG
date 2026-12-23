@@ -1,0 +1,10 @@
+{
+  "$Comment": "Invisible carrier for a second nameplate line (a townsperson's shop/title under their name). A tiny fully transparent quad: only its nameplate shows.",
+  "Model": "Items/HytaleRPG/Tag/Rpg_Tag.blockymodel",
+  "Texture": "Items/HytaleRPG/Tag/Rpg_Tag.png",
+  "EyeHeight": 0.1,
+  "HitBox": {
+    "Max": { "X": 0.05, "Y": 0.1, "Z": 0.05 },
+    "Min": { "X": -0.05, "Y": 0, "Z": -0.05 }
+  }
+}

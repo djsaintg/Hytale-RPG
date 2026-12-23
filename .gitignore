@@ -1,0 +1,43 @@
+# --- Build output (regenerate with `gradle build`) ---------------------
+build/
+.gradle/
+*.class
+
+# --- Local test server and built jars ---------------------------------
+# `gradle runServer` creates a whole Hytale server (worlds, logs, auth) here
+run/
+# Copies of release jars; the real ones are attached to GitHub releases
+releases/
+*.jar
+
+# --- Personal config: your own Hytale install paths -------------------
+local.properties
+
+# --- Secrets: never commit these --------------------------------------
+.env
+.env.*
+*.key
+auth.enc
+
+# --- Editors / OS -----------------------------------------------------
+.vscode/
+.idea/
+*.iml
+*.swp
+.DS_Store
+Thumbs.db
+
+# --- Private working notes (not for the repo) -------------------------
+HANDOVER.md
+GITHUB_COMMANDS.md
+
+# --- Downloaded third-party docs (not ours to commit) -----------------
+reference/
+HANDOFF.md
+
+# --- Hytale's own art: copied from YOUR Assets.zip at build time (copyVanillaAssets), never committed
+src/main/resources/Common/UI/Custom/HytaleRPG/MenuSlot@2x.png
+src/main/resources/Common/Items/HytaleRPG/Wagon/Rpg_Wagon.blockymodel
+src/main/resources/Common/Items/HytaleRPG/Wagon/Rpg_Wagon_Texture.png
+src/main/resources/Common/UI/Custom/HytaleRPG/MenuSlot.png
+src/main/resources/Common/Blocks/HytaleRPG/ShopSigns/*_Texture.png

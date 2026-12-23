@@ -1,0 +1,19 @@
+{
+  "Group": "HytaleRPG",
+  "Name": "HytaleRPG",
+  "Version": "${version}",
+  "Description": "An MMO-style RPG layer: a starting town that builds itself, races, classes, talents, levels that make you stronger, NPC dialogue, a forced tutorial and a quest chain with a boss.",
+  "Authors": [
+    {
+      "Name": "djsaintg"
+    }
+  ],
+  "Main": "dev.hytalerpg.hytale.RpgPlugin",
+  "ServerVersion": ">=0.8.0 <0.9.0",
+  "IncludesAssetPack": true,
+  "OptionalDependencies": {
+    "Airijko:EndlessLevelingCore": "*",
+    "Ziggfreed:ZiggfreedCommon": "*",
+    "Ziggfreed:MMOSkillTree": "*"
+  }
+}
